@@ -1,13 +1,13 @@
 # Tipovi PR-a
 
 Svaki PR ima tačno jedan tip, i to u imenu grane i na početku naslova PR-a:
-**`fix/`**, **`docs/`** ili **`feat/`**.
+**`fix/`**, **`docs/`** ili **`feat/`**. Imena grana i naslovi PR-a su **uvek malim slovima**.
 
 | Tip | Kada se koristi | Primer grane | Primer naslova PR-a |
 |---|---|---|---|
-| `fix/` | PR ispravlja bug koji je pronađen: kod se ponašao pogrešno, a posle PR-a ne | `fix/a-star-bez-puta` | `fix/ A* ne vraća put` |
-| `docs/` | PR menja **samo dokumentaciju** (`knowledge/`, `CLAUDE.md`) i prateće poruke/linkove (npr. putanju u poruci hooka), bez promene ponašanja koda | `docs/tipovi-pr` | `docs/ Tipovi PR-a` |
-| `feat/` | PR dodaje novu funkcionalnost ili novu lab vežbu; uglavnom kada u komitu ima koda (`examples/`, `projekat/`) | `feat/lab5` | `feat/ Lab 5 – rešenja` |
+| `fix/` | PR ispravlja bug koji je pronađen: kod se ponašao pogrešno, a posle PR-a ne | `fix/a-star-bez-puta` | `fix/ a* ne vraća put` |
+| `docs/` | PR menja **samo dokumentaciju** (`knowledge/`, `CLAUDE.md`) i prateće poruke/linkove (npr. putanju u poruci hooka), bez promene ponašanja koda | `docs/tipovi-pr` | `docs/ tipovi pr-a` |
+| `feat/` | PR dodaje novu funkcionalnost ili novu lab vežbu; uglavnom kada u komitu ima koda (`examples/`, `projekat/`) | `feat/lab5` | `feat/ lab 5 – rešenja` |
 
 ## Kako se bira
 

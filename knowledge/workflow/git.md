@@ -42,7 +42,8 @@ Ako ova komanda nije pokrenuta, fajl postoji u repou ali Git ga ne izvršava.
 
 ## Kako se radi sa uključenim hookom
 
-`tip` u imenu grane je `fix`, `docs` ili `feat` — vidi [tipovi.md](tipovi.md).
+`tip` u imenu grane je `fix`, `docs` ili `feat`, a ime grane i naslov PR-a su uvek malim slovima —
+vidi [tipovi.md](tipovi.md).
 
 ```bash
 git switch master

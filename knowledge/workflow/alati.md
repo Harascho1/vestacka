@@ -12,12 +12,13 @@
 ## Konvencije
 
 - **Tip PR-a:** `fix/`, `docs/` ili `feat/` — i u imenu grane (`docs/ime-grane`) i na početku
-  naslova PR-a (`docs/ Opis`). Detalji i primeri: [tipovi.md](tipovi.md).
+  naslova PR-a (`docs/ opis`). Detalji i primeri: [tipovi.md](tipovi.md).
+- **Mala slova:** i ime grane i naslov PR-a su uvek malim slovima.
 - **Grane:** posle tipa kratko, kebab-case, bez dijakritika, opisuje izmenu
   (`docs/pravilo-grana-i-pr`).
 - **Commit:** prva linija u imperativu i kratka; po potrebi telo sa tačkama.
-- **PR:** naslov sa tipom, telo sa „Šta” i „Zašto”; jedan PR nosi jednu celinu. Nepovezana
-  izmena = nova grana od `master`-a i novi PR.
+- **PR:** naslov sa tipom, malim slovima, telo sa „Šta” i „Zašto”; jedan PR nosi jednu celinu.
+  Nepovezana izmena = nova grana od `master`-a i novi PR.
 - **Jezik:** srpski, kao i ostatak repoa.
 
 ## Komande koje se koriste

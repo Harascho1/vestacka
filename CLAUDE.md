@@ -105,6 +105,8 @@ menjanja rešenja pročitati fajl za tu oblast. Ukratko:
   pronađeni bug, `docs/` menja samo dokumentaciju (`knowledge/`, `CLAUDE.md`), a `feat/` dodaje
   funkcionalnost ili novu lab vežbu (uglavnom kad u komitu ima koda). Detalji i primeri:
   [knowledge/workflow/tipovi.md](knowledge/workflow/tipovi.md).
+- **Imena grana i naslovi PR-a su uvek malim slovima** (`docs/tipovi-pr`, `docs/ tipovi pr-a`).
+  Grana je kebab-case bez dijakritika; naslov PR-a je običan tekst malim slovima.
 - **Nepovezane izmene ne idu u isti PR.** Ako nova izmena ne zavisi od otvorenog PR-a i ne menja
   istu stvar, to je nova celina: predloži novu granu od svežeg `master`-a i novi PR, umesto da je
   dodaješ u tekući. Primer: „urađi lab 5 i napravi PR”, pa kasnije „napravi novi githook” → druga
