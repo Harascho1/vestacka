@@ -38,6 +38,9 @@ svako piše razlog (npr. `==` umesto `is`, `set()` umesto `set(start)`).
 Srodno: [dunder.md](../dunder.md) (dozvoljena `__imena__`), [itertools.md](../itertools.md)
 (funkcije iz `itertools`), [REFERENCE.md](../REFERENCE.md) (oznake `[F2]`, `[L3]` i strane).
 
+Kod sa vežbi koji se pokreće (PY1, PY2, AT1–AT3) je u `examples/vezbe/`, a spisak sa linkovima ka
+ovim pravilima je u [pregled_resenja.md](../pregled_resenja.md).
+
 ## Oznake izvora
 
 Strana je redni broj strane u PDF fajlu.

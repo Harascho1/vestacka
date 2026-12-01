@@ -72,3 +72,13 @@ queue_paths.put(path + [dest])
     (lab 1, zadatak 10).
 - Kad rekurzija može da bude duboka, koristi se `@tail_recursive` i `f.tail_call(...)`
   (PY2 str. 40–41, `[I2]`).
+
+## Primeri sa vežbi
+
+Kod sa slajdova PY2 koji se pokreće, u `examples/vezbe/py2/`:
+[monad](../../examples/vezbe/py2/primer02_monad.py) (čista funkcija i posledica, `[F2]` `[F3]`),
+[memoizacija](../../examples/vezbe/py2/primer03_memoizacija.py) (`memo={}` menja stanje van
+funkcije), [faktorijel](../../examples/vezbe/py2/primer01_faktorijel.py) (granica rekurzije,
+`[F5]`), [`@cache`](../../examples/vezbe/py2/primer08_cache.py) i
+[`@tail_recursive`](../../examples/vezbe/py2/primer10_tail_recursive.py). Spisak svih primera:
+[pregled_resenja.md](../pregled_resenja.md).

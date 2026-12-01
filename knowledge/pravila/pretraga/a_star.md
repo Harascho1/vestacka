@@ -3,6 +3,10 @@
 Na vežbama postoje dve verzije: nad grafom (AT2 str. 8–11) i nad prostorom stanja, za problem
 konja (AT2 str. 30–35). Piše se ona koja odgovara zadatku, **red po red**.
 
+Kod koji se pokreće: [A* nad grafom](../../../examples/vezbe/at2/primer01_a_star.py) (oba grafa sa
+slajdova, uz primer izjednačenja koje daje različit put od pokretanja do pokretanja) i
+[problem konja](../../../examples/vezbe/at2/primer02_konj.py).
+
 ## A* nad grafom (AT2 str. 8–11)
 
 Format grafa: `{čvor: (h, [(sledbenik, cena), ...])}` (AT2 str. 6). Od slajda se razlikuje samo
