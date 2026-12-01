@@ -1,0 +1,66 @@
+# Reference za sažetak u CLAUDE.md
+
+Ovaj fajl povezuje svaku stavku iz [CLAUDE.md](../CLAUDE.md) sa PDF-om i stranom na kojoj se
+nalazi. Brojevi strana su redni brojevi strana u PDF fajlu (slajdovi nemaju numeraciju).
+
+## Izvori
+
+| Oznaka | Fajl | Strana | Sadržaj |
+|---|---|---|---|
+| LAB1 | [`docs/lab/Laboratorijska vezba 1 - 2022.pdf`](../docs/lab/Laboratorijska%20vezba%201%20-%202022.pdf) | 3 | Tekst lab vežbe 1 (20 zadataka) |
+| PY1 | [`docs/refs/python`](../docs/refs/python) | 41 | Predavanje „Python”. Ovo je PDF iako fajl nema ekstenziju. |
+| PY2 | [`docs/refs/VI - 2 - Python II.pdf`](../docs/refs/VI%20-%202%20-%20Python%20II.pdf) | 69 | Predavanje „Python – Funkcionalno programiranje” |
+| LAB3 | [`docs/lab/Laboratorijska vezba 3 - 2022.pdf`](../docs/lab/Laboratorijska%20vezba%203%20-%202022.pdf) | 2 | Tekst lab vežbe 3 (20 zadataka, algoritmi traženja nad grafom) |
+| LAB4 | [`docs/lab/VI Laboratorijska vezba 4.pdf`](../docs/lab/VI%20Laboratorijska%20vezba%204.pdf) | 3 | Tekst lab vežbe 4 (10 zadataka, traženje u prostoru stanja) |
+| AT1 | [`docs/refs/Algoritmi trazenja u Python-u (I deo).pdf`](../docs/refs/Algoritmi%20trazenja%20u%20Python-u%20(I%20deo).pdf) | 66 | Računske vežbe: BFS, DFS, planinarenje, prvo-najbolji |
+| AT2 | [`docs/refs/VI - 4 - Algoritmi trazenja u Python-u (II deo).pdf`](../docs/refs/VI%20-%204%20-%20Algoritmi%20trazenja%20u%20Python-u%20(II%20deo).pdf) | 36 | Računske vežbe: grananje i ograničavanje, A*, problem konja |
+| AT3 | [`docs/refs/VI - 5 - Algoritmi trazenja u Python-u (III deo).pdf`](../docs/refs/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf) | 131 | Računske vežbe: Min-Max, α-β odsecanje, iks-oks (lab 3 i 4 ga ne koriste) |
+| TR | [`docs/refs/4 Trazenje - Uvod.pdf`](../docs/refs/4%20Trazenje%20-%20Uvod.pdf) | 34 | Predavanje „Traženje – uvod” |
+| PRJ | [`projekat/VI Projekat 2026 - Borba za teritoriju.pdf`](../projekat/VI%20Projekat%202026%20-%20Borba%20za%20teritoriju.pdf) | 27 | Tekst projekta „Borba za teritoriju (Territory Duel)”. Sažetak: [`projekat/UPUTSTVO.md`](../projekat/UPUTSTVO.md) |
+| ROK | [`projekat/rokovi_projekat_2026.png`](../projekat/rokovi_projekat_2026.png) | – | Snimak ekrana sa sajta predmeta: ciljevi i rokovi faza projekta |
+
+## Stavke iz sažetka
+
+| Oznaka | Stavka | PDF | Strana |
+|---|---|---|---|
+| L1 | Svaki zadatak realizovati u okviru jedne funkcije | [LAB1](../docs/lab/Laboratorijska%20vezba%201%20-%202022.pdf#page=1) | 1 |
+| F1 | Nekorišćenje globalnih promenljivih | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=2) | 2 |
+| F2 | Čiste funkcije: bez posledica van tela funkcije, komunikacija samo preko argumenata (koji se ne menjaju) i povratne vrednosti | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=8) | 8 |
+| F3 | `print` u funkciji je I/O posledica koja kvari čistu funkciju | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=9) | 9 |
+| F4 | `sorted` je funkcionalan i ne menja kolekciju, a `sort` je menja | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=26) | 26–27 |
+| F5 | Python ne podržava automatsku optimizaciju repne rekurzije | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=5) | 5 |
+| I1 | Načini importa; relativni importi „nećemo ih koristiti” | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=39) | 39 |
+| I2 | `pip install tail-recursive` i upotreba | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=40) | 40–41 |
+| V1 | Pattern matching zahteva Python ≥ 3.10.0 (i `itertools.pairwise`, str. 54, postoji od 3.10) | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=66) | 66 |
+| T1 | Lambda izrazi | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=19) | 19–22 |
+| T2 | `min`, `max`, `sorted`, `zip` | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=23) | 23–28 |
+| T3 | Lenjo izračunavanje: `iter`, `next`, `yield` | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=17) | 17–18 |
+| T4 | `map`, `filter` | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=42) | 42–44 |
+| T5 | `functools`: `reduce` (45–46), `cache` (47), `lru_cache` (48), `partial` (49) | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=45) | 45–49 |
+| T6 | Modul `operator` | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=50) | 50 |
+| T7 | Modul `itertools` | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=51) | 51–56 |
+| T8 | List/set/dict comprehensions kao zamena za `map`/`filter`/`reduce` | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=57) | 57–60 |
+| T9 | Regularni izrazi, modul `re` | [PY2](../docs/refs/VI%20-%202%20-%20Python%20II.pdf#page=62) | 62–65 |
+| L3 | Prepoznati i modifikovati algoritam obilaska sa vežbi (novi argumenti, povratna vrednost, nove funkcije); jedan obilazak po zadatku; definicija stabla traženja i disjunktnih puteva/podgrafova | [LAB3](../docs/lab/Laboratorijska%20vezba%203%20-%202022.pdf#page=1) | 1 |
+| L4 | Modifikovati algoritme sa vežbi; bez formalnih pravila koja direktno daju rešenje; graf stanja se ne formira unapred, već operatorom promene stanja; posebna funkcija za ciljno stanje | [LAB4](../docs/lab/VI%20Laboratorijska%20vezba%204.pdf#page=1) | 1 |
+| A1 | Format grafa (5); `breadth_first_search` sa `queue.Queue` (9–11); `depth_first_search` sa `queue.LifoQueue` (24–26); `hill_climbing_search` i graf sa heuristikom (41–44); `best_first_search` sa `queue.PriorityQueue` (56–59) | [AT1](../docs/refs/Algoritmi%20trazenja%20u%20Python-u%20(I%20deo).pdf#page=5) | 5–59 |
+| A2 | Grananje i ograničavanje (3); `a_star` i format težinskog grafa sa heuristikom (6–11); A* za problem konja: `get_destination`, `valid_move`, `h_function` (30–35) | [AT2](../docs/refs/VI%20-%204%20-%20Algoritmi%20trazenja%20u%20Python-u%20(II%20deo).pdf#page=6) | 3–35 |
+| S1 | Stablo traženja (9); uniformna cena (20); bidirekciono traženje (30); izbegavanje petlji: „ne kreiraj put koji sadrži petlje” (33) | [TR](../docs/refs/4%20Trazenje%20-%20Uvod.pdf#page=9) | 9–33 |
+
+## Strane bez relevantnih informacija
+
+Ove strane su pročitane, ali ne sadrže ništa specifično za predmet (pravila pisanja, dozvoljene
+biblioteke), već samo opšte gradivo o jeziku. Zato nisu unete u sažetak.
+
+- **PY1 (`docs/refs/python`): ceo PDF, 41/41 strana.** To je opšti uvod u Python: karakteristike
+  jezika, promenljive, tipovi (bool, int/float/complex, str, list, tuple, dict, set), operatori,
+  if/else, for/while, funkcije i `*args`/`**kwargs`. Nema pravila predmeta niti spiska biblioteka.
+  `*args`/`**kwargs` (str. 38–39) se ponavlja u PY2 na str. 31–32.
+- **PY2: 26/69 strana.**
+  - 1: naslovna
+  - 3–4: vrste rekurzije (glava/rep), primer faktorijela
+  - 6–7: funkcije prve klase i funkcije višeg reda (pojam)
+  - 10–16: monad primer, prednosti i mane FP, pojam memoizacije i lenjog izračunavanja
+  - 29–38: curry/uncurry/compose, `*args`/`**kwargs`, dekoratori (tehnike bez pravila)
+  - 61: Fibonači preko generatora (primer)
+  - 67–69: sintaksa `match`/`case` (samo uslov verzije sa str. 66 je unet)

@@ -1,0 +1,97 @@
+# Opšta pravila
+
+Važe za svaki fajl u `examples/`. Pravila o čistim funkcijama su u
+[funkcionalni_stil.md](funkcionalni_stil.md).
+
+## Fajl rešenja
+
+- Jedan zadatak je u jednom fajlu: `examples/labN/zadatakNN_imefunkcije.py`, gde je `NN`
+  dvocifren broj zadatka (`zadatak03_udaljenosti.py`). (pravilo repozitorijuma, `CLAUDE.md`)
+- Redosled u fajlu je uvek isti:
+  1. zaglavlje (docstring modula),
+  2. importi,
+  3. funkcije, pomoćne pre glavne,
+  4. blok `if __name__ == "__main__":`.
+- **Zaglavlje** počinje redom `"""Lab vežba N – Zadatak M: naslov`, a posle praznog reda sledi
+  kratak opis zadatka. U lab 3 i 4 tu piše i koji algoritam sa vežbi je izmenjen i kako. U lab 4
+  piše i šta je stanje, šta radi operator (`nova_stanja`), a šta `cilj`.
+- Kad primer iz PDF-a greši ili zove funkciju drugim imenom, to se navodi u zaglavlju kao
+  `Napomena:` (lab 1, zadaci 7 i 12).
+- **Blok `main`** poziva primer iz PDF-a. Ispod poziva je komentar `# očekivano: ...` sa
+  rezultatom koji je proveren pokretanjem.
+
+```python
+"""Lab vežba 3 – Zadatak 3: udaljenosti od čvora
+
+Za usmereni graf i početni čvor S vraća niz parova (čvor, udaljenost od S).
+
+Izmena breadth_first_search sa vežbi: nema ciljnog čvora, pa se obilazi ceo
+deo grafa dostupan iz S. ...
+"""
+
+import queue
+
+
+def udaljenosti(graph, start):
+    ...
+
+
+if __name__ == "__main__":
+    graf = {...}
+    print(udaljenosti(graf, "A"))
+    # očekivano: [('A', 0), ('B', 1), ...]
+```
+
+## Importi `[I1]`
+
+- Importi su na vrhu fajla, odmah posle zaglavlja. Ne pišu se unutar funkcije.
+- Dozvoljena su samo četiri oblika (PY2 str. 39):
+  `import m`, `from m import f`, `from m import *`, `from m import f as g`.
+- **Relativni import (`from . import f`) se ne koristi**: „nećemo ih koristiti” (PY2 str. 39).
+
+Kako se uvozi svaki modul iz materijala:
+
+| Modul | Import | Upotreba | Izvor |
+|---|---|---|---|
+| `queue` | `import queue` | `queue.Queue(...)`, `queue.LifoQueue(...)`, `queue.PriorityQueue(...)` | AT1 str. 9, 24, 56 |
+| `functools` | `from functools import reduce` (isto `cache`, `lru_cache`, `partial`) | `reduce(f, kolekcija)` | PY2 str. 45, 47–49 |
+| `itertools` | `from itertools import pairwise` ili `from itertools import *` | `pairwise(lista)` | PY2 str. 51, 61 |
+| `operator` | `import operator` | `operator.add`, `operator.pow` | PY2 str. 50 |
+| `re` | `import re` | `re.findall(r"...", s)` | PY2 str. 62–64 |
+| `tail_recursive` | `from tail_recursive import tail_recursive` | `@tail_recursive`, `f.tail_call(...)` | PY2 str. 40–41 |
+
+- `queue` se uvozi celim modulom i klase se pišu sa prefiksom (`queue.Queue`), kao u AT1.
+  Ne piše se `from queue import Queue`.
+
+## Funkcije
+
+- **Nema docstring-a u funkciji.** Opis je u zaglavlju fajla. (odluka: nijedna funkcija na
+  vežbama nema docstring)
+- Kratak `#` komentar u redu iznad koda je dozvoljen (AT3 str. 122, PY2 str. 61).
+- **Nema anotacija tipova** (`def f(x: int) -> list`). Kod algoritama sa vežbi ih skoro nema,
+  samo `pos: tuple` i `stanje: list[list]` (AT3 str. 122 i 130). U PY2 su anotacije tema
+  predavanja (str. 10), a ne način pisanja.
+- Lab 1: pomoćne funkcije se ne pišu `[L1]`, vidi [lab1.md](lab1.md). Lab 3 i 4: pomoćne funkcije
+  su dozvoljene `[L3]`.
+
+## Klase i dunder imena
+
+- **Ne pišu se klase.** Jedina klasa na vežbama je `Symbol` (AT3 str. 5). Ona služi samo da se
+  čvorovi pišu bez navodnika, a rešenja za čvorove koriste stringove i tuple.
+- Od imena oblika `__ime__` koriste se samo ona sa liste u [dunder.md](../dunder.md). Specijalne
+  metode (`__init__`, `__eq__`, `__lt__`, ...) se ne definišu.
+
+## Ispis i unos `[F3]`
+
+- `print` i `input` stoje **samo** u bloku `if __name__ == "__main__":`, ili u posebnoj funkciji
+  koja služi samo za prikaz ili igru, kao `print_table` i `igra` (AT3 str. 130–131).
+- Funkcija koja računa rešenje nema `print`. Ono što bi ispisala, vraća sa `return`.
+- Poziv `process(node)` iz kostura sa vežbi se izostavlja, jer je to mesto za ispis (AT1 str. 10).
+
+## Izrazi
+
+- Uslovni izraz `a if uslov else b` je dozvoljen (AT3 str. 7 i 11, PY2 str. 21):
+  `return stablo[stanje] if stanje in stablo else None`.
+- `is` i `is not` se koriste **samo** sa `None` (`prev is not None`, `node is None`). Sve ostalo
+  se poredi sa `==`. Razlog je u [zamene.md](zamene.md).
+- `match`/`case` je dozvoljen (PY2 str. 66–68), pa zato važi Python ≥ 3.10 `[V1]`.

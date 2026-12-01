@@ -1,0 +1,78 @@
+# Pravila pisanja koda
+
+Pravila u ovom folderu **moraju** da se poštuju u svakom rešenju u `examples/`. Kod projekta
+(`projekat/`) za sada nije usklađen sa njima.
+
+Svako pravilo ima izvor: stranu u materijalu predmeta ili oznaku iz `CLAUDE.md` (npr. `[F2]`).
+Kad materijal ćuti ili sam sebi protivreči, pravilo je **odluka** repozitorijuma i uz njega piše
+zašto je tako odlučeno. Ovde su samo pravila za koja smo sigurni. Šta je slobodno piše na kraju
+ovog fajla.
+
+## Osnovno pravilo
+
+Kod se piše kao na računskim vežbama:
+
+1. deo algoritma koji postoji na vežbama piše se **istim imenima i istim naredbama**;
+2. izmene i nove funkcije pišu se u istom stilu, sa istim strukturama podataka i idiomima;
+3. Python prečica koja na vežbama ne postoji ne koristi se tamo gde vežbe imaju svoj idiom.
+
+Kad se pravilo iz ovog foldera i kod sa vežbi razlikuju, važi pravilo. Takvih mesta je malo i uz
+svako piše razlog (npr. `==` umesto `is`, `set()` umesto `set(start)`).
+
+## Fajlovi
+
+| Fajl | Šta pokriva |
+|---|---|
+| [opste.md](opste.md) | oblik fajla rešenja, importi, komentari, anotacije, klase, ispis |
+| [funkcionalni_stil.md](funkcionalni_stil.md) | čiste funkcije, argumenti se ne menjaju, globalne promenljive, rekurzija |
+| [zamene.md](zamene.md) | **šta se piše umesto čega**, sve zamene na jednom mestu |
+| [imena.md](imena.md) | imena funkcija i promenljivih |
+| [lab1.md](lab1.md) | lab 1: jedna funkcija, `map`/`filter`/`reduce`, comprehension |
+| [pretraga/kostur.md](pretraga/kostur.md) | kostur `breadth_first_search` i šta je isto u sva četiri algoritma iz AT1 |
+| [pretraga/varijante.md](pretraga/varijante.md) | dubina, planinarenje, prvo-najbolji: šta se razlikuje od širine |
+| [pretraga/a_star.md](pretraga/a_star.md) | A* nad grafom i nad prostorom stanja |
+| [pretraga/izmene.md](pretraga/izmene.md) | kako se kostur menja (lab 3): ceo graf, putevi u redu, novi rečnici |
+| [pretraga/prostor_stanja.md](pretraga/prostor_stanja.md) | lab 4: `nova_stanja`, `cilj`, `h_function`, oblik stanja |
+| [pretraga/min_max.md](pretraga/min_max.md) | Min-Max i α-β odsecanje (projekat, faza III) |
+
+Srodno: [dunder.md](../dunder.md) (dozvoljena `__imena__`), [itertools.md](../itertools.md)
+(funkcije iz `itertools`), [REFERENCE.md](../REFERENCE.md) (oznake `[F2]`, `[L3]` i strane).
+
+## Oznake izvora
+
+Strana je redni broj strane u PDF fajlu.
+
+| Oznaka | PDF |
+|---|---|
+| AT1 | [Algoritmi traženja u Python-u (I deo)](../../docs/refs/Algoritmi%20trazenja%20u%20Python-u%20(I%20deo).pdf): širina, dubina, planinarenje, prvo-najbolji |
+| AT2 | [Algoritmi traženja u Python-u (II deo)](../../docs/refs/VI%20-%204%20-%20Algoritmi%20trazenja%20u%20Python-u%20(II%20deo).pdf): A*, problem konja |
+| AT3 | [Algoritmi traženja u Python-u (III deo)](../../docs/refs/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf): Min-Max, α-β, iks-oks |
+| PY1 | [Python](../../docs/refs/python): osnove jezika |
+| PY2 | [Python II](../../docs/refs/VI%20-%202%20-%20Python%20II.pdf): funkcionalno programiranje |
+| LAB1, LAB3, LAB4 | tekstovi lab vežbi u [docs/lab/](../../docs/lab/) |
+
+## Šta je slobodno
+
+Ovo materijal piše na oba načina, pa nije pravilo. Bira se jedno i drži se u celom fajlu.
+
+- Navodnici: `'A'` ili `"A"`.
+- Prazna lista ili rečnik u **novoj pomoćnoj** funkciji: `[]` i `{}` ili `list()` i `dict()`
+  (AT2 piše `[]`, AT1 piše `list()`). U kodu izvedenom iz kostura važi oblik kostura
+  ([pretraga/kostur.md](pretraga/kostur.md)).
+- Provera ispravnosti: jedan logički izraz (`validno`, AT3 str. 122) ili `if` sa
+  `return False` i `return True` (`valid_move`, AT2 str. 34).
+- Lista iz generatora: `[x for x in ...]` ili `list(x for x in ...)` (AT2 str. 34).
+- `lambda x, y: x + y` ili `operator.add` (PY2 str. 45 i 50).
+- Susedni parovi: `zip(lista, lista[1:])` ili `pairwise(lista)` (PY2 str. 28 i 54).
+- Ispis u `main` bloku: f-string ili `.format` (AT3 str. 130–131).
+- Ime pomoćne varijante u lab 1: PY2 koristi `camelCase` (`factorialRR`, `kvadratPP`), AT1–AT3
+  `snake_case`.
+
+## Kako je dobijeno
+
+Iz AT1, AT2, AT3, PY1 i PY2 izvučen je tekst (`pdftotext -layout`) i pročitane su sve strane sa
+kodom. Za svaku funkciju i metodu zabeleženo je na kojim stranama se javlja. Pravilo je zapisano
+kad materijal piše jednu stvar dosledno, kad tekst vežbe nešto traži ili zabranjuje, ili kad je
+repozitorijum doneo odluku (tada piše „odluka”). Kod iz [pretraga/kostur.md](pretraga/kostur.md),
+[pretraga/a_star.md](pretraga/a_star.md) i [pretraga/min_max.md](pretraga/min_max.md) je pokrenut
+nad primerima sa slajdova i daje iste rezultate.
