@@ -9,8 +9,8 @@ koriste i zašto. Kratak sažetak je u [CLAUDE.md](../../CLAUDE.md), a ovde je d
 2. Pre nove celine prvo svež `master`: `git switch master` i `git pull`.
 3. Svaka celina ide na svoju granu sa tipom: `git switch -c docs/ime-grane`.
 4. Commit na grani, pa push grane: `git push -u origin docs/ime-grane`.
-5. Pull Request istog tipa ka `master`-u (`docs/ opis`), sa opisom `## Promene` / `## Pravila`,
-   pregled, pa **squash merge**.
+5. Pull Request istog tipa, uvek ka `master`-u i nikad ka drugoj grani (`docs/ opis`), sa
+   opisom `## Promene` / `## Pravila`, pregled, pa **squash merge**.
 6. Ako GitHub prijavi konflikt: rebase grane na svež `master`, rešavanje konflikta, pa squash merge.
 7. Posle merge-a: `git switch master` i `git pull`.
 8. Nepovezane izmene idu u novi PR: nova grana od svežeg `master`-a, ne dopuna tekućeg PR-a.

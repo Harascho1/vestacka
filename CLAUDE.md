@@ -118,6 +118,9 @@ tu oblast. Ukratko:
   `master`-a, commit, `git push -u origin ime-grane`, pa PR ka `master`-u
   (`gh pr create --base master --head ime-grane ...`). Isto važi i kad korisnik traži samo
   „komituj”: grana i PR se podrazumevaju, osim ako korisnik izričito kaže drugačije.
+- **PR se otvara samo ka `master`-u.** U `gh pr create` je uvek `--base master`, nikad druga grana
+  (ni grana drugog PR-a, ni `dev`). Izmena koja zavisi od nespojenog PR-a ide na granu tog PR-a
+  ili čeka da on uđe u `master`. Detalji: [knowledge/workflow/git.md](knowledge/workflow/git.md).
 - Jedan PR nosi jednu celinu; ako se posle otvaranja PR-a traži još izmena, komituju se na istu
   granu i PR se sam dopuni.
 - **Svaki PR ima tip u imenu grane i u naslovu:** `fix/`, `docs/` ili `feat/`. `fix/` ispravlja

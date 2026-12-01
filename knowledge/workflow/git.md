@@ -87,6 +87,16 @@ gh pr create --base master --head tip/ime-grane --title "tip/ kratak opis" --bod
 PR ostaje otvoren za pregled; spajanje na `master` je odluka vlasnika repoa. Ako se posle
 otvaranja PR-a traži još izmena, komituju se na istu granu i PR se automatski dopuni.
 
+**PR se otvara samo ka `master`-u.** U `gh pr create` je uvek `--base master`. PR ka drugoj grani
+(grani drugog PR-a, `dev`-u ili bilo kojoj drugoj) se ne otvara:
+
+- PR spojen u drugu granu ne stiže u `master`, pa izmena ostaje van glavne grane.
+- Posle squash merge-a osnovnog PR-a, PR otvoren nad njegovom granom ponovo nosi njegove komitove i
+  dobija konflikte.
+
+Izmena koja zavisi od PR-a koji još nije spojen ide na granu tog PR-a, ako je ista celina. Ako
+nije, čeka da taj PR uđe u `master`, pa ide na novu granu od svežeg `master`-a.
+
 ## Kada se otvara novi PR
 
 Jedan PR nosi jednu celinu. Nova izmena koja ne zavisi od tekućeg PR-a i ne menja istu stvar je
