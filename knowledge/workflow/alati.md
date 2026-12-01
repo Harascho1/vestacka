@@ -16,9 +16,10 @@
 - **Mala slova:** i ime grane i naslov PR-a su uvek malim slovima.
 - **Grane:** posle tipa kratko, kebab-case, bez dijakritika, opisuje izmenu
   (`docs/pravilo-grana-i-pr`).
-- **Commit:** prva linija u imperativu i kratka; po potrebi telo sa tačkama.
-- **PR:** naslov sa tipom, malim slovima, telo sa „Šta” i „Zašto”; jedan PR nosi jednu celinu.
-  Nepovezana izmena = nova grana od `master`-a i novi PR.
+- **Commit:** jedna kratka linija u imperativu; bez tela osim ako baš mora.
+- **PR:** naslov sa tipom, malim slovima; opis `## Promene`, a uz izmene `.md` i `## Pravila`
+  ([pr.md](pr.md)); jedan PR nosi jednu celinu. Nepovezana izmena = nova grana od `master`-a i
+  novi PR.
 - **Jezik:** srpski, kao i ostatak repoa.
 
 ## Komande koje se koriste

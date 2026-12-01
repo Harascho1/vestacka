@@ -8,7 +8,8 @@ koriste i zašto. Kratak sažetak je u [CLAUDE.md](../../CLAUDE.md), a ovde je d
 1. `master` je zaštićen: direktan push odbija [`.githooks/pre-push`](../../.githooks/pre-push).
 2. Svaka celina ide na svoju granu sa tipom: `git switch -c docs/ime-grane`.
 3. Commit na grani, pa push grane: `git push -u origin docs/ime-grane`.
-4. Pull Request istog tipa ka `master`-u (`docs/ opis`), pregled, pa merge.
+4. Pull Request istog tipa ka `master`-u (`docs/ opis`), sa opisom `## Promene` / `## Pravila`,
+   pregled, pa merge.
 5. Posle merge-a: `git switch master` i `git pull`.
 6. Nepovezane izmene idu u novi PR: nova grana od svežeg `master`-a, ne dopuna tekućeg PR-a.
 
@@ -22,6 +23,7 @@ PR-a su uvek malim slovima. Detalji: [tipovi.md](tipovi.md). Kada je izmena nova
 |---|---|
 | [git.md](git.md) | zašto je `master` zaštićen, kako se uključuje hook, grane, push, PR, izuzeci |
 | [tipovi.md](tipovi.md) | `fix/`, `docs/` ili `feat/`: kada koji tip i primeri |
+| [pr.md](pr.md) | naslov, opis PR-a (`## Promene`, `## Pravila`) i kratke commit poruke |
 | [alati.md](alati.md) | šta se koristi (Git, GitHub, `gh`, hook, shell) i zašto |
 
 ## Uključivanje hooka
