@@ -72,8 +72,6 @@ upisuje se ovde.
   nisu dozvoljene.
 - Svaka druga klasa ili biblioteka traži novu potvrdu. Primer je `json` iz
   [plana faza II i III](../projekat/PLAN_faza_II_III.md).
-- **Nije prihvaćeno:** engleski naziv fajla `territory_duel.py`. Nova imena su srpska
-  ([imena.md](imena.md)), pa fajl treba preimenovati.
 
 ## Šta je slobodno
 
