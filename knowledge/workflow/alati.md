@@ -8,6 +8,7 @@
 | `.githooks/pre-push` | odbija push na `master` | sprečava grešku pre nego što izmena ode na glavnu granu |
 | `git config core.hooksPath` | uključuje hook u klonu | Git ne deli hookove automatski, pa se svaki klon uključuje jednom |
 | POSIX `sh` | jezik hooka | radi na Linuxu, macOS-u i u Git for Windows, bez dodatnih zavisnosti |
+| GitHub Actions (`.github/workflows/review.yml`) | Luka se dodaje za review kad PR otvori neko drugi | `CODEOWNERS` na privatnom repou sa Free planom ne traži review; vidi [git.md](git.md) |
 
 ## Konvencije
 
