@@ -20,6 +20,8 @@
 - **PR:** naslov sa tipom, malim slovima; opis `## Promene`, a uz izmene `.md` i `## Pravila`
   ([pr.md](pr.md)); jedan PR nosi jednu celinu. Nepovezana izmena = nova grana od `master`-a i
   novi PR.
+- **Merge:** uvek squash. Ako ima konflikta, rebase na svež `master`, rešavanje konflikta, pa
+  squash merge ([pr.md](pr.md)).
 - **Jezik:** srpski, kao i ostatak repoa.
 
 ## Komande koje se koriste

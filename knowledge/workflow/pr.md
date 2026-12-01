@@ -41,3 +41,23 @@ Primer:
 
 Poruka komita je **jedna kratka linija**, u imperativu, bez tela osim ako baš mora. Detalji idu u
 PR opis, ne u komit.
+
+## Spajanje
+
+Merge PR-a je **uvek squash** — na `master` dolazi jedan komit po PR-u.
+
+Ako GitHub prijavi konflikt, grana se prvo rebase-uje na svež `master`, pa se konflikt rešava:
+
+```bash
+git switch master
+git pull
+git switch tip/ime-grane
+git rebase master
+# rešavanje konflikta: izmeni fajlove, pa
+git add -A
+git rebase --continue
+git push --force-with-lease
+```
+
+Posle uspešnog rebase-a PR se spaja squash-om. U granu se ne radi `git merge master`, a umesto
+`--force` koristi se `--force-with-lease`.

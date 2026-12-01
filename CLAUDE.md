@@ -110,6 +110,9 @@ menjanja rešenja pročitati fajl za tu oblast. Ukratko:
 - **Opis PR-a ima `## Promene`**, a ako PR dodaje ili menja `.md` fajl, i **`## Pravila`** sa
   pravilima koja su dodata ili izmenjena. Šablon: [knowledge/workflow/pr.md](knowledge/workflow/pr.md).
 - **Commit poruka je jedna kratka linija**; telo samo izuzetno, detalji idu u opis PR-a.
+- **Merge PR-a je uvek squash.** Ako ima konflikta, grana se rebase-uje na svež `master`,
+  konflikti se reše, pa `git push --force-with-lease` i squash merge. Detalji:
+  [knowledge/workflow/pr.md](knowledge/workflow/pr.md).
 - **Nepovezane izmene ne idu u isti PR.** Ako nova izmena ne zavisi od otvorenog PR-a i ne menja
   istu stvar, to je nova celina: predloži novu granu od svežeg `master`-a i novi PR, umesto da je
   dodaješ u tekući. Primer: „urađi lab 5 i napravi PR”, pa kasnije „napravi novi githook” → druga
