@@ -6,13 +6,14 @@ koriste i zašto. Kratak sažetak je u [CLAUDE.md](../../CLAUDE.md), a ovde je d
 ## Pravila ukratko
 
 1. `master` je zaštićen: direktan push odbija [`.githooks/pre-push`](../../.githooks/pre-push).
-2. Svaka celina ide na svoju granu sa tipom: `git switch -c docs/ime-grane`.
-3. Commit na grani, pa push grane: `git push -u origin docs/ime-grane`.
-4. Pull Request istog tipa ka `master`-u (`docs/ opis`), sa opisom `## Promene` / `## Pravila`,
+2. Pre nove celine prvo svež `master`: `git switch master` i `git pull`.
+3. Svaka celina ide na svoju granu sa tipom: `git switch -c docs/ime-grane`.
+4. Commit na grani, pa push grane: `git push -u origin docs/ime-grane`.
+5. Pull Request istog tipa ka `master`-u (`docs/ opis`), sa opisom `## Promene` / `## Pravila`,
    pregled, pa **squash merge**.
-5. Ako GitHub prijavi konflikt: rebase grane na svež `master`, rešavanje konflikta, pa squash merge.
-6. Posle merge-a: `git switch master` i `git pull`.
-7. Nepovezane izmene idu u novi PR: nova grana od svežeg `master`-a, ne dopuna tekućeg PR-a.
+6. Ako GitHub prijavi konflikt: rebase grane na svež `master`, rešavanje konflikta, pa squash merge.
+7. Posle merge-a: `git switch master` i `git pull`.
+8. Nepovezane izmene idu u novi PR: nova grana od svežeg `master`-a, ne dopuna tekućeg PR-a.
 
 Tip je `fix/`, `docs/` ili `feat/` i piše se i u imenu grane i u naslovu PR-a. Ime grane i naslov
 PR-a su uvek malim slovima. Detalji: [tipovi.md](tipovi.md). Kada je izmena nova celina:
@@ -22,6 +23,7 @@ PR-a su uvek malim slovima. Detalji: [tipovi.md](tipovi.md). Kada je izmena nova
 
 | Fajl | Sadržaj |
 |---|---|
+| [pocetak.md](pocetak.md) | prvo svež `master`: `git switch master`, `git pull`, pa nova grana |
 | [git.md](git.md) | zašto je `master` zaštićen, kako se uključuje hook, grane, push, PR, izuzeci |
 | [tipovi.md](tipovi.md) | `fix/`, `docs/` ili `feat/`: kada koji tip i primeri |
 | [pr.md](pr.md) | naslov, opis PR-a (`## Promene`, `## Pravila`) i kratke commit poruke |
