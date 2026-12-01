@@ -9,6 +9,7 @@
 | `git config core.hooksPath` | uključuje hook u klonu | Git ne deli hookove automatski, pa se svaki klon uključuje jednom |
 | POSIX `sh` | jezik hooka | radi na Linuxu, macOS-u i u Git for Windows, bez dodatnih zavisnosti |
 | GitHub Actions (`.github/workflows/review.yml`) | Luka se dodaje za review kad PR otvori neko drugi | `CODEOWNERS` na privatnom repou sa Free planom ne traži review; vidi [git.md](git.md) |
+| GitHub Actions (`.github/workflows/tip-pr.yml`) | proverava da naslov PR-a i ime grane počinju sa `fix/`, `docs/` ili `feat/`, sa istim tipom | pogrešan tip se vidi na PR-u pre merge-a; vidi [tipovi.md](tipovi.md) |
 
 ## Konvencije
 
