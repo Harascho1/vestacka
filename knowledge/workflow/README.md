@@ -1,0 +1,35 @@
+# Workflow – kako se radi na repou
+
+Ovde su sva uputstva o toku rada: grane, commitovi, push i Pull Request, kao i alati koji se
+koriste i zašto. Kratak sažetak je u [CLAUDE.md](../../CLAUDE.md), a ovde je detalj.
+
+## Pravila ukratko
+
+1. `master` je zaštićen: direktan push odbija [`.githooks/pre-push`](../../.githooks/pre-push).
+2. Svaka celina ide na svoju granu sa tipom: `git switch -c docs/ime-grane`.
+3. Commit na grani, pa push grane: `git push -u origin docs/ime-grane`.
+4. Pull Request istog tipa ka `master`-u (`docs/ opis`), pregled, pa merge.
+5. Posle merge-a: `git switch master` i `git pull`.
+6. Nepovezane izmene idu u novi PR: nova grana od svežeg `master`-a, ne dopuna tekućeg PR-a.
+
+Tip je `fix/`, `docs/` ili `feat/` i piše se i u imenu grane i u naslovu PR-a. Ime grane i naslov
+PR-a su uvek malim slovima. Detalji: [tipovi.md](tipovi.md). Kada je izmena nova celina:
+[git.md](git.md).
+
+## Fajlovi
+
+| Fajl | Sadržaj |
+|---|---|
+| [git.md](git.md) | zašto je `master` zaštićen, kako se uključuje hook, grane, push, PR, izuzeci |
+| [tipovi.md](tipovi.md) | `fix/`, `docs/` ili `feat/`: kada koji tip i primeri |
+| [alati.md](alati.md) | šta se koristi (Git, GitHub, `gh`, hook, shell) i zašto |
+
+## Uključivanje hooka
+
+Jednom po klonu:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Detalji i provera: [git.md](git.md).

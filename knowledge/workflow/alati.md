@@ -1,0 +1,43 @@
+# Alati u workflow-u i zašto baš oni
+
+| Alat | Za šta se koristi | Zašto |
+|---|---|---|
+| Git | verzionisanje, grane, commitovi, istorija | jedini alat koji repo već koristi; grane su jeftine i svaka celina može zasebno da se pregleda |
+| GitHub | čuvanje repoa, Pull Request, merge | PR daje pregled i komentare pre spajanja; repo je već tamo |
+| `gh` CLI | pravljenje i pregled PR-a iz terminala | iste komande svaki put, bez klikanja po sajtu; prijavljen je preko SSH (`gh auth status`) |
+| `.githooks/pre-push` | odbija push na `master` | sprečava grešku pre nego što izmena ode na glavnu granu |
+| `git config core.hooksPath` | uključuje hook u klonu | Git ne deli hookove automatski, pa se svaki klon uključuje jednom |
+| POSIX `sh` | jezik hooka | radi na Linuxu, macOS-u i u Git for Windows, bez dodatnih zavisnosti |
+
+## Konvencije
+
+- **Tip PR-a:** `fix/`, `docs/` ili `feat/` — i u imenu grane (`docs/ime-grane`) i na početku
+  naslova PR-a (`docs/ opis`). Detalji i primeri: [tipovi.md](tipovi.md).
+- **Mala slova:** i ime grane i naslov PR-a su uvek malim slovima.
+- **Grane:** posle tipa kratko, kebab-case, bez dijakritika, opisuje izmenu
+  (`docs/pravilo-grana-i-pr`).
+- **Commit:** prva linija u imperativu i kratka; po potrebi telo sa tačkama.
+- **PR:** naslov sa tipom, malim slovima, telo sa „Šta” i „Zašto”; jedan PR nosi jednu celinu.
+  Nepovezana izmena = nova grana od `master`-a i novi PR.
+- **Jezik:** srpski, kao i ostatak repoa.
+
+## Komande koje se koriste
+
+```bash
+git switch master              # svež master pre nove celine
+git pull
+git switch -c docs/ime-grane
+git add -A
+git commit -m "kratak opis"
+git push -u origin docs/ime-grane
+gh pr create --base master --head docs/ime-grane --title "docs/ kratak opis" --body "šta i zašto"
+gh pr view --web               # pregled PR-a
+```
+
+Merge PR-a se radi na GitHubu posle pregleda; posle njega `git switch master` i `git pull`.
+
+## Zašto ne direktno na `master`
+
+Direktan push bi zaobišao pregled i mogao da unese grešku u granu koju svi koriste. Hook je prva
+linija odbrane, a PR je mesto gde se izmena vidi pre spajanja. Detalji:
+[git.md](git.md).
