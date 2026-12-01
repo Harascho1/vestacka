@@ -1,7 +1,8 @@
 # Pravila pisanja koda
 
-Pravila u ovom folderu **moraju** da se poštuju u svakom rešenju u `examples/`. Kod projekta
-(`projekat/`) za sada nije usklađen sa njima.
+Pravila u ovom folderu **moraju** da se poštuju u svakom rešenju u `examples/`, bez izuzetka. Za
+kod projekta (`projekat/`) važe ista pravila, osim odstupanja koja je Luka lično prihvatio:
+[Odstupanja u projektu](#odstupanja-u-projektu).
 
 Svako pravilo ima izvor: stranu u materijalu predmeta ili oznaku iz `CLAUDE.md` (npr. `[F2]`).
 Kad materijal ćuti ili sam sebi protivreči, pravilo je **odluka** repozitorijuma i uz njega piše
@@ -53,6 +54,24 @@ Strana je redni broj strane u PDF fajlu.
 | PY1 | [Python](../../docs/refs/python): osnove jezika |
 | PY2 | [Python II](../../docs/refs/VI%20-%202%20-%20Python%20II.pdf): funkcionalno programiranje |
 | LAB1, LAB3, LAB4 | tekstovi lab vežbi u [docs/lab/](../../docs/lab/) |
+
+## Odstupanja u projektu
+
+U `projekat/` važe sva pravila iz ovog foldera, osim odstupanja iz tabele. Odstupanje važi tek
+kad ga Luka lično prihvati. Dok to ne uradi, novo odstupanje se ne uvodi u kod, a kad ga prihvati,
+upisuje se ovde.
+
+| Prihvaćeno odstupanje | Pravilo od kog se odstupa |
+|---|---|
+| Docstring u funkciji, odmah ispod reda `def` | nema docstring-a ([opste.md](opste.md#funkcije)) |
+| Klasa `IgraGUI` za tkinter GUI, sa `__init__` i metodama | ne pišu se klase i ne definišu se specijalne metode ([opste.md](opste.md#klase-i-dunder-imena)) |
+| Konstante modula: `NEUTRALNO`, `P1`, `P2`, `PALETA`, `VELICINA_TABLE`, `RAZMAK` | konstanta se prosleđuje argumentom `[F1]` ([funkcionalni_stil.md](funkcionalni_stil.md#nema-globalnih-promenljivih-f1)) |
+| Biblioteke `tkinter` i `random` | materijal ne pominje biblioteke van liste u `CLAUDE.md` („Biblioteke i alati”) |
+
+- Konstanta modula se posle dodele ne menja. Promenljive modula, `global` i `nonlocal` i dalje
+  nisu dozvoljene.
+- Svaka druga klasa ili biblioteka traži novu potvrdu. Primer je `json` iz
+  [plana faza II i III](../projekat/PLAN_faza_II_III.md).
 
 ## Šta je slobodno
 

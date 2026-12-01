@@ -35,9 +35,12 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
   grana, agent u prvoj rečenici ponudi `/cleanup`; ništa se ne briše bez Lukine potvrde.
 
 ## Pravila pisanja koda
-Sav kod **mora** da poštuje pravila iz [knowledge/pravila/](knowledge/pravila/README.md). Tamo je
-za svako pravilo šta se piše, šta se ne piše, primer i strana u materijalu. Pre pisanja ili
-menjanja rešenja pročitati fajl za tu oblast. Ukratko:
+Kod u `examples/` **mora** da poštuje pravila iz [knowledge/pravila/](knowledge/pravila/README.md),
+bez izuzetka. Kod projekta (`projekat/`) poštuje ista pravila, osim odstupanja koja je Luka lično
+prihvatio ([spisak](knowledge/pravila/README.md#odstupanja-u-projektu)). Novo odstupanje u
+projektu se ne uvodi bez Lukine potvrde. U `knowledge/pravila/` je za svako pravilo šta se piše,
+šta se ne piše, primer i strana u materijalu. Pre pisanja ili menjanja rešenja pročitati fajl za
+tu oblast. Ukratko:
 
 - Kod se **uvek** piše kao na računskim vežbama: ista imena, strukture i idiomi. Gde vežbe imaju
   svoj idiom, piše se on, a ne Python prečica: `path.reverse()`, a ne `path[::-1]`;
@@ -55,8 +58,9 @@ menjanja rešenja pročitati fajl za tu oblast. Ukratko:
   - `sorted(...)` umesto `lista.sort()`, jer ne menja prosleđenu kolekciju `[F4]`
   - Python nema optimizaciju repne rekurzije, pa se obilazak grafa piše iterativno `[F5]`
 - Čvorovi i stanja se porede sa `==`, a `is` samo sa `None` (odluka, AT1 piše `is`).
-- Fajl: zaglavlje, importi, funkcije, `main` blok. U funkcijama nema docstring-a, anotacija
-  tipova ni klasa: [opste.md](knowledge/pravila/opste.md).
+- Fajl: zaglavlje, importi, funkcije, `main` blok. U rešenjima (`examples/`) nema docstring-a u
+  funkciji, a u kodu projekta (`projekat/`) je dozvoljen. Nema anotacija tipova ni klasa:
+  [opste.md](knowledge/pravila/opste.md).
 - Dunder imena (`__ime__`): koriste se samo ona iz [knowledge/dunder.md](knowledge/dunder.md).
 - Importi: `import m`, `from m import f`, `from m import *`, `from m import f as g`.
   Relativni importi (`from . import ...`) se **ne koriste**. `[I1]`

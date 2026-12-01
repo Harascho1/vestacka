@@ -85,8 +85,10 @@ Kako se uvozi svaki modul iz materijala:
 
 ## Funkcije
 
-- **Nema docstring-a u funkciji.** Opis je u zaglavlju fajla. (odluka: nijedna funkcija na
-  vežbama nema docstring)
+- **U rešenjima (`examples/`) nema docstring-a u funkciji.** Opis je u zaglavlju fajla. (odluka:
+  nijedna funkcija na vežbama nema docstring)
+- **U kodu projekta (`projekat/`) docstring u funkciji je dozvoljen** i piše se odmah ispod reda
+  `def`.
 - Kratak `#` komentar u redu iznad koda je dozvoljen (AT3 str. 122, PY2 str. 61).
 - **Nema anotacija tipova** (`def f(x: int) -> list`). Kod algoritama sa vežbi ih skoro nema,
   samo `pos: tuple` i `stanje: list[list]` (AT3 str. 122 i 130). U PY2 su anotacije tema
@@ -98,6 +100,8 @@ Kako se uvozi svaki modul iz materijala:
 
 - **Ne pišu se klase.** Jedina klasa na vežbama je `Symbol` (AT3 str. 5). Ona služi samo da se
   čvorovi pišu bez navodnika, a rešenja za čvorove koriste stringove i tuple.
+- U projektu je prihvaćena klasa `IgraGUI` za GUI
+  ([odstupanja u projektu](README.md#odstupanja-u-projektu)).
 - Od imena oblika `__ime__` koriste se samo ona sa liste u [dunder.md](../dunder.md). Specijalne
   metode (`__init__`, `__eq__`, `__lt__`, ...) se ne definišu.
 
