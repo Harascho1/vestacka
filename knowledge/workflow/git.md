@@ -42,10 +42,12 @@ Ako ova komanda nije pokrenuta, fajl postoji u repou ali Git ga ne izvršava.
 
 ## Kako se radi sa uključenim hookom
 
+`tip` u imenu grane je `fix`, `docs` ili `feat` — vidi [tipovi.md](tipovi.md).
+
 ```bash
 git switch master
 git pull
-git switch -c ime-grane
+git switch -c tip/ime-grane
 # izmene i commit
 git push -u origin ime-grane
 # zatim Pull Request ka master na GitHubu; posle merge-a:
@@ -56,10 +58,10 @@ git pull
 Ako su komitovi već napravljeni na lokalnom `master`:
 
 ```bash
-git branch ime-grane            # komitovi prelaze na novu granu
+git branch tip/ime-grane        # komitovi prelaze na novu granu
 git reset --hard origin/master  # lokalni master se vraća na stanje sa GitHuba
-git switch ime-grane
-git push -u origin ime-grane
+git switch tip/ime-grane
+git push -u origin tip/ime-grane
 ```
 
 ## Claude i commitovi
@@ -70,16 +72,29 @@ Isto pravilo važi i za Claude: **nijedan commit ne ide direktno na `master`**. 
 ```bash
 git switch master
 git pull
-git switch -c ime-grane
+git switch -c tip/ime-grane
 # izmene
 git add -A
 git commit -m "kratak opis"
-git push -u origin ime-grane
-gh pr create --base master --head ime-grane --title "kratak opis" --body "šta i zašto"
+git push -u origin tip/ime-grane
+gh pr create --base master --head tip/ime-grane --title "tip/ kratak opis" --body "šta i zašto"
 ```
 
 PR ostaje otvoren za pregled; spajanje na `master` je odluka vlasnika repoa. Ako se posle
 otvaranja PR-a traži još izmena, komituju se na istu granu i PR se automatski dopuni.
+
+## Kada se otvara novi PR
+
+Jedan PR nosi jednu celinu. Nova izmena koja ne zavisi od tekućeg PR-a i ne menja istu stvar je
+nova celina: nova grana od svežeg `master`-a i novi PR. Claude to predlaže sam kada prepozna da je
+zahtev nepovezan.
+
+- **Isti PR:** nastavak iste izmene, ispravka u istom zadatku ili vežbi, dokumentacija uz tu
+  izmenu.
+- **Novi PR:** druga lab vežba, drugi alat ili hook, nepovezana popravka ili nova funkcionalnost.
+
+Primer: „urađi lab vežbu 5 i napravi PR” → `feat/lab5`; kasnije „napravi novi githook” → nova
+grana `feat/novi-githook` i novi PR, ne dopuna PR-a za lab 5.
 
 ## Kada se sme preskočiti
 

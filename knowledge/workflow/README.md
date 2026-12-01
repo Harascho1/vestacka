@@ -6,16 +6,21 @@ koriste i zašto. Kratak sažetak je u [CLAUDE.md](../../CLAUDE.md), a ovde je d
 ## Pravila ukratko
 
 1. `master` je zaštićen: direktan push odbija [`.githooks/pre-push`](../../.githooks/pre-push).
-2. Svaka celina ide na svoju granu: `git switch -c ime-grane`.
-3. Commit na grani, pa push grane: `git push -u origin ime-grane`.
-4. Pull Request ka `master`-u: `gh pr create --base master`, pregled, pa merge.
+2. Svaka celina ide na svoju granu sa tipom: `git switch -c docs/ime-grane`.
+3. Commit na grani, pa push grane: `git push -u origin docs/ime-grane`.
+4. Pull Request istog tipa ka `master`-u (`docs/ Opis`), pregled, pa merge.
 5. Posle merge-a: `git switch master` i `git pull`.
+6. Nepovezane izmene idu u novi PR: nova grana od svežeg `master`-a, ne dopuna tekućeg PR-a.
+
+Tip je `fix/`, `docs/` ili `feat/` i piše se i u imenu grane i u naslovu PR-a. Detalji:
+[tipovi.md](tipovi.md). Kada je izmena nova celina: [git.md](git.md).
 
 ## Fajlovi
 
 | Fajl | Sadržaj |
 |---|---|
 | [git.md](git.md) | zašto je `master` zaštićen, kako se uključuje hook, grane, push, PR, izuzeci |
+| [tipovi.md](tipovi.md) | `fix/`, `docs/` ili `feat/`: kada koji tip i primeri |
 | [alati.md](alati.md) | šta se koristi (Git, GitHub, `gh`, hook, shell) i zašto |
 
 ## Uključivanje hooka

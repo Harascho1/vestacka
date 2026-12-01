@@ -6,7 +6,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     if [ "$remote_ref" = "refs/heads/master" ]; then
         echo "Greška: direktan push na master nije dozvoljen." >&2
         echo "Napravi granu, pushuj nju i otvori Pull Request:" >&2
-        echo "  git switch -c ime-grane" >&2
+        echo "  git switch -c tip/ime-grane   (tip: fix/, docs/ ili feat/)" >&2
         echo "  git push -u origin ime-grane" >&2
         echo "Detalji: knowledge/workflow/git.md" >&2
         exit 1

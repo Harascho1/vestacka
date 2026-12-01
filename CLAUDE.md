@@ -101,3 +101,11 @@ menjanja rešenja pročitati fajl za tu oblast. Ukratko:
   „komituj”: grana i PR se podrazumevaju, osim ako korisnik izričito kaže drugačije.
 - Jedan PR nosi jednu celinu; ako se posle otvaranja PR-a traži još izmena, komituju se na istu
   granu i PR se sam dopuni.
+- **Svaki PR ima tip u imenu grane i u naslovu:** `fix/`, `docs/` ili `feat/`. `fix/` ispravlja
+  pronađeni bug, `docs/` menja samo dokumentaciju (`knowledge/`, `CLAUDE.md`), a `feat/` dodaje
+  funkcionalnost ili novu lab vežbu (uglavnom kad u komitu ima koda). Detalji i primeri:
+  [knowledge/workflow/tipovi.md](knowledge/workflow/tipovi.md).
+- **Nepovezane izmene ne idu u isti PR.** Ako nova izmena ne zavisi od otvorenog PR-a i ne menja
+  istu stvar, to je nova celina: predloži novu granu od svežeg `master`-a i novi PR, umesto da je
+  dodaješ u tekući. Primer: „urađi lab 5 i napravi PR”, pa kasnije „napravi novi githook” → druga
+  grana i drugi PR. Detalji: [knowledge/workflow/git.md](knowledge/workflow/git.md).
