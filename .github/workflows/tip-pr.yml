@@ -1,0 +1,45 @@
+# Proverava da naslov PR-a i ime grane počinju tipom fix/, docs/ ili feat/, i da je tip isti.
+# Pravilo: knowledge/workflow/tipovi.md
+# Naslov i grana se prosleđuju kroz env, a ne direktno u skriptu, da tekst iz PR-a ne postane komanda.
+
+name: tip pr-a
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  proveri-tip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: naslov i grana počinju sa fix/, docs/ ili feat/
+        env:
+          NASLOV: ${{ github.event.pull_request.title }}
+          GRANA: ${{ github.event.pull_request.head.ref }}
+        shell: bash
+        run: |
+          greska=0
+          if [[ "$NASLOV" =~ ^(fix|docs|feat)/\ .+ ]]; then
+            tip_naslova="${BASH_REMATCH[1]}"
+          else
+            echo "::error::Naslov PR-a mora da počne sa fix/, docs/ ili feat/ i razmakom, npr. 'docs/ kratak opis'."
+            echo "Naslov: $NASLOV"
+            greska=1
+          fi
+          if [[ "$GRANA" =~ ^(fix|docs|feat)/.+ ]]; then
+            tip_grane="${BASH_REMATCH[1]}"
+          else
+            echo "::error::Ime grane mora da počne sa fix/, docs/ ili feat/, npr. 'docs/kratak-opis'."
+            echo "Grana: $GRANA"
+            greska=1
+          fi
+          if [ "$greska" = 0 ] && [ "$tip_naslova" != "$tip_grane" ]; then
+            echo "::error::Tip u naslovu ($tip_naslova/) i u imenu grane ($tip_grane/) mora da bude isti."
+            greska=1
+          fi
+          if [ "$greska" = 0 ]; then
+            echo "Tip PR-a: $tip_naslova/"
+          fi
+          exit "$greska"

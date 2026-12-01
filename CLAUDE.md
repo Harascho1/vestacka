@@ -125,7 +125,8 @@ tu oblast. Ukratko:
   granu i PR se sam dopuni.
 - **Svaki PR ima tip u imenu grane i u naslovu:** `fix/`, `docs/` ili `feat/`. `fix/` ispravlja
   pronađeni bug, `docs/` menja samo dokumentaciju (`knowledge/`, `CLAUDE.md`), a `feat/` dodaje
-  funkcionalnost ili novu lab vežbu (uglavnom kad u komitu ima koda). Detalji i primeri:
+  funkcionalnost ili novu lab vežbu (uglavnom kad u komitu ima koda). Tip u naslovu i grani
+  proverava `.github/workflows/tip-pr.yml`. Detalji i primeri:
   [knowledge/workflow/tipovi.md](knowledge/workflow/tipovi.md).
 - **Imena grana i naslovi PR-a su uvek malim slovima** (`docs/tipovi-pr`, `docs/ tipovi pr-a`).
   Grana je kebab-case bez dijakritika; naslov PR-a je običan tekst malim slovima.
