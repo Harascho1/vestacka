@@ -49,6 +49,8 @@ queue_paths.put(path + [dest])
 - Jedini izuzetak su oznake igrača `X` i `O` iz iks-oksa: na vežbama su konstante modula koje
   se nikad ne menjaju (AT3 str. 5 i 123). Podaci problema (tabla, veličina, cilj) i dalje idu
   kroz argumente.
+- U projektu su prihvaćene i konstante modula `NEUTRALNO`, `P1`, `P2`, `PALETA`,
+  `VELICINA_TABLE` i `RAZMAK` ([odstupanja u projektu](README.md#odstupanja-u-projektu)).
 
 ## Nema ulaza i izlaza `[F3]`
 

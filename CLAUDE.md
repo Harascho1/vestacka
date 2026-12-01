@@ -36,9 +36,12 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
   grana, agent u prvoj rečenici ponudi `/cleanup`; ništa se ne briše bez Lukine potvrde.
 
 ## Pravila pisanja koda
-Sav kod **mora** da poštuje pravila iz [knowledge/pravila/](knowledge/pravila/README.md). Tamo je
-za svako pravilo šta se piše, šta se ne piše, primer i strana u materijalu. Pre pisanja ili
-menjanja rešenja pročitati fajl za tu oblast. Ukratko:
+Kod u `examples/` **mora** da poštuje pravila iz [knowledge/pravila/](knowledge/pravila/README.md),
+bez izuzetka. Kod projekta (`projekat/`) poštuje ista pravila, osim odstupanja koja je Luka lično
+prihvatio ([spisak](knowledge/pravila/README.md#odstupanja-u-projektu)). Novo odstupanje u
+projektu se ne uvodi bez Lukine potvrde. U `knowledge/pravila/` je za svako pravilo šta se piše,
+šta se ne piše, primer i strana u materijalu. Pre pisanja ili menjanja rešenja pročitati fajl za
+tu oblast. Ukratko:
 
 - Kod se **uvek** piše kao na računskim vežbama: ista imena, strukture i idiomi. Gde vežbe imaju
   svoj idiom, piše se on, a ne Python prečica: `path.reverse()`, a ne `path[::-1]`;

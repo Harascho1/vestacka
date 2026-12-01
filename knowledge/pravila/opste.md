@@ -102,6 +102,8 @@ Kako se uvozi svaki modul iz materijala:
 
 - **Ne pišu se klase.** Jedina klasa na vežbama je `Symbol` (AT3 str. 5). Ona služi samo da se
   čvorovi pišu bez navodnika, a rešenja za čvorove koriste stringove i tuple.
+- U projektu je prihvaćena klasa `IgraGUI` za GUI
+  ([odstupanja u projektu](README.md#odstupanja-u-projektu)).
 - Od imena oblika `__ime__` koriste se samo ona sa liste u [dunder.md](../dunder.md). Specijalne
   metode (`__init__`, `__eq__`, `__lt__`, ...) se ne definišu.
 
