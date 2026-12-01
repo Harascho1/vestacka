@@ -56,6 +56,9 @@ git switch master
 git pull
 ```
 
+Merge je uvek squash. Ako PR prijavi konflikt, grana se rebase-uje na `master` i konflikt se
+rešava pre spajanja — vidi [pr.md](pr.md).
+
 Ako su komitovi već napravljeni na lokalnom `master`:
 
 ```bash
