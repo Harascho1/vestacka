@@ -25,6 +25,9 @@ git switch -c tip/ime-grane
 `git pull` je `fetch` + merge (ili rebase, kako je podešeno). Pošto na `master`-u nema lokalnih
 komitova, nema šta da se spaja — samo se preuzima stanje sa GitHuba.
 
+`/cleanup` posle brisanja mergovanih grana sam povuče `master` (samo fast-forward), pa je posle
+merge-a PR-a dovoljno `/cleanup`.
+
 Provera da je `master` svež:
 
 ```bash

@@ -5,6 +5,7 @@
 # Upotreba:
 #   tools/cleanup-merged-branches.sh list [--fetch]   # samo prikaži
 #   tools/cleanup-merged-branches.sh delete [--fetch] # obriši lokalno i na originu
+#   tools/cleanup-merged-branches.sh pull             # povuci podrazumevanu granu
 #   tools/cleanup-merged-branches.sh note             # tekst za početak sesije
 #
 # Grana je "tvoja" ako je vrh grane tvoj (git user.email) ili ako je
@@ -12,6 +13,8 @@
 # podrazumevanu granu ili ako joj je PR mergovan (pokriva squash merge).
 # Podrazumevana grana se nikad ne briše. Tekuća grana se briše samo ako je
 # mergovana, tvoja i radni prostor je čist, pa se prvo pređe na podrazumevanu.
+# pull uvek radi fetch i samo fast-forward lokalne podrazumevane grane; ako ona
+# ima svoje komitove ili izmene smetaju, preskače se i ništa se ne menja.
 
 set -uo pipefail
 
@@ -22,11 +25,12 @@ for arg in "$@"; do
     case "$arg" in
         list) mode="list" ;;
         delete) mode="delete" ;;
+        pull) mode="pull" ;;
         note) mode="note" ;;
         --fetch) fetch=1 ;;
         --no-fetch) fetch=0 ;;
         -h|--help)
-            sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+            sed -n '2,/^[^#]/{/^#/p}' "$0" | sed 's/^# \{0,1\}//'
             exit 0
             ;;
         *)
@@ -42,6 +46,10 @@ fi
 
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 cd "$root" || exit 0
+
+if [ "$mode" = "pull" ]; then
+    fetch=1
+fi
 
 if [ "$fetch" = 1 ]; then
     git fetch --prune --quiet origin >/dev/null 2>&1 || true
@@ -69,6 +77,41 @@ if ! git rev-parse --verify --quiet "$base" >/dev/null 2>&1; then
 fi
 
 current=$(git rev-parse --abbrev-ref HEAD 2>/dev/null) || current=""
+
+if [ "$mode" = "pull" ]; then
+    if ! git rev-parse --verify --quiet "refs/remotes/origin/$default" >/dev/null 2>&1; then
+        printf 'skipped\tpull\t%s\tnema origin/%s\n' "$default" "$default"
+        exit 0
+    fi
+    if ! git show-ref --verify --quiet "refs/heads/$default"; then
+        printf 'skipped\tpull\t%s\tnema lokalne grane %s\n' "$default" "$default"
+        exit 0
+    fi
+    old=$(git rev-parse "refs/heads/$default")
+    new=$(git rev-parse "refs/remotes/origin/$default")
+    if [ "$old" = "$new" ]; then
+        printf 'uptodate\tpull\t%s\n' "$default"
+        exit 0
+    fi
+    if ! git merge-base --is-ancestor "$old" "$new" 2>/dev/null; then
+        printf 'skipped\tpull\t%s\tlokalni %s ima komite kojih nema na origin/%s\n' \
+            "$default" "$default" "$default"
+        exit 0
+    fi
+    count=$(git rev-list --count "$old..$new")
+    if [ "$current" = "$default" ]; then
+        if ! git merge --ff-only --quiet "origin/$default" >/dev/null 2>&1; then
+            printf 'skipped\tpull\t%s\tizmene u radnom prostoru smetaju fast-forward-u\n' "$default"
+            exit 0
+        fi
+    elif ! git fetch --quiet . "refs/remotes/origin/$default:refs/heads/$default" >/dev/null 2>&1; then
+        printf 'skipped\tpull\t%s\tfast-forward nije uspeo\n' "$default"
+        exit 0
+    fi
+    printf 'pulled\tpull\t%s\t%s\t%s..%s\n' "$default" "$count" \
+        "$(git rev-parse --short "$old")" "$(git rev-parse --short "$new")"
+    exit 0
+fi
 
 my_email=$(git config user.email 2>/dev/null | tr '[:upper:]' '[:lower:]') || my_email=""
 my_login=""
