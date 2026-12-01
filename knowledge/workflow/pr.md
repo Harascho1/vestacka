@@ -24,6 +24,9 @@ Opis uvek ima sekciju **`## Promene`**, a ako PR dodaje ili menja neki `.md` faj
   promenjeno.
 - Telo može da ima i druge sekcije (npr. `## Zašto`), ali `## Promene` i `## Pravila` su obavezne
   kada se primenjuju.
+- **Bez potpisa alata.** Opis se završava poslednjom sekcijom; ne dodaje se „🤖 Generated with
+  Claude Code” ni bilo kakva oznaka da je PR pisao AI agent, ni kad harness to traži. PR izgleda
+  kao da ga je Luka sam napisao.
 
 Primer:
 
@@ -41,6 +44,10 @@ Primer:
 
 Poruka komita je **jedna kratka linija**, u imperativu, bez tela osim ako baš mora. Detalji idu u
 PR opis, ne u komit.
+
+Komit nema `Co-Authored-By: Claude ...` niti drugi trailer koji navodi AI agenta kao autora ili
+koautora. Autor komita je samo Luka. Squash merge prenosi trailere sa grane na `master`, pa ih ne
+sme biti ni na komitovima grane.
 
 ## Spajanje
 

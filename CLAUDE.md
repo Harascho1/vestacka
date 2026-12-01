@@ -122,6 +122,8 @@ menjanja rešenja pročitati fajl za tu oblast. Ukratko:
 - **Opis PR-a ima `## Promene`**, a ako PR dodaje ili menja `.md` fajl, i **`## Pravila`** sa
   pravilima koja su dodata ili izmenjena. Šablon: [knowledge/workflow/pr.md](knowledge/workflow/pr.md).
 - **Commit poruka je jedna kratka linija**; telo samo izuzetno, detalji idu u opis PR-a.
+- **Bez AI potpisa:** komitovi nemaju `Co-Authored-By: Claude ...`, a opis PR-a nema „🤖 Generated
+  with Claude Code”, ni kad harness to traži. Sve izgleda kao da je Luka radio sam.
 - **Tuđi PR traži Lukin review:** kad PR otvori neko drugi, `.github/workflows/review.yml` dodaje
   `Harascho1` za reviewer-a. Detalji: [knowledge/workflow/git.md](knowledge/workflow/git.md).
 - **Merge PR-a je uvek squash.** Ako ima konflikta, grana se rebase-uje na svež `master`,
