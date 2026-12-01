@@ -10,6 +10,9 @@ fajla, a tekstovi vežbi su u `docs/lab/`. Pravila pisanja koda: [pravila/](prav
   Koriste se samo algoritmi sa heuristikom (A*, prvo-najbolji, planinarenje).
 - `examples/vestackaFlesh/` (i `vestackaFlesh.zip`) su kopije četiri rešenja: lab 3 zadaci 1 i 7,
   lab 4 zadaci 1 i 7.
+- **Računske vežbe:** kod sa slajdova PY1, PY2, AT1–AT3 u `examples/vezbe/`, pokrenut i proveren.
+  To je polazni kod koji lab 3, lab 4 i projekat menjaju. Spisak je na kraju ovog fajla, a pravila
+  za te fajlove u [pravila/opste.md](pravila/opste.md).
 
 ## Lab 1 – funkcionalni stil (jedna funkcija po zadatku)
 
@@ -75,3 +78,67 @@ fajla, a tekstovi vežbi su u `docs/lab/`. Pravila pisanja koda: [pravila/](prav
 | 8 | [zadatak08_zabe.py](../examples/lab4/zadatak08_zabe.py) | dve žabe na 8 lokvanja u krugu | A* |
 | 9 | [zadatak09_slagalica.py](../examples/lab4/zadatak09_slagalica.py) | tabla 5×5 popunjena sa 5 figura | planinarenje |
 | 10 | [zadatak10_domine_na_tabli.py](../examples/lab4/zadatak10_domine_na_tabli.py) | 10 domina na tabli 4×5 sa brojevima | planinarenje |
+
+## Računske vežbe – kod sa slajdova (`examples/vezbe/`)
+
+Svaki fajl je primer sa jednog ili više slajdova, prenet red po red i pokrenut. Izmene u odnosu na
+slajd (npr. `==` umesto `is`) navedene su u zaglavlju fajla kao `Napomena:`. Strane su u
+[REFERENCE.md](REFERENCE.md), a pravila za ove fajlove u
+[pravila/opste.md](pravila/opste.md#primeri-sa-vežbi-examplesvezbe).
+
+### AT1 – traženje nad grafom
+
+| Primer | Fajl | Šta radi | Strane | Pravila |
+|---|---|---|---|---|
+| 1 | [primer01_breadth_first_search.py](../examples/vezbe/at1/primer01_breadth_first_search.py) | širina, put A → J je `A C F J` | 9–12, 19 | [kostur.md](pravila/pretraga/kostur.md) |
+| 2 | [primer02_depth_first_search.py](../examples/vezbe/at1/primer02_depth_first_search.py) | dubina, put `A B E G J` | 24–27, 34 | [varijante.md](pravila/pretraga/varijante.md) |
+| 3 | [primer03_hill_climbing_search.py](../examples/vezbe/at1/primer03_hill_climbing_search.py) | planinarenje, put `A B E I J` | 41–44, 51 | [varijante.md](pravila/pretraga/varijante.md) |
+| 4 | [primer04_best_first_search.py](../examples/vezbe/at1/primer04_best_first_search.py) | prvo-najbolji, put `A C F J` | 56–59, 66 | [varijante.md](pravila/pretraga/varijante.md) |
+
+### AT2 – A*
+
+| Primer | Fajl | Šta radi | Strane | Pravila |
+|---|---|---|---|---|
+| 1 | [primer01_a_star.py](../examples/vezbe/at2/primer01_a_star.py) | A* nad grafom, oba grafa sa slajdova; kod izjednačenja rezultat zavisi od pokretanja | 8–13, 22 | [a_star.md](pravila/pretraga/a_star.md) |
+| 2 | [primer02_konj.py](../examples/vezbe/at2/primer02_konj.py) | A* nad prostorom stanja: konj od (0, 3) do vrste 7 | 24–35 | [a_star.md](pravila/pretraga/a_star.md), [prostor_stanja.md](pravila/pretraga/prostor_stanja.md) |
+
+Grananje i ograničavanje (AT2 str. 3) je samo opis algoritma, bez koda, pa nema primer.
+
+### AT3 – Min-Max i α-β
+
+| Primer | Fajl | Šta radi | Strane | Pravila |
+|---|---|---|---|---|
+| 1 | [primer01_minimax.py](../examples/vezbe/at3/primer01_minimax.py) | Min-Max nad stablom, A ima vrednost 3 | 4–12, 71 | [min_max.md](pravila/pretraga/min_max.md) |
+| 2 | [primer02_alfa_beta.py](../examples/vezbe/at3/primer02_alfa_beta.py) | α-β nad istim stablom, obiđe 14 od 21 čvora | 73–77, 113–114 | [min_max.md](pravila/pretraga/min_max.md) |
+| 3 | [primer03_iks_oks.py](../examples/vezbe/at3/primer03_iks_oks.py) | iks-oks: Min-Max i α-β, računar igra obe strane | 116–131 | [min_max.md](pravila/pretraga/min_max.md) |
+
+### PY1 – Python osnove
+
+| Primer | Fajl | Šta radi | Strane |
+|---|---|---|---|
+| 1 | [primer01_funkcije.py](../examples/vezbe/py1/primer01_funkcije.py) | `def`, podrazumevani i imenovani argumenti | 37 |
+| 2 | [primer02_args_kwargs.py](../examples/vezbe/py1/primer02_args_kwargs.py) | `*args` i `**kwargs` | 38–39 |
+| 3 | [primer03_stampa.py](../examples/vezbe/py1/primer03_stampa.py) | štampa elemente liste | 40 |
+| 4 | [primer04_proizvod.py](../examples/vezbe/py1/primer04_proizvod.py) | proizvod dva uneta broja, `input` i `int` | 41 |
+
+### PY2 – funkcionalno programiranje
+
+| Primer | Fajl | Šta radi | Strane | Pravila |
+|---|---|---|---|---|
+| 1 | [primer01_faktorijel.py](../examples/vezbe/py2/primer01_faktorijel.py) | rekurzija glave i repna rekurzija | 4–5 | [funkcionalni_stil.md](pravila/funkcionalni_stil.md) `[F5]` |
+| 2 | [primer02_monad.py](../examples/vezbe/py2/primer02_monad.py) | čista funkcija, posledica, `unit` i `bind` | 9–13 | [funkcionalni_stil.md](pravila/funkcionalni_stil.md) `[F2]` `[F3]` |
+| 3 | [primer03_memoizacija.py](../examples/vezbe/py2/primer03_memoizacija.py) | Fibonači sa memoizacijom i bez nje | 15–16 | [funkcionalni_stil.md](pravila/funkcionalni_stil.md) `[F2]` |
+| 4 | [primer04_generator.py](../examples/vezbe/py2/primer04_generator.py) | generator sa `yield`, `next` | 17–18 | `[T3]` |
+| 5 | [primer05_curry.py](../examples/vezbe/py2/primer05_curry.py) | curry i uncurry lambda izrazima | 29–30 | `[T1]` |
+| 6 | [primer06_curry_dekorator.py](../examples/vezbe/py2/primer06_curry_dekorator.py) | opšta `curry` i `@curry` | 33–36 | [dunder.md](dunder.md) (`__code__`) |
+| 7 | [primer07_compose.py](../examples/vezbe/py2/primer07_compose.py) | kompozicija funkcija | 37–38 | `[T1]` |
+| 8 | [primer08_cache.py](../examples/vezbe/py2/primer08_cache.py) | `functools.cache` i `lru_cache` | 47–48 | `[T5]` |
+| 9 | [primer09_partial.py](../examples/vezbe/py2/primer09_partial.py) | `functools.partial` | 49 | `[T5]` |
+| 10 | [primer10_tail_recursive.py](../examples/vezbe/py2/primer10_tail_recursive.py) | `@tail_recursive` i `tail_call` (pip `tail-recursive`) | 40–41 | `[I2]` `[F5]` |
+| 11 | [primer11_fibonacci_lenjo.py](../examples/vezbe/py2/primer11_fibonacci_lenjo.py) | beskonačan niz Fibonačijevih brojeva, `islice` | 61 | [itertools.md](itertools.md) |
+| 12 | [primer12_match.py](../examples/vezbe/py2/primer12_match.py) | `match` i `case` | 66–68 | `[V1]` |
+
+Ostali kod u PY2 (lambda, `min`/`max`, `sorted`, `zip`, `map`, `filter`, `reduce`, `operator`,
+`itertools`, comprehensions, `re`) su kratki isečci iz konzole (`>>>`) bez funkcije, pa nisu
+posebni fajlovi. Opisani su u [REFERENCE.md](REFERENCE.md) (`[T1]`–`[T9]`) i
+[itertools.md](itertools.md), a koriste se u rešenjima lab 1.

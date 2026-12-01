@@ -20,6 +20,14 @@ nalazi. Brojevi strana su redni brojevi strana u PDF fajlu (slajdovi nemaju nume
 | ROK | [`docs/projekat/rokovi_projekat_2026.png`](../docs/projekat/rokovi_projekat_2026.png) | – | Snimak ekrana sa sajta predmeta: ciljevi i rokovi faza projekta. Sažetak: [`knowledge/projekat/UPUTSTVO.md`](projekat/UPUTSTVO.md) |
 | ODT1 | [`projekat/Borba_za_teritoriju_Faza_I.odt`](../projekat/Borba_za_teritoriju_Faza_I.odt) | 5 | Naš izveštaj faze I projekta. Sadržaj: [`knowledge/projekat/izvestaj_faza_I.md`](projekat/izvestaj_faza_I.md) |
 
+## Primeri sa vežbi u kodu
+
+Kod sa slajdova je prenet u `examples/vezbe/<oznaka>/` (oznaka malim slovima) i pokrenut:
+[`py1/`](../examples/vezbe/py1/), [`py2/`](../examples/vezbe/py2/),
+[`at1/`](../examples/vezbe/at1/), [`at2/`](../examples/vezbe/at2/),
+[`at3/`](../examples/vezbe/at3/). Svaki fajl u zaglavlju navodi strane u PDF-u. Spisak sa opisom:
+[pregled_resenja.md](pregled_resenja.md).
+
 ## Stavke iz sažetka
 
 | Oznaka | Stavka | PDF | Strana |

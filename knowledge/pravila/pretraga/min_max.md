@@ -3,6 +3,10 @@
 Za projekat, faza III. Kod sa vežbi je iks-oks (AT3 str. 122–131). Piše se **red po red**, a
 menjaju se samo funkcije problema (`nova_stanja`, `igraj`, `kraj`, `oceni`).
 
+Kod koji se pokreće: [Min-Max nad stablom](../../../examples/vezbe/at3/primer01_minimax.py),
+[α-β nad stablom](../../../examples/vezbe/at3/primer02_alfa_beta.py) (AT3 str. 4–114) i
+[iks-oks](../../../examples/vezbe/at3/primer03_iks_oks.py) (str. 116–131).
+
 ## Min-Max (AT3 str. 126)
 
 ```python

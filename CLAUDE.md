@@ -16,6 +16,10 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
 - Kod i izveštaji projekta za predaju (`.py`, `.odt`): `projekat/`.
 - Šta koje rešenje radi: [knowledge/pregled_resenja.md](knowledge/pregled_resenja.md).
 - Rešenja: `examples/labN/zadatakNN_imefunkcije.py`, jedan zadatak po fajlu.
+- Primeri sa računskih vežbi (kod sa slajdova PY1, PY2, AT1–AT3, pokrenut i proveren):
+  `examples/vezbe/<oznaka>/primerNN_ime.py`, gde je oznaka `py1`, `py2`, `at1`, `at2` ili `at3`.
+  Spisak je u [knowledge/pregled_resenja.md](knowledge/pregled_resenja.md), a pravila za te fajlove u
+  [opste.md](knowledge/pravila/opste.md).
 - Svaki fajl sadrži funkciju i blok `if __name__ == "__main__":` koji poziva primer iz PDF-a
   i u komentaru navodi očekivani rezultat.
 
