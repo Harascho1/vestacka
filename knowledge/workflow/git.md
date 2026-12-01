@@ -1,6 +1,6 @@
 # Git hookovi – zaštita `master` grane
 
-Kratko: [`.githooks/pre-push`](../.githooks/pre-push) odbija svaki `git push` koji bi pisao u
+Kratko: [`.githooks/pre-push`](../../.githooks/pre-push) odbija svaki `git push` koji bi pisao u
 `master`. Izmene idu na zasebnu granu, pa kroz Pull Request.
 
 ## Zašto je hook dodat
