@@ -8,8 +8,7 @@ fajla, a tekstovi vežbi su u `docs/lab/`. Pravila pisanja koda: [pravila/](prav
 - **Lab 3:** algoritmi traženja nad zadatim grafom (20 zadataka).
 - **Lab 4:** traženje u prostoru stanja, gde stanja pravi operator `nova_stanja` (10 zadataka).
   Koriste se samo algoritmi sa heuristikom (A*, prvo-najbolji, planinarenje).
-- `examples/vestackaFlesh/` (i `vestackaFlesh.zip`) su kopije četiri rešenja: lab 3 zadaci 1 i 7,
-  lab 4 zadaci 1 i 7.
+- `examples/vestackaFlesh/` su kopije četiri rešenja: lab 3 zadaci 1 i 7, lab 4 zadaci 1 i 7.
 - **Računske vežbe:** kod sa slajdova PY1, PY2, AT1–AT3 u `examples/vezbe/`, pokrenut i proveren.
   To je polazni kod koji lab 3, lab 4 i projekat menjaju. Spisak je na kraju ovog fajla, a pravila
   za te fajlove u [pravila/opste.md](pravila/opste.md).

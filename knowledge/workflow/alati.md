@@ -5,7 +5,7 @@
 | Git | verzionisanje, grane, commitovi, istorija | jedini alat koji repo već koristi; grane su jeftine i svaka celina može zasebno da se pregleda |
 | GitHub | čuvanje repoa, Pull Request, merge | PR daje pregled i komentare pre spajanja; repo je već tamo |
 | `gh` CLI | pravljenje i pregled PR-a iz terminala | iste komande svaki put, bez klikanja po sajtu; prijavljen je preko SSH (`gh auth status`) |
-| `.githooks/pre-push` | odbija push na `master` | sprečava grešku pre nego što izmena ode na glavnu granu |
+| `.githooks/pre-push` | odbija push na `master` i push komita sa `.zip` fajlom | sprečava grešku pre nego što izmena ode na glavnu granu ili zip uđe u istoriju |
 | `git config core.hooksPath` | uključuje hook u klonu | Git ne deli hookove automatski, pa se svaki klon uključuje jednom |
 | POSIX `sh` | jezik hooka | radi na Linuxu, macOS-u i u Git for Windows, bez dodatnih zavisnosti |
 | GitHub Actions (`.github/workflows/review.yml`) | Luka se dodaje za review kad PR otvori neko drugi | `CODEOWNERS` na privatnom repou sa Free planom ne traži review; vidi [git.md](git.md) |

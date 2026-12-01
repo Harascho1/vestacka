@@ -1,7 +1,8 @@
-# Git hookovi – zaštita `master` grane
+# Git hookovi – zaštita `master` grane i zabrana zip fajlova
 
 Kratko: [`.githooks/pre-push`](../../.githooks/pre-push) odbija svaki `git push` koji bi pisao u
-`master`. Izmene idu na zasebnu granu, pa kroz Pull Request.
+`master`. Izmene idu na zasebnu granu, pa kroz Pull Request. Isti hook odbija i push komita koji
+dodaje ili menja `.zip` fajl ([Zip fajlovi](#zip-fajlovi)).
 
 ## Zašto je hook dodat
 
@@ -23,6 +24,37 @@ grana `refs/heads/master`, ispisuje uputstvo i vraća `1`, pa Git odustaje od pu
 - Push na bilo koju drugu granu prolazi.
 - `fetch`/`pull` i merge PR-a na GitHubu nisu push, pa ih hook ne dira.
 - Blokirano je i brisanje `master` grane preko pusha.
+- Za svaku drugu granu hook gleda komitove koji odlaze na `origin`. Ako neki od njih dodaje ili
+  menja `.zip` fajl (bilo gde, i `.ZIP`), push se odbija. Vidi [Zip fajlovi](#zip-fajlovi).
+
+## Zip fajlovi
+
+**Zip se ne komituje i ne pushuje.** Sadržaj ide u repo kao obični fajlovi.
+
+- Zip je binaran, pa PR ne prikazuje šta je u njemu i izmena ne može da se pregleda.
+- Svaka verzija zip-a ostaje u istoriji repoa i kad se fajl kasnije obriše.
+- Zip obično ponavlja fajlove koji su već u repou. Tako je bilo sa `examples/vestackaFlesh.zip`,
+  koji je imao iste fajlove kao `examples/vestackaFlesh/`.
+
+Kako se sprovodi:
+
+- `.gitignore` ima `*.zip`, pa `git add -A` ne dodaje zip.
+- `.githooks/pre-push` odbija push ako bilo koji komit koji odlazi dodaje ili menja `.zip`, i
+  ispisuje koji. Komit koji briše zip prolazi.
+
+Ako hook odbije push:
+
+```bash
+# zip je u poslednjem komitu
+git rm --cached putanja/fajl.zip
+git commit --amend --no-edit
+```
+
+Ako je zip u ranijem komitu, izbacuje se iz tog komita (`git rebase -i`, oznaka `edit` za taj
+komit, pa `git rm --cached` i `git commit --amend --no-edit`, pa `git rebase --continue`).
+
+Dva zip-a u `docs/refs/Vezbe-20261118(legacy)/Neuronske mreže/` su materijal predmeta i već su
+na GitHubu. Hook gleda samo komitove koji se pushuju, pa njih ne dira.
 
 ## Kako se uključuje (jednom po klonu)
 
