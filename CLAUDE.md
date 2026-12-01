@@ -114,6 +114,9 @@ tu oblast. Ukratko:
   [knowledge/workflow/git.md](knowledge/workflow/git.md).
 - Hook se ne preskače rutinski (`git push --no-verify`); samo ako sam hook ne radi ili u nuždi,
   i tada se napiše zašto.
+- **Zip fajl se ne komituje i ne pushuje.** Sadržaj ide kao obični fajlovi. `.gitignore` ima
+  `*.zip`, a `.githooks/pre-push` odbija push komita koji dodaje ili menja `.zip`. Detalji:
+  [knowledge/workflow/git.md](knowledge/workflow/git.md#zip-fajlovi).
 - **Claude nikad ne komituje na `master`.** Za svaku izmenu: `git switch -c ime-grane` sa svežeg
   `master`-a, commit, `git push -u origin ime-grane`, pa PR ka `master`-u
   (`gh pr create --base master --head ime-grane ...`). Isto važi i kad korisnik traži samo

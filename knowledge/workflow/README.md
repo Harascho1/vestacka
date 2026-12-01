@@ -14,6 +14,8 @@ koriste i zašto. Kratak sažetak je u [CLAUDE.md](../../CLAUDE.md), a ovde je d
 6. Ako GitHub prijavi konflikt: rebase grane na svež `master`, rešavanje konflikta, pa squash merge.
 7. Posle merge-a: `git switch master` i `git pull`.
 8. Nepovezane izmene idu u novi PR: nova grana od svežeg `master`-a, ne dopuna tekućeg PR-a.
+9. Zip fajl se ne komituje i ne pushuje; `pre-push` odbija push komita sa `.zip` fajlom
+   ([git.md](git.md#zip-fajlovi)).
 
 Tip je `fix/`, `docs/` ili `feat/` i piše se i u imenu grane i u naslovu PR-a. Ime grane i naslov
 PR-a su uvek malim slovima. Detalji: [tipovi.md](tipovi.md). Kada je izmena nova celina:
