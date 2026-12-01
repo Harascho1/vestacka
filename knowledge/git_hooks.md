@@ -62,6 +62,25 @@ git switch ime-grane
 git push -u origin ime-grane
 ```
 
+## Claude i commitovi
+
+Isto pravilo važi i za Claude: **nijedan commit ne ide direktno na `master`**. Kad se traži
+„komituj”, podrazumeva se grana i PR, osim ako korisnik izričito kaže drugačije. Postupak:
+
+```bash
+git switch master
+git pull
+git switch -c ime-grane
+# izmene
+git add -A
+git commit -m "kratak opis"
+git push -u origin ime-grane
+gh pr create --base master --head ime-grane --title "kratak opis" --body "šta i zašto"
+```
+
+PR ostaje otvoren za pregled; spajanje na `master` je odluka vlasnika repoa. Ako se posle
+otvaranja PR-a traži još izmena, komituju se na istu granu i PR se automatski dopuni.
+
 ## Kada se sme preskočiti
 
 **Rutinski rad se ne preskače** – ni sitna izmena, ni popravka dokumentacije. Push na `master`

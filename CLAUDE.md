@@ -94,3 +94,9 @@ menjanja rešenja pročitati fajl za tu oblast. Ukratko:
   [knowledge/git_hooks.md](knowledge/git_hooks.md).
 - Hook se ne preskače rutinski (`git push --no-verify`); samo ako sam hook ne radi ili u nuždi,
   i tada se napiše zašto.
+- **Claude nikad ne komituje na `master`.** Za svaku izmenu: `git switch -c ime-grane` sa svežeg
+  `master`-a, commit, `git push -u origin ime-grane`, pa PR ka `master`-u
+  (`gh pr create --base master --head ime-grane ...`). Isto važi i kad korisnik traži samo
+  „komituj”: grana i PR se podrazumevaju, osim ako korisnik izričito kaže drugačije.
+- Jedan PR nosi jednu celinu; ako se posle otvaranja PR-a traži još izmena, komituju se na istu
+  granu i PR se sam dopuni.
