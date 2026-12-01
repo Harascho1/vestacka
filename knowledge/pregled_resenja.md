@@ -7,6 +7,7 @@ fajla, a tekstovi vežbi su u `docs/lab/`. Pravila pisanja koda: [pravila/](prav
 - **Lab 2:** nema rešenja u `examples/`, a ni teksta vežbe u `docs/lab/`.
 - **Lab 3:** algoritmi traženja nad zadatim grafom (20 zadataka).
 - **Lab 4:** traženje u prostoru stanja, gde stanja pravi operator `nova_stanja` (10 zadataka).
+  Koriste se samo algoritmi sa heuristikom (A*, prvo-najbolji, planinarenje).
 - `examples/vestackaFlesh/` (i `vestackaFlesh.zip`) su kopije četiri rešenja: lab 3 zadaci 1 i 7,
   lab 4 zadaci 1 i 7.
 
@@ -67,10 +68,10 @@ fajla, a tekstovi vežbi su u `docs/lab/`. Pravila pisanja koda: [pravila/](prav
 | 1 | [zadatak01_master_mind.py](../examples/lab4/zadatak01_master_mind.py) | Master Mind: od početne do tražene kombinacije boja | A* |
 | 2 | [zadatak02_pioni.py](../examples/lab4/zadatak02_pioni.py) | 8 piona u 8 različitih kolona | A* sa redom sa prioritetom |
 | 3 | [zadatak03_pogadjanje_broja.py](../examples/lab4/zadatak03_pogadjanje_broja.py) | pogađanje dvanaestocifrenog broja po ciframa | planinarenje |
-| 4 | [zadatak04_domine_u_krug.py](../examples/lab4/zadatak04_domine_u_krug.py) | 15 domina u zatvoren niz | dubina |
-| 5 | [zadatak05_poredjaj_kuglice.py](../examples/lab4/zadatak05_poredjaj_kuglice.py) | grupisanje kuglica po boji zamenom susednih | širina |
+| 4 | [zadatak04_domine_u_krug.py](../examples/lab4/zadatak04_domine_u_krug.py) | 15 domina u zatvoren niz | planinarenje |
+| 5 | [zadatak05_poredjaj_kuglice.py](../examples/lab4/zadatak05_poredjaj_kuglice.py) | grupisanje kuglica po boji zamenom susednih | prvo-najbolji |
 | 6 | [zadatak06_najkraci_put.py](../examples/lab4/zadatak06_najkraci_put.py) | najkraći put na tabli N×N sa preprekama | A* |
 | 7 | [zadatak07_popuni_tablu.py](../examples/lab4/zadatak07_popuni_tablu.py) | tabla 3×3, zbir vrsta i kolona 15 | prvo-najbolji |
-| 8 | [zadatak08_zabe.py](../examples/lab4/zadatak08_zabe.py) | dve žabe na 8 lokvanja u krugu | širina |
-| 9 | [zadatak09_slagalica.py](../examples/lab4/zadatak09_slagalica.py) | tabla 5×5 popunjena sa 5 figura | dubina |
-| 10 | [zadatak10_domine_na_tabli.py](../examples/lab4/zadatak10_domine_na_tabli.py) | 10 domina na tabli 4×5 sa brojevima | dubina |
+| 8 | [zadatak08_zabe.py](../examples/lab4/zadatak08_zabe.py) | dve žabe na 8 lokvanja u krugu | A* |
+| 9 | [zadatak09_slagalica.py](../examples/lab4/zadatak09_slagalica.py) | tabla 5×5 popunjena sa 5 figura | planinarenje |
+| 10 | [zadatak10_domine_na_tabli.py](../examples/lab4/zadatak10_domine_na_tabli.py) | 10 domina na tabli 4×5 sa brojevima | planinarenje |

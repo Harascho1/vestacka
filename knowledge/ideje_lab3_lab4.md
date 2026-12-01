@@ -123,15 +123,17 @@ Graf stanja se ne pravi unapred. Svaki zadatak je opisan sa četiri stvari:
   ključ rečnika,
 - **operator** `nova_stanja(stanje)`: vraća sva stanja do kojih vodi jedan potez,
 - **cilj** `cilj(stanje)`: proverava da li je stanje rešenje,
+- **heuristika** `h_function(stanje)`: procena koliko je stanje daleko od cilja,
 - **algoritam** sa vežbi, u kome je `graph[node]` zamenjeno sa `nova_stanja(node)`, a `dest == end`
   sa `cilj(dest)`.
 
-Izbor algoritma:
+U lab 4 se koriste **samo algoritmi sa heuristikom**, a nikad širina ni dubina (pravilo:
+[prostor_stanja.md](pravila/pretraga/prostor_stanja.md#samo-algoritmi-sa-heuristikom)). Izbor:
 
-- BFS, kad svi potezi koštaju isto i traži se najmanji broj poteza,
 - A*, kad se traži najmanji broj poteza, a postoji heuristika koja ne precenjuje,
-- DFS, kad je bilo koje rešenje dobro (npr. popunjavanje table, gde su sva rešenja na istoj dubini),
-- planinarenje, kad heuristika dobro vodi pohlepni izbor.
+- prvo-najbolji, kad je bilo koje rešenje dobro, a heuristika dobro procenjuje udaljenost od cilja,
+- planinarenje, kad treba postaviti sve delove (domine, figure), a heuristika uređuje sledbenike i
+  odbacuje stanja iz kojih se ne može do cilja.
 
 ### 1. Master mind ([rešenje](../examples/lab4/zadatak01_master_mind.py))
 - Stanje: `tuple` od 4 boje.
@@ -161,13 +163,19 @@ Izbor algoritma:
 - Operator: prva domina je bilo koja. Posle toga se preostala domina stavlja na desni ili levi kraj,
   okrenuta tako da se uklopi.
 - Cilj: nema preostalih domina, a levi kraj niza je jednak desnom.
-- Algoritam: DFS.
+- Algoritam: planinarenje. Heuristika je broj preostalih domina do kojih se od krajeva niza ne može
+  doći preko drugih preostalih domina. Polazi se od dva broja na krajevima, pa svaka preostala domina
+  sa dostupnim brojem čini dostupnim i svoj drugi broj. Domina koja ostane nedostupna nikad se neće
+  nadovezati, pa se takvi sledbenici obrađuju poslednji.
 
 ### 5. Kuglice ([rešenje](../examples/lab4/zadatak05_poredjaj_kuglice.py))
 - Stanje: string boja, npr. `"ZCPCZPPCZZPC"`.
 - Operator: zamena dve susedne kuglice različite boje.
 - Cilj: boja se u nizu menja tačno (broj boja − 1) puta, tj. svaka boja je jedna celina.
-- Algoritam: BFS, pa je broj zamena najmanji.
+- Algoritam: prvo-najbolji. Heuristika: za svaku boju, koliko kuglica druge boje stoji između njene
+  prve i poslednje kuglice. Zbir je 0 tačno u cilju. Nalazi rešenje sa 27 zamena (najmanje je 23), jer
+  prvo-najbolji ne traži najkraći put. A* sa vežbi bi radio više minuta, jer stanja ima 34650, a čvor
+  bira prolaskom kroz ceo otvoreni skup. Zadatak ne traži najmanji broj zamena.
 
 ### 6. Najkraći put na tabli ([rešenje](../examples/lab4/zadatak06_najkraci_put.py))
 - Stanje: polje `(vrsta, kolona)`.
@@ -182,14 +190,16 @@ Izbor algoritma:
   odsecaju odmah. Uvek se popunjava prvo prazno polje, da se ista tabla ne bi dobijala na više
   načina.
 - Cilj: tabla je popunjena i validna.
-- Algoritam: DFS.
+- Algoritam: prvo-najbolji. Heuristika je zbir onoga što nepopunjenim vrstama i kolonama fali do 15.
 
 ### 8. Žabe ([rešenje](../examples/lab4/zadatak08_zabe.py))
 - Stanje: par (lokvanj prve žabe, lokvanj druge žabe).
 - Operator: prva žaba skače za 1 ili 2 (po modulu 8). Ako doskoči na drugu, druga skače za
   (skok prve + 2).
 - Cilj: druga žaba je na ciljnom lokvanju.
-- Algoritam: BFS, pa je broj skokova najmanji.
+- Algoritam: A*. Druga žaba do cilja ima još d lokvanja u smeru kazaljke, a skače najviše 4, pa mora
+  da skoči bar ⌈d / 4⌉ puta. Svaki njen skok izaziva jedan skok prve žabe, pa heuristika ⌈d / 4⌉ ne
+  precenjuje i broj skokova je najmanji.
 
 ### 9. Slagalica 5×5 ([rešenje](../examples/lab4/zadatak09_slagalica.py))
 - Stanje: string od 25 znakova, `.` je prazno polje, a slovo je boja figure.
@@ -197,7 +207,8 @@ Izbor algoritma:
   pokrije prvo prazno polje table. Rotacija za 90° je `(v, k) → (k, −v)`, uz pomeranje oblika u
   gornji levi ugao. Prvo prazno polje ionako mora neko da pokrije, pa se ne gubi nijedno rešenje.
 - Cilj: nema praznih polja.
-- Algoritam: DFS.
+- Algoritam: planinarenje. Heuristika je broj praznih polja bez ijednog praznog suseda. Figura ima 5
+  povezanih polja, pa takvo polje ne može da pokrije i tabla se više ne može popuniti.
 
 ### 10. Domine na tabli ([rešenje](../examples/lab4/zadatak10_domine_na_tabli.py))
 - Stanje: par (`tuple` pokrivenosti polja, `frozenset` preostalih domina).
@@ -205,4 +216,5 @@ Izbor algoritma:
   je domina sa ta dva broja među preostalima. Levi i gornji sused prvog nepokrivenog polja su već
   pokriveni, pa se ne gubi nijedno rešenje.
 - Cilj: nema preostalih domina.
-- Algoritam: DFS.
+- Algoritam: planinarenje. Heuristika je broj nepokrivenih polja koja više ne može da pokrije nijedna
+  preostala domina (nema nepokrivenog suseda sa kojim bi činilo preostalu dominu).

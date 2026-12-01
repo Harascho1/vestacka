@@ -19,8 +19,13 @@ moraju biti na tabli i slobodna. Prvo prazno polje mora pokriti neka figura,
 i to njenim prvim poljem, jer su sva polja pre njega zauzeta. Zato se ovim ne
 gubi nijedno rešenje, a ista tabla se ne dobija na više načina.
 Cilj (cilj): na tabli nema praznih polja.
-Algoritam: depth_first_search sa vežbi. Ciljno stanje nije unapred poznato,
-pa se proverava funkcijom cilj.
+Heuristika (h_function): broj praznih polja koja nemaju nijednog praznog
+suseda (gore, dole, levo, desno). Figura zauzima 5 povezanih polja, pa takvo
+polje ne može da pokrije nijedna figura i tabla se više ne može popuniti.
+Prednost imaju table bez zarobljenih praznih polja.
+Algoritam: hill_climbing_search (planinarenje) sa vežbi. Sledbenici se
+uređuju po heuristici, pa se prvo obrađuju table bez zarobljenih praznih
+polja. Ciljno stanje nije unapred poznato, pa se proverava funkcijom cilj.
 """
 
 import queue
@@ -59,6 +64,11 @@ def cilj(stanje):
     return "." not in stanje
 
 
+def h_function(stanje, n):
+    prazna = {divmod(i, n) for i, c in enumerate(stanje) if c == "."}
+    return sum(1 for v, k in prazna if not {(v - 1, k), (v + 1, k), (v, k - 1), (v, k + 1)} & prazna)
+
+
 def slagalica(figure, n=5):
     start = "." * (n * n)
     if cilj(start):
@@ -75,16 +85,19 @@ def slagalica(figure, n=5):
     end = None
     while (not found_dest) and (not stack_nodes.empty()):
         node = stack_nodes.get()
-        for dest in reversed(nova_stanja(node, figure, n)):
-            if dest not in visited:
-                prev_nodes[dest] = node
-                if cilj(dest):
+        destinations = list()
+        for dest in nova_stanja(node, figure, n):
+            element = (h_function(dest, n), dest)
+            destinations.append(element)
+        for dest_heur in sorted(destinations, reverse=True):
+            if dest_heur[1] not in visited:
+                prev_nodes[dest_heur[1]] = node
+                if cilj(dest_heur[1]):
                     found_dest = True
-                    end = dest
+                    end = dest_heur[1]
                     break
-                visited.add(dest)
-                stack_nodes.put(dest)
-
+                visited.add(dest_heur[1])
+                stack_nodes.put(dest_heur[1])
     path = list()
     if found_dest:
         path.append(end)
@@ -115,8 +128,8 @@ if __name__ == "__main__":
         print(tabla_u_tekst(stanje))
     # očekivano: 5 postavljanja; poslednja tabla
     # korak 5:
-    # Z Z Z P P
-    # Z Ž P P P
-    # Z Ž C N N
-    # Ž Ž C C N
-    # Ž C C N N
+    # N N C C Ž
+    # N C C Ž Ž
+    # N N C Ž Z
+    # P P P Ž Z
+    # P P Z Z Z

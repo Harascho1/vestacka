@@ -45,6 +45,7 @@ i primeri su u fajlu iz poslednje kolone. Zamene imena promenljivih su u [imena.
 | `min(open_set, key=...)` u A* | petlja `for next_node in open_set` sa `node is None or ...` | AT2 str. 9 | [a_star](pretraga/a_star.md) |
 | `while open_set:` u A* | `while len(open_set) > 0 and (not found_end):` | AT2 str. 9 | [a_star](pretraga/a_star.md) |
 | `queue.Queue(len(graph))` kad čvor ili put može više puta u red | `queue.Queue()` | odluka | [izmene](pretraga/izmene.md) |
+| `breadth_first_search`, `depth_first_search` u lab 4 | `hill_climbing_search`, `best_first_search` ili `a_star`, sa `h_function` | pravilo za lab 4 | [prostor_stanja](pretraga/prostor_stanja.md#samo-algoritmi-sa-heuristikom) |
 | graf stanja napravljen unapred (lab 4) | operator `nova_stanja(stanje, ...)` | LAB4 str. 1 `[L4]` | [prostor_stanja](pretraga/prostor_stanja.md) |
 | `dest == ciljno_stanje` kad je cilj uslov (lab 4) | posebna funkcija `cilj(dest, ...)` | LAB4 str. 1 `[L4]` | [prostor_stanja](pretraga/prostor_stanja.md) |
 | stanje kao `list`, `set` ili `dict` | `tuple`, `str` ili `frozenset` | AT2 str. 30 | [prostor_stanja](pretraga/prostor_stanja.md) |

@@ -69,7 +69,7 @@ se u red stavljaju putevi, a ne čvorovi, i nema `visited`.
 | graf postoji i svaki čvor u red ulazi najviše jednom (ima `visited`) | `queue.Queue(len(graph))` |
 | u redu su putevi | `queue.Queue()` |
 | isti čvor može više puta u red (npr. `PriorityQueue` sa cenama) | `queue.PriorityQueue()` |
-| graf ne postoji, stanja pravi operator (lab 4) | `queue.Queue()` |
+| graf ne postoji, stanja pravi operator (lab 4) | `queue.LifoQueue()` ili `queue.PriorityQueue()`, bez veličine |
 
 Razlog (odluka): argument je najveći broj elemenata u redu. `put` na pun red čeka da ga neko
 isprazni, a pošto druge niti nema, program se zaglavi zauvek. Puteva i ponovljenih čvorova može

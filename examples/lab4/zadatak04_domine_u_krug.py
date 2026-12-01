@@ -15,8 +15,17 @@ preostala domina stavlja na desni kraj (okrenuta tako da joj leva polovina
 bude jednaka desnom kraju) ili na levi kraj (okrenuta tako da joj desna
 polovina bude jednaka levom kraju).
 Cilj (cilj): nema preostalih domina, a levi kraj niza je jednak desnom.
-Algoritam: depth_first_search sa vežbi. Ciljno stanje nije unapred poznato,
-pa se proverava funkcijom cilj.
+Heuristika (h_function): broj preostalih domina do kojih se od krajeva niza
+ne može doći preko drugih preostalih domina. Polazi se od brojeva na
+krajevima niza. Svaka preostala domina koja ima jedan od dostupnih brojeva
+čini dostupnim i svoj drugi broj, i tako dok ima novih brojeva. Domina sa
+nedostupnim brojevima nikad neće moći da se nadoveže, pa stanje sa
+heuristikom većom od 0 ne vodi do rešenja. Prednost imaju stanja sa
+manjom heuristikom.
+Algoritam: hill_climbing_search (planinarenje) sa vežbi. Sledbenici se
+uređuju po heuristici, pa se prvo obrađuju oni posle kojih se sve preostale
+domine još mogu nadovezati. Ciljno stanje nije unapred poznato, pa se
+proverava funkcijom cilj.
 """
 
 import queue
@@ -52,6 +61,18 @@ def cilj(stanje):
     return not preostale and len(niz) > 0 and niz[0][0] == niz[-1][1]
 
 
+def h_function(stanje):
+    niz, preostale = stanje
+    if not niz:
+        return 0
+    dostupni = frozenset()
+    novi = frozenset((niz[0][0], niz[-1][1]))
+    while novi != dostupni:
+        dostupni = novi
+        novi = dostupni | {broj for domina in preostale if dostupni & set(domina) for broj in domina}
+    return sum(1 for domina in preostale if not dostupni & set(domina))
+
+
 def domine_u_krug(najveci=4):
     start = ((), sve_domine(najveci))
     if cilj(start):
@@ -68,16 +89,19 @@ def domine_u_krug(najveci=4):
     end = None
     while (not found_dest) and (not stack_nodes.empty()):
         node = stack_nodes.get()
-        for dest in reversed(nova_stanja(node)):
-            if dest not in visited:
-                prev_nodes[dest] = node
-                if cilj(dest):
+        destinations = list()
+        for dest in nova_stanja(node):
+            element = (h_function(dest), dest)
+            destinations.append(element)
+        for dest_heur in sorted(destinations, reverse=True):
+            if dest_heur[1] not in visited:
+                prev_nodes[dest_heur[1]] = node
+                if cilj(dest_heur[1]):
                     found_dest = True
-                    end = dest
+                    end = dest_heur[1]
                     break
-                visited.add(dest)
-                stack_nodes.put(dest)
-
+                visited.add(dest_heur[1])
+                stack_nodes.put(dest_heur[1])
     path = list()
     if found_dest:
         path.append(end)
@@ -102,7 +126,7 @@ if __name__ == "__main__":
     #  0
     #  1 [0|0]
     #  2 [0|0][0|1]
-    #  3 [2|0][0|0][0|1]
+    #  3 [0|0][0|1][1|1]
     #  ...
-    # 14 [4|2][2|0][0|0][0|1][1|1][1|2][2|2][2|3][3|0][0|4][4|1][1|3][3|3][3|4]
-    # 15 [4|4][4|2][2|0][0|0][0|1][1|1][1|2][2|2][2|3][3|0][0|4][4|1][1|3][3|3][3|4]
+    # 14 [0|0][0|1][1|1][1|2][2|0][0|3][3|1][1|4][4|2][2|2][2|3][3|3][3|4][4|4]
+    # 15 [4|0][0|0][0|1][1|1][1|2][2|0][0|3][3|1][1|4][4|2][2|2][2|3][3|3][3|4][4|4]

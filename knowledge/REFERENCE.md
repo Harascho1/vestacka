@@ -16,8 +16,9 @@ nalazi. Brojevi strana su redni brojevi strana u PDF fajlu (slajdovi nemaju nume
 | AT2 | [`docs/refs/VI - 4 - Algoritmi trazenja u Python-u (II deo).pdf`](../docs/refs/VI%20-%204%20-%20Algoritmi%20trazenja%20u%20Python-u%20(II%20deo).pdf) | 36 | Računske vežbe: grananje i ograničavanje, A*, problem konja |
 | AT3 | [`docs/refs/VI - 5 - Algoritmi trazenja u Python-u (III deo).pdf`](../docs/refs/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf) | 131 | Računske vežbe: Min-Max, α-β odsecanje, iks-oks (lab 3 i 4 ga ne koriste) |
 | TR | [`docs/refs/4 Trazenje - Uvod.pdf`](../docs/refs/4%20Trazenje%20-%20Uvod.pdf) | 34 | Predavanje „Traženje – uvod” |
-| PRJ | [`projekat/VI Projekat 2026 - Borba za teritoriju.pdf`](../projekat/VI%20Projekat%202026%20-%20Borba%20za%20teritoriju.pdf) | 27 | Tekst projekta „Borba za teritoriju (Territory Duel)”. Sažetak: [`projekat/UPUTSTVO.md`](../projekat/UPUTSTVO.md) |
-| ROK | [`projekat/rokovi_projekat_2026.png`](../projekat/rokovi_projekat_2026.png) | – | Snimak ekrana sa sajta predmeta: ciljevi i rokovi faza projekta |
+| PRJ | [`docs/projekat/VI Projekat 2026 - Borba za teritoriju.pdf`](../docs/projekat/VI%20Projekat%202026%20-%20Borba%20za%20teritoriju.pdf) | 27 | Tekst projekta „Borba za teritoriju (Territory Duel)”. Sažetak: [`knowledge/projekat/UPUTSTVO.md`](projekat/UPUTSTVO.md) |
+| ROK | [`docs/projekat/rokovi_projekat_2026.png`](../docs/projekat/rokovi_projekat_2026.png) | – | Snimak ekrana sa sajta predmeta: ciljevi i rokovi faza projekta. Sažetak: [`knowledge/projekat/UPUTSTVO.md`](projekat/UPUTSTVO.md) |
+| ODT1 | [`projekat/Borba_za_teritoriju_Faza_I.odt`](../projekat/Borba_za_teritoriju_Faza_I.odt) | 5 | Naš izveštaj faze I projekta. Sadržaj: [`knowledge/projekat/izvestaj_faza_I.md`](projekat/izvestaj_faza_I.md) |
 
 ## Stavke iz sažetka
 

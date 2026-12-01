@@ -2,9 +2,14 @@
 
 Ovaj fajl prenosi sadržaj dva izvora, da ih ne bi trebalo ponovo čitati:
 
-- snimak sa sajta predmeta: [rokovi_projekat_2026.png](rokovi_projekat_2026.png) (ciljevi i rokovi),
-- tekst projekta: [VI Projekat 2026 - Borba za teritoriju.pdf](VI%20Projekat%202026%20-%20Borba%20za%20teritoriju.pdf).
+- snimak sa sajta predmeta:
+  [`docs/projekat/rokovi_projekat_2026.png`](../../docs/projekat/rokovi_projekat_2026.png) (ciljevi i rokovi),
+- tekst projekta:
+  [`docs/projekat/VI Projekat 2026 - Borba za teritoriju.pdf`](../../docs/projekat/VI%20Projekat%202026%20-%20Borba%20za%20teritoriju.pdf).
   Brojevi u zagradama (str. N) su strane tog PDF-a.
+
+Kod i izveštaji za predaju su u [`projekat/`](../../projekat/). Spisak svih fajlova projekta:
+[README.md](README.md).
 
 ## Cilj projekta (sajt)
 
@@ -71,7 +76,9 @@ Rezultat svake faze je izveštaj: dokument sa obrazloženjem rešenja i datoteka
       tačkice koje označavaju pripadnost regionu.
 - [x] Unos poteza (potez je izbor boje) i provera da li je unos ispravan.
 
-Urađeno: kod `territory_duel.py`, izveštaj `Borba_za_teritoriju_Faza_I.odt`.
+Urađeno: kod [`projekat/territory_duel.py`](../../projekat/territory_duel.py), izveštaj
+[`projekat/Borba_za_teritoriju_Faza_I.odt`](../../projekat/Borba_za_teritoriju_Faza_I.odt)
+(sadržaj izveštaja: [izvestaj_faza_I.md](izvestaj_faza_I.md)).
 
 U ovoj fazi **nije** potreban kompletan operator promene stanja ni odigravanje poteza (to je faza II).
 
@@ -138,6 +145,6 @@ Plan izrade: [PLAN_faza_II_III.md](PLAN_faza_II_III.md), zadaci 6–9.
 - [ ] Partija između čoveka i računara.
 
 Materijali predmeta za ovu fazu: računske vežbe
-[`VI - 5 - Algoritmi trazenja u Python-u (III deo).pdf`](../docs/refs/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf)
+[`VI - 5 - Algoritmi trazenja u Python-u (III deo).pdf`](../../docs/refs/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf)
 (Min-Max, alfa-beta odsecanje, iks-oks) i predavanje
-[`4 Trazenje - Heuristika Igre.pdf`](../docs/refs/4%20Trazenje%20-%20Heuristika%20Igre.pdf).
+[`4 Trazenje - Heuristika Igre.pdf`](../../docs/refs/4%20Trazenje%20-%20Heuristika%20Igre.pdf).

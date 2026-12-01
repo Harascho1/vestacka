@@ -1,7 +1,32 @@
 # Prostor stanja (lab 4)
 
-Algoritam je isti kao na vežbama ([kostur.md](kostur.md), [varijante.md](varijante.md),
-[a_star.md](a_star.md)). Menja se samo odakle dolaze sledbenici i kako se proverava cilj.
+Algoritam je isti kao na vežbama ([varijante.md](varijante.md), [a_star.md](a_star.md)). Menja se
+samo odakle dolaze sledbenici i kako se proverava cilj.
+
+## Samo algoritmi sa heuristikom
+
+U lab 4 se koriste **samo** algoritmi sa heuristikom. Ovo pravilo važi za svaki zadatak lab 4.
+
+| Dozvoljeno | Struktura | Izvor |
+|---|---|---|
+| `hill_climbing_search` (planinarenje) | `queue.LifoQueue()`, sledbenici uređeni po `h` | AT1 str. 41–43 |
+| `best_first_search` (prvo-najbolji) | `queue.PriorityQueue()` sa parom `(h, stanje)` | AT1 str. 56–58 |
+| `a_star` | `open_set`, `closed_set`, `g`, izbor po `g + h` | AT2 str. 30–33 |
+
+- **Ne koriste se** `breadth_first_search` ni `depth_first_search`, ni kad bi dali tačno
+  rešenje (npr. najmanji broj koraka iz širine).
+- Svako rešenje ima funkciju `h_function(stanje, ...)` i algoritam je stvarno koristi: po njoj
+  se uređuju sledbenici (planinarenje), red sa prioritetom (prvo-najbolji) ili izbor čvora (A*).
+  Heuristika koja svim sledbenicima daje istu vrednost ne ispunjava pravilo.
+- U zaglavlju fajla piše šta heuristika meri i zašto vodi ka cilju.
+- Izbor algoritma:
+  - zadatak traži **najkraći** put ili najmanji broj koraka → `a_star`, sa heuristikom koja ne
+    precenjuje broj preostalih koraka (u zaglavlju piše zašto ne precenjuje);
+  - zadatak ne traži najkraći put, nego bilo koji put do cilja → `best_first_search` (lab 4,
+    zadaci 5 i 7) ili `hill_climbing_search`;
+  - treba postaviti sve delove (domine, figure, cifre), pa su sva rešenja iste dužine →
+    `hill_climbing_search`, sa heuristikom koja broji ono što se više ne može postaviti, pa se
+    ćorsokaci obrađuju poslednji (lab 4, zadaci 4, 9, 10).
 
 ## Pravila iz teksta vežbe `[L4]` (LAB4 str. 1)
 
@@ -13,19 +38,22 @@ Algoritam je isti kao na vežbama ([kostur.md](kostur.md), [varijante.md](varija
 
 ## Šta se menja u kosturu
 
-| U kosturu (lab 3) | U prostoru stanja (lab 4) |
+Za planinarenje i prvo-najbolji (A* je u [a_star.md](a_star.md)):
+
+| Na vežbama (graf) | U prostoru stanja (lab 4) |
 |---|---|
-| `for dest in graph[node]:` | `for dest in nova_stanja(node, ...):` |
+| `for dest in graph[node][1]:` | `for dest in nova_stanja(node, ...):` |
+| `graph[dest][0]` (heuristika iz grafa) | `h_function(dest, ...)` |
 | `if start == end:` | `if cilj(start, ...):` |
 | `if dest == end:` | `if cilj(dest, ...):`, pa `end = dest` |
-| `queue.Queue(len(graph))` | `queue.Queue()` (broj stanja nije poznat) |
+| `queue.LifoQueue(len(graph))`, `queue.PriorityQueue(len(graph))` | `queue.LifoQueue()`, `queue.PriorityQueue()` (broj stanja nije poznat) |
 | argumenti `(graph, start, end)` | početno stanje i podaci problema (tabla, ciljno stanje, ...) |
 
 - Kad cilj nije jedno poznato stanje, `end` se ne dobija argumentom. Pre petlje stoji
-  `end = None`, a kad `cilj(dest, ...)` važi, piše se `end = dest` (lab 4, zadatak 8). Posle
-  petlje put se pravi od `end`, kao u kosturu.
-- Sva ostala imena iz kostura ostaju: `start`, `node`, `dest`, `visited`, `prev_nodes`, `path`,
-  `found_dest`, i kad su čvorovi stanja.
+  `end = None`, a kad `cilj(dest, ...)` važi, piše se `end = dest`. Posle petlje put se pravi od
+  `end`, kao u [kostur.md](kostur.md#kraj).
+- Sva ostala imena sa vežbi ostaju: `start`, `node`, `dest`, `destinations`, `element`,
+  `dest_heur`, `visited`, `prev_nodes`, `path`, `found_dest`, i kad su čvorovi stanja.
 
 ## Funkcije problema
 

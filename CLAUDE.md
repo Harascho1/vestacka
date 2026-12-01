@@ -4,10 +4,15 @@ Sažetak pravila iz materijala predmeta. Za svaku stavku, oznaka u zagradi (npr.
 vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
 
 ## Organizacija rešenja
-- Tekstovi lab vežbi: `docs/lab/`. Predavanja (reference): `docs/refs/`.
-- U `docs/` su samo PDF-ovi i prezentacije. Beleške i sažeci (`.md`) idu u `knowledge/`
-  (`REFERENCE.md`, `pravila/`, `pregled_resenja.md`, `ideje_lab3_lab4.md`,
-  `pitanja_lab3_lab4.md`, `dunder.md`, `itertools.md`).
+- Tekstovi lab vežbi: `docs/lab/`. Predavanja (reference): `docs/refs/`. Tekst projekta i
+  rokovi: `docs/projekat/`.
+- **Svaki PDF ide u `docs/`, a svaki `.md` u `knowledge/`**, uvek i bez izuzetka. Jedini `.md`
+  van `knowledge/` je ovaj `CLAUDE.md`, jer ga Claude Code čita iz korena. Kad se fajl premesti,
+  ispraviti sve linkove ka njemu.
+- U `docs/` su samo materijali predmeta (PDF-ovi, prezentacije, slike sa sajta). Beleške i
+  sažeci (`.md`) idu u `knowledge/` (`REFERENCE.md`, `pravila/`, `projekat/`,
+  `pregled_resenja.md`, `ideje_lab3_lab4.md`, `pitanja_lab3_lab4.md`, `dunder.md`, `itertools.md`).
+- Kod i izveštaji projekta za predaju (`.py`, `.odt`): `projekat/`.
 - Šta koje rešenje radi: [knowledge/pregled_resenja.md](knowledge/pregled_resenja.md).
 - Rešenja: `examples/labN/zadatakNN_imefunkcije.py`, jedan zadatak po fajlu.
 - Svaki fajl sadrži funkciju i blok `if __name__ == "__main__":` koji poziva primer iz PDF-a
@@ -51,6 +56,8 @@ menjanja rešenja pročitati fajl za tu oblast. Ukratko:
   traženja se čvor ne ponavlja **unutar puta**, ali može u različitim granama. `[L3]` `[S1]`
 - Lab 4: graf stanja se ne pravi unapred. Sledeće stanje daje operator promene stanja, cilj
   proverava posebna funkcija, a ne koriste se formalna pravila koja direktno daju rešenje. `[L4]`
+- **Lab 4: samo algoritmi sa heuristikom** (`hill_climbing_search`, `best_first_search`, `a_star`)
+  i funkcija `h_function`. Širina i dubina se **nikad** ne koriste u lab 4. (pravilo za lab 4)
 - Kod svakog algoritma, red po red, i pravila za izmene: [knowledge/pravila/pretraga/](knowledge/pravila/pretraga/)
   (`kostur.md`, `varijante.md`, `a_star.md`, `izmene.md`, `prostor_stanja.md`, `min_max.md`).
 
@@ -68,9 +75,14 @@ menjanja rešenja pročitati fajl za tu oblast. Ukratko:
   (nema numpy, pandas i sl.).
 
 ## Projekat I (2026) – Borba za teritoriju
+- Gde je šta (beleške, izvori, kod): [knowledge/projekat/README.md](knowledge/projekat/README.md).
 - Uputstvo (ciljevi, rokovi, pravila igre, zadaci po fazama):
-  [projekat/UPUTSTVO.md](projekat/UPUTSTVO.md). Ono prenosi sadržaj slike sa sajta `[ROK]` i
-  PDF-a projekta `[PRJ]`, pa se oni ne moraju ponovo čitati.
+  [knowledge/projekat/UPUTSTVO.md](knowledge/projekat/UPUTSTVO.md). Ono prenosi sadržaj slike sa
+  sajta `[ROK]` i PDF-a projekta `[PRJ]` (oba u `docs/projekat/`), pa se oni ne moraju ponovo čitati.
+- Plan faza II i III: [knowledge/projekat/PLAN_faza_II_III.md](knowledge/projekat/PLAN_faza_II_III.md).
 - Rokovi: faza I (formulacija problema i interfejs) **3.12.2026.**, faza II (operator promene
   stanja) **14.12.2026.**, faza III (Min-Max sa alfa-beta odsecanjem i heuristika) **04.01.2027.**
 - Rezultat svake faze: dokument sa obrazloženjem rešenja i datoteke sa kodom.
+- Izveštaj faze I (`projekat/Borba_za_teritoriju_Faza_I.odt`) je prenet u
+  [knowledge/projekat/izvestaj_faza_I.md](knowledge/projekat/izvestaj_faza_I.md) `[ODT1]`, pa se
+  ODT ne mora otvarati.

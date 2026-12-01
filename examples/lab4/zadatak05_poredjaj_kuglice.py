@@ -12,8 +12,15 @@ Operator (nova_stanja): zamena mesta dve susedne kuglice. Zamena dve
 kuglice iste boje ne menja niz, pa se ne pravi.
 Cilj (cilj): svaka boja čini jednu celinu. Tada se boja u nizu menja tačno
 (broj boja − 1) puta.
-Algoritam: breadth_first_search sa vežbi. Svaka zamena je jedan korak, pa
-traženje po širini nalazi najmanji broj zamena.
+Heuristika (h_function): za svaku boju se broji koliko kuglica druge boje
+stoji između njene prve i poslednje kuglice, pa se brojevi saberu. Što je
+zbir manji, boje su bolje grupisane. Zbir je 0 tačno u ciljnom stanju.
+Algoritam: best_first_search sa vežbi. U red sa prioritetom ide par
+(heuristika, stanje). Ciljno stanje nije unapred poznato, pa se proverava
+funkcijom cilj. Ako dva stanja imaju istu heuristiku, bira se manji string,
+pa je rezultat uvek isti. Zadatak ne traži najmanji broj zamena, pa se ne
+koristi a_star: prostor ima 34650 stanja, a a_star sa vežbi bira čvor
+prolaskom kroz ceo otvoreni skup, pa bi radio više minuta.
 """
 
 import queue
@@ -32,31 +39,34 @@ def cilj(stanje):
     return sum(a != b for a, b in pairwise(stanje)) == len(set(stanje)) - 1
 
 
+def h_function(stanje):
+    return sum(stanje.rindex(boja) - stanje.index(boja) + 1 - stanje.count(boja) for boja in set(stanje))
+
+
 def poredjaj_kuglice(start):
     if cilj(start):
         path = list()
         path.append(start)
         return path
-    queue_nodes = queue.Queue()
+    priority_queue = queue.PriorityQueue()
     visited = set()
     prev_nodes = dict()
     prev_nodes[start] = None
     visited.add(start)
-    queue_nodes.put(start)
+    priority_queue.put((h_function(start), start))
     found_dest = False
     end = None
-    while (not found_dest) and (not queue_nodes.empty()):
-        node = queue_nodes.get()
-        for dest in nova_stanja(node):
+    while (not found_dest) and (not priority_queue.empty()):
+        node = priority_queue.get()
+        for dest in nova_stanja(node[1]):
             if dest not in visited:
-                prev_nodes[dest] = node
+                prev_nodes[dest] = node[1]
                 if cilj(dest):
                     found_dest = True
                     end = dest
                     break
                 visited.add(dest)
-                queue_nodes.put(dest)
-
+                priority_queue.put((h_function(dest), dest))
     path = list()
     if found_dest:
         path.append(end)
@@ -72,11 +82,13 @@ if __name__ == "__main__":
     # Početni niz iz PDF-a.
     put = poredjaj_kuglice("ZCPCZPPCZZPC")
     for korak, stanje in enumerate(put):
-        print(f"{korak:2} {stanje}")
-    # očekivano: 23 zamene (najmanje moguće)
-    #  0 ZCPCZPPCZZPC
-    #  1 CZPCZPPCZZPC
-    #  2 CZCPZPPCZZPC
+        print(f"{korak:2} {stanje} h={h_function(stanje)}")
+    # očekivano: 27 zamena
+    #  0 ZCPCZPPCZZPC h=18
+    #  1 ZCCPZPPCZZPC h=17
+    #  2 ZCCZPPPCZZPC h=16
     #  ...
-    # 22 CCCZCZZZPPPP
-    # 23 CCCCZZZZPPPP
+    # 19 CCCCZZPPPPZZ h=4
+    #  ...
+    # 26 CCCCPPPZPZZZ h=2
+    # 27 CCCCPPPPZZZZ h=0

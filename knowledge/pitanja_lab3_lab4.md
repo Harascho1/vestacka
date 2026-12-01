@@ -1094,12 +1094,24 @@ Rešenje se dobija pretragom, a ne formulom. Primeri pravila koja bi direktno da
 
 <details><summary>Odgovor</summary>
 
+U lab 4 se koriste samo algoritmi sa heuristikom (pravilo za lab 4), pa se bira jedan od tri:
+
 | Algoritam | Kada | Zadaci |
 |---|---|---|
-| BFS | treba najmanji broj koraka, a prostor stanja je mali | 5 (34 650 stanja), 8 (64 stanja) |
-| A* | treba najmanji broj koraka, prostor je veliki, a postoji dopustiva heuristika | 1, 2, 6 |
-| DFS | sva rešenja su na istoj dubini (broj domina, figura, polja) i dovoljno je bilo koje | 4, 7, 9, 10 |
-| Planinarenje | heuristika dobro vodi, a optimum se ne traži | 3 |
+| A* | treba najmanji broj koraka, a postoji heuristika koja ne precenjuje | 1, 2, 6, 8 |
+| Prvo-najbolji | dovoljno je bilo koje rešenje, a heuristika dobro procenjuje udaljenost od cilja | 5, 7 |
+| Planinarenje | treba postaviti sve delove, a heuristika uređuje sledbenike i odbacuje ćorsokake | 3, 4, 9, 10 |
+
+</details>
+
+**5.4a. Zašto se u lab 4 ne koriste širina i dubina?**
+
+<details><summary>Odgovor</summary>
+
+To je pravilo za lab 4: zadaci se rešavaju samo algoritmima sa heuristikom. Širina i dubina ne znaju
+ništa o cilju i obilaze stanja redom kojim nastaju. Algoritam sa heuristikom prvo obrađuje stanja
+koja su po proceni bliža cilju. Kod slagalice (zadatak 9), na primer, planinarenje obradi 9 stanja, a
+dubina 20.
 
 </details>
 
@@ -1290,12 +1302,25 @@ Dupla domina (a, a) okrenuta daje isto. `elif` sprečava da se isto stanje doda 
 
 </details>
 
-**6.4.3. Zašto DFS?**
+**6.4.3. Zašto planinarenje i šta meri heuristika?**
 
 <details><summary>Odgovor</summary>
 
-Sva rešenja su na dubini 15. BFS bi držao cele nivoe, a ima ih ogroman broj. DFS stiže do dna odmah
-i troši malo memorije.
+Sva rešenja su na dubini 15, pa je dovoljno bilo koje. Planinarenje ide u dubinu kao stek, a
+sledbenike uređuje po heuristici. Heuristika je broj preostalih domina do kojih se od krajeva niza ne
+može doći preko drugih preostalih domina. Od brojeva na krajevima niza se šire „dostupni” brojevi:
+domina sa dostupnim brojem čini dostupnim i svoj drugi broj. Domina koja ostane nedostupna nikad se
+neće nadovezati, pa se sledbenici sa heuristikom većom od 0 obrađuju poslednji.
+
+</details>
+
+**6.4.3a. Nije li ta heuristika „formalno pravilo” (Ojlerov ciklus)?**
+
+<details><summary>Odgovor</summary>
+
+Nije. Heuristika ne daje redosled domina, nego samo procenjuje koliko je stanje loše. Rešenje i dalje
+nalazi pretraga: proba nastavke, a vraća se kad zapne. Formalno pravilo bi bilo da se niz napravi
+algoritmom za Ojlerov ciklus, bez traženja.
 
 </details>
 
@@ -1303,7 +1328,7 @@ i troši malo memorije.
 
 <details><summary>Odgovor</summary>
 
-Nema, i rešenje tada vraća `[]`. Domine su grane grafa čiji su čvorovi brojevi. Do duple trojke svaki
+Nema, i rešenje tada vraća `[]` (planinarenje obiđe sva stanja i ne nađe cilj). Domine su grane grafa čiji su čvorovi brojevi. Do duple trojke svaki
 broj ima stepen 5 (neparan), pa Ojlerov ciklus, a ni put, ne postoji. Do duple četvorke svaki broj
 ima stepen 6, pa krug postoji. To je baš ono „formalno pravilo” koje se ne sme koristiti za
 rešavanje, ali objašnjava zašto rešenje postoji.
@@ -1312,12 +1337,14 @@ rešavanje, ali objašnjava zašto rešenje postoji.
 
 ### Zadatak 5 – kuglice ([rešenje](../examples/lab4/zadatak05_poredjaj_kuglice.py))
 
-**6.5.1. Zašto BFS?**
+**6.5.1. Zašto prvo-najbolji i koja je heuristika?**
 
 <details><summary>Odgovor</summary>
 
-Svaka zamena je jedan korak, pa BFS daje najmanji broj zamena (23). Prostor ima 12! / (4!·4!·4!) =
-34 650 stanja, što je dovoljno malo.
+Zadatak traži redosled zamena koji vodi rešenju, a ne najmanji broj zamena. Heuristika: za svaku boju
+se broji koliko kuglica druge boje stoji između njene prve i poslednje kuglice, pa se zbir sabere.
+Zbir je 0 tačno kad su boje grupisane. Prvo-najbolji uvek uzima stanje sa najmanjim zbirom i nalazi
+rešenje sa 27 zamena posle samo 27 obrađenih stanja.
 
 </details>
 
@@ -1338,11 +1365,14 @@ Takva zamena daje isti niz, pa je beskoristan potez.
 
 </details>
 
-**6.5.4. Šta bi DFS dao?**
+**6.5.4. Zašto ne A*, kad bi dao najmanji broj zamena (23)?**
 
 <details><summary>Odgovor</summary>
 
-Neko rešenje, ali sa mnogo više zamena.
+Prostor ima 12! / (4!·4!·4!) = 34 650 stanja. A* sa vežbi bira čvor prolaskom kroz ceo `open_set`, a
+heuristika koja ne precenjuje je ovde slaba (jedna zamena menja broj promena boje za najviše 2). A*
+tako obradi većinu stanja, a svaki izbor prolazi kroz hiljade otvorenih, pa radi više minuta. Ako se
+traži najmanji broj zamena, A* bi trebalo pisati sa redom sa prioritetom, kao u zadatku 2.
 
 </details>
 
@@ -1412,12 +1442,22 @@ Tekst traži samo vrste i kolone, ne i dijagonale. Rešenje 1 6 8 / 9 2 4 / 5 7 
 
 ### Zadatak 8 – žabe ([rešenje](../examples/lab4/zadatak08_zabe.py))
 
-**6.8.1. Koliko ima stanja i zašto BFS?**
+**6.8.1. Koliko ima stanja i zašto A*?**
 
 <details><summary>Odgovor</summary>
 
-Stanje je (prva, druga), pa ima 8 · 8 = 64 stanja. BFS je dovoljan i daje najmanji broj skokova prve
-žabe.
+Stanje je (prva, druga), pa ima 8 · 8 = 64 stanja. Svaki skok prve žabe košta 1. Heuristika ne
+precenjuje, pa A* daje najmanji broj skokova prve žabe (6).
+
+</details>
+
+**6.8.1a. Koja je heuristika i zašto ne precenjuje?**
+
+<details><summary>Odgovor</summary>
+
+Druga žaba ide samo u smeru kazaljke, pa do cilja ima još d = (ciljni − druga) mod 8 lokvanja. Jedan
+njen skok je najviše 4 lokvanja, pa mora da skoči bar ⌈d / 4⌉ puta, a svaki njen skok izaziva jedan
+skok prve žabe. Prava cena je zato bar ⌈d / 4⌉. U kodu: `(preostalo + 3) // 4`.
 
 </details>
 
@@ -1458,6 +1498,16 @@ baš svojim prvim poljem.
 
 </details>
 
+**6.9.2a. Koja je heuristika?**
+
+<details><summary>Odgovor</summary>
+
+Broj praznih polja koja nemaju nijednog praznog suseda. Figura zauzima 5 povezanih polja, pa takvo
+polje ne može da pokrije i tabla se više ne može popuniti. Planinarenje prvo obrađuje table bez
+takvih polja: obradi 9 stanja, a dubina bez heuristike 20.
+
+</details>
+
 **6.9.3. Kako dozvoliti prevrtanje?**
 
 <details><summary>Odgovor</summary>
@@ -1481,6 +1531,16 @@ Levi i gornji sused su već pokriveni, jer su pre njega red po red.
 <details><summary>Odgovor</summary>
 
 Da se zna koja dva polja čine jednu dominu, za prikaz koraka i krajnje table.
+
+</details>
+
+**6.10.2a. Koja je heuristika?**
+
+<details><summary>Odgovor</summary>
+
+Broj nepokrivenih polja koja više ne može da pokrije nijedna preostala domina: polje nema nepokrivenog
+suseda sa kojim bi činilo dominu koja je još među preostalima. Ako takvo polje postoji, tabla se više
+ne može popuniti, pa se takvi sledbenici obrađuju poslednji.
 
 </details>
 
@@ -1522,7 +1582,7 @@ Asistent često traži da se rešenje malo izmeni na licu mesta. Vežbaj da ih n
 | Zadatak | Moguća izmena | Ideja |
 |---|---|---|
 | bilo koji | vrati samo broj koraka ili opis poteza | `len(put) - 1`; potez iz razlike susednih stanja |
-| bilo koji | promeni algoritam (npr. 5 i 8 sa DFS, 6 sa BFS) | zameni red/stek; objasni da DFS više nije optimalan |
+| bilo koji | promeni algoritam, ali samo među onima sa heuristikom (npr. 8 sa prvo-najboljim, 9 sa prvo-najboljim) | zameni strukturu i uslov izbora; objasni da prvo-najbolji ne garantuje najkraći put |
 | 1 | 6 mesta i 6 boja | parametri `boje` i dužina stanja; uslov `count < 4` sad nešto znači |
 | 2 | pion se pomera za 1 ili 2 polja | `pomeraj in (-2, -1, 1, 2)`; heuristika ostaje dopustiva ako se podeli sa 2 |
 | 2 | tabla N×N | kod već radi sa `len(stanje)` |

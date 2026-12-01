@@ -16,8 +16,14 @@ polja mora biti među preostalima. Prvo nepokriveno polje mora pokriti neka
 domina, a levi i gornji sused su mu već pokriveni. Zato se ovim ne gubi
 nijedno rešenje.
 Cilj (cilj): nema preostalih domina.
-Algoritam: depth_first_search sa vežbi. Ciljno stanje nije unapred poznato,
-pa se proverava funkcijom cilj.
+Heuristika (h_function): broj nepokrivenih polja koja više ne može da pokrije
+nijedna preostala domina. Polje se još može pokriti ako ima nepokrivenog
+suseda (gore, dole, levo, desno) takvog da je domina sa njihovim brojevima
+među preostalima. Ako takvo polje postoji, tabla se više ne može popuniti.
+Prednost imaju table na kojima se svako nepokriveno polje još može pokriti.
+Algoritam: hill_climbing_search (planinarenje) sa vežbi. Sledbenici se
+uređuju po heuristici, pa se prvo obrađuju table bez nepokrivljivih polja.
+Ciljno stanje nije unapred poznato, pa se proverava funkcijom cilj.
 """
 
 import queue
@@ -52,6 +58,21 @@ def cilj(stanje):
     return not stanje[1]
 
 
+def h_function(stanje, tabla):
+    pokriveno, preostale = stanje
+    sirina = len(tabla[0])
+    slobodna = {divmod(i, sirina) for i, p in enumerate(pokriveno) if p == 0}
+    return sum(
+        1
+        for v, k in slobodna
+        if not any(
+            tuple(sorted((tabla[v][k], tabla[v2][k2]))) in preostale
+            for v2, k2 in ((v - 1, k), (v + 1, k), (v, k - 1), (v, k + 1))
+            if (v2, k2) in slobodna
+        )
+    )
+
+
 def domine_na_tabli(tabla, najveci=3):
     start = (tuple(0 for red in tabla for _ in red), sve_domine(najveci))
     if cilj(start):
@@ -68,16 +89,19 @@ def domine_na_tabli(tabla, najveci=3):
     end = None
     while (not found_dest) and (not stack_nodes.empty()):
         node = stack_nodes.get()
-        for dest in reversed(nova_stanja(node, tabla)):
-            if dest not in visited:
-                prev_nodes[dest] = node
-                if cilj(dest):
+        destinations = list()
+        for dest in nova_stanja(node, tabla):
+            element = (h_function(dest, tabla), dest)
+            destinations.append(element)
+        for dest_heur in sorted(destinations, reverse=True):
+            if dest_heur[1] not in visited:
+                prev_nodes[dest_heur[1]] = node
+                if cilj(dest_heur[1]):
                     found_dest = True
-                    end = dest
+                    end = dest_heur[1]
                     break
-                visited.add(dest)
-                stack_nodes.put(dest)
-
+                visited.add(dest_heur[1])
+                stack_nodes.put(dest_heur[1])
     path = list()
     if found_dest:
         path.append(end)
@@ -121,13 +145,13 @@ if __name__ == "__main__":
     #  4: domina 3-3 na polja (1, 0) i (2, 0)
     #  5: domina 0-0 na polja (1, 1) i (2, 1)
     #  6: domina 3-0 na polja (1, 2) i (1, 3)
-    #  7: domina 3-1 na polja (2, 2) i (2, 3)
-    #  8: domina 1-2 na polja (2, 4) i (3, 4)
-    #  9: domina 0-1 na polja (3, 0) i (3, 1)
-    # 10: domina 1-1 na polja (3, 2) i (3, 3)
+    #  7: domina 3-1 na polja (2, 2) i (3, 2)
+    #  8: domina 1-1 na polja (2, 3) i (3, 3)
+    #  9: domina 1-2 na polja (2, 4) i (3, 4)
+    # 10: domina 0-1 na polja (3, 0) i (3, 1)
     #  1  1  2  2  3
     #  4  5  6  6  3
-    #  4  5  7  7  8
-    #  9  9 10 10  8
-    # PDF prikazuje drugo ispravno rešenje: prvih 6 domina je isto, a razlika
-    # je u donjem desnom delu table.
+    #  4  5  7  8  9
+    # 10 10  7  8  9
+    # PDF prikazuje drugo ispravno rešenje: prvih 7 domina je isto, a domine
+    # 1-1 i 1-2 u donjem desnom uglu su tamo vodoravne, a ne uspravne.

@@ -11,11 +11,15 @@ Stanje: par (prva, druga), lokvanji na kojima su žabe.
 Operator (nova_stanja): prva žaba skače za 1 ili 2. Ako doskoči na drugu,
 druga skače za (skok prve + 2).
 Cilj (cilj): druga žaba je na ciljnom lokvanju.
-Algoritam: breadth_first_search sa vežbi, pa je broj skokova prve žabe
-najmanji mogući.
+Heuristika (h_function): druga žaba ide samo u smeru kazaljke na satu, pa do
+cilja ima još d lokvanja, d = (ciljni − druga) mod 8. Jedan njen skok je
+najviše 4 lokvanja, pa mora da skoči bar ⌈d / 4⌉ puta. Svaki njen skok
+izaziva jedan skok prve žabe. Zato je ⌈d / 4⌉ najmanji mogući broj preostalih
+skokova prve žabe i heuristika ne precenjuje.
+Algoritam: a_star sa vežbi (verzija nad stanjima), svaki skok prve žabe
+košta 1. Heuristika ne precenjuje, pa je broj skokova prve žabe najmanji
+mogući.
 """
-
-import queue
 
 
 def nova_stanja(stanje, broj_lokvanja):
@@ -34,39 +38,50 @@ def cilj(stanje, ciljni):
     return stanje[1] == ciljni
 
 
+def h_function(stanje, ciljni, broj_lokvanja):
+    preostalo = (ciljni - stanje[1]) % broj_lokvanja
+    return (preostalo + 3) // 4
+
+
 def zabe(prva, druga, ciljni, broj_lokvanja=8):
     start = (prva, druga)
-    if cilj(start, ciljni):
-        path = list()
-        path.append(start)
-        return path
-    queue_nodes = queue.Queue()
-    visited = set()
-    prev_nodes = dict()
+    found_end = False
+    open_set = set()
+    open_set.add(start)
+    closed_set = set()
+    g = {}
+    prev_nodes = {}
+    g[start] = 0
     prev_nodes[start] = None
-    visited.add(start)
-    queue_nodes.put(start)
-    found_dest = False
-    end = None
-    while (not found_dest) and (not queue_nodes.empty()):
-        node = queue_nodes.get()
-        for dest in nova_stanja(node, broj_lokvanja):
-            if dest not in visited:
-                prev_nodes[dest] = node
-                if cilj(dest, ciljni):
-                    found_dest = True
-                    end = dest
-                    break
-                visited.add(dest)
-                queue_nodes.put(dest)
-
-    path = list()
-    if found_dest:
-        path.append(end)
-        prev = prev_nodes[end]
-        while prev is not None:
-            path.append(prev)
-            prev = prev_nodes[prev]
+    while len(open_set) > 0 and (not found_end):
+        node = None
+        for next_node in open_set:
+            if node is None or ((g[next_node] + h_function(next_node, ciljni, broj_lokvanja), next_node)
+                                < (g[node] + h_function(node, ciljni, broj_lokvanja), node)):
+                node = next_node
+        if cilj(node, ciljni):
+            found_end = True
+            break
+        for destination in nova_stanja(node, broj_lokvanja):
+            if destination not in open_set and destination not in closed_set:
+                open_set.add(destination)
+                prev_nodes[destination] = node
+                g[destination] = g[node] + 1
+            else:
+                if g[destination] > g[node] + 1:
+                    g[destination] = g[node] + 1
+                    prev_nodes[destination] = node
+                    if destination in closed_set:
+                        closed_set.remove(destination)
+                        open_set.add(destination)
+        open_set.remove(node)
+        closed_set.add(node)
+    path = []
+    if found_end:
+        while prev_nodes[node] is not None:
+            path.append(node)
+            node = prev_nodes[node]
+        path.append(start)
         path.reverse()
     return path
 
@@ -76,7 +91,7 @@ if __name__ == "__main__":
     # prva žaba je na 2 (desno), druga na 5 (dole levo), cilj je 6 (levo).
     for korak, (prva, druga) in enumerate(zabe(2, 5, 6)):
         print(f"{korak}: prva {prva}, druga {druga}")
-    # očekivano (6 skokova prve žabe, druga skače 5 -> 0 -> 3 -> 6):
+    # očekivano (6 skokova prve žabe, najmanje moguće; druga skače 5 -> 0 -> 3 -> 6):
     # 0: prva 2, druga 5
     # 1: prva 4, druga 5
     # 2: prva 5, druga 0
