@@ -17,8 +17,7 @@ Važe za svaki fajl u `examples/`. Pravila o čistim funkcijama su u
   piše i šta je stanje, šta radi operator (`nova_stanja`), a šta `cilj`.
 - Kad primer iz PDF-a greši ili zove funkciju drugim imenom, to se navodi u zaglavlju kao
   `Napomena:` (lab 1, zadaci 7 i 12).
-- **Blok `main`** poziva primer iz PDF-a. Ispod poziva je komentar `# očekivano: ...` sa
-  rezultatom koji je proveren pokretanjem.
+- **Blok `main`** poziva primer iz PDF-a.
 
 ## Primeri sa vežbi (`examples/vezbe/`)
 
@@ -61,7 +60,6 @@ def udaljenosti(graph, start):
 if __name__ == "__main__":
     graf = {...}
     print(udaljenosti(graf, "A"))
-    # očekivano: [('A', 0), ('B', 1), ...]
 ```
 
 ## Importi `[I1]`

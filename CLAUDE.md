@@ -20,8 +20,7 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
   `examples/vezbe/<oznaka>/primerNN_ime.py`, gde je oznaka `py1`, `py2`, `at1`, `at2` ili `at3`.
   Spisak je u [knowledge/pregled_resenja.md](knowledge/pregled_resenja.md), a pravila za te fajlove u
   [opste.md](knowledge/pravila/opste.md).
-- Svaki fajl sadrži funkciju i blok `if __name__ == "__main__":` koji poziva primer iz PDF-a
-  i u komentaru navodi očekivani rezultat.
+- Svaki fajl sadrži funkciju i blok `if __name__ == "__main__":` koji poziva primer iz PDF-a.
 
 ## Harness
 - `/cleanup` postoji u oba alata: `.claude/commands/cleanup.md` i `.opencode/commands/cleanup.md`.
