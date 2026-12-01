@@ -56,8 +56,9 @@ menjanja rešenja pročitati fajl za tu oblast. Ukratko:
   - `sorted(...)` umesto `lista.sort()`, jer ne menja prosleđenu kolekciju `[F4]`
   - Python nema optimizaciju repne rekurzije, pa se obilazak grafa piše iterativno `[F5]`
 - Čvorovi i stanja se porede sa `==`, a `is` samo sa `None` (odluka, AT1 piše `is`).
-- Fajl: zaglavlje, importi, funkcije, `main` blok. U funkcijama nema docstring-a, anotacija
-  tipova ni klasa: [opste.md](knowledge/pravila/opste.md).
+- Fajl: zaglavlje, importi, funkcije, `main` blok. U rešenjima (`examples/`) nema docstring-a u
+  funkciji, a u kodu projekta (`projekat/`) je dozvoljen. Nema anotacija tipova ni klasa:
+  [opste.md](knowledge/pravila/opste.md).
 - Dunder imena (`__ime__`): koriste se samo ona iz [knowledge/dunder.md](knowledge/dunder.md).
 - Importi: `import m`, `from m import f`, `from m import *`, `from m import f as g`.
   Relativni importi (`from . import ...`) se **ne koriste**. `[I1]`
