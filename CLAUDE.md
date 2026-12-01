@@ -7,8 +7,8 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
 - Tekstovi lab vežbi: `docs/lab/`. Predavanja (reference): `docs/refs/`. Tekst projekta i
   rokovi: `docs/projekat/`.
 - **Svaki PDF ide u `docs/`, a svaki `.md` u `knowledge/`**, uvek i bez izuzetka. Jedini `.md`
-  van `knowledge/` je ovaj `CLAUDE.md`, jer ga Claude Code čita iz korena. Kad se fajl premesti,
-  ispraviti sve linkove ka njemu.
+  van `knowledge/` su ovaj `CLAUDE.md` i komande harness-a u `.claude/commands/` i
+  `.opencode/commands/`. Kad se fajl premesti, ispraviti sve linkove ka njemu.
 - U `docs/` su samo materijali predmeta (PDF-ovi, prezentacije, slike sa sajta). Beleške i
   sažeci (`.md`) idu u `knowledge/` (`REFERENCE.md`, `pravila/`, `projekat/`,
   `pregled_resenja.md`, `ideje_lab3_lab4.md`, `pitanja_lab3_lab4.md`, `dunder.md`, `itertools.md`,
@@ -18,6 +18,17 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
 - Rešenja: `examples/labN/zadatakNN_imefunkcije.py`, jedan zadatak po fajlu.
 - Svaki fajl sadrži funkciju i blok `if __name__ == "__main__":` koji poziva primer iz PDF-a
   i u komentaru navodi očekivani rezultat.
+
+## Harness
+- `/cleanup` postoji u oba alata: `.claude/commands/cleanup.md` i `.opencode/commands/cleanup.md`.
+  Preko `tools/cleanup-merged-branches.sh` briše mergovane grane koje su tvoje, i lokalno i na
+  `origin`-u.
+- Grana je tvoja ako je vrh grane tvoj (`git user.email`) ili je mergovan PR tvoj; mergovana je
+  ako je ušla u podrazumevanu granu ili joj je PR mergovan (pokriva squash merge). `gh` se koristi
+  kada postoji, inače ostaje samo provera kroz `git`.
+- Na početku Claude sesije `.claude/settings.json` pokreće `note`, a OpenCode plugin
+  `.opencode/plugins/cleanup-branches.ts` ubacuje istu napomenu u prvi prompt. Ako ima takvih
+  grana, agent u prvoj rečenici ponudi `/cleanup`; ništa se ne briše bez Lukine potvrde.
 
 ## Pravila pisanja koda
 Sav kod **mora** da poštuje pravila iz [knowledge/pravila/](knowledge/pravila/README.md). Tamo je
