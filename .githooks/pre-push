@@ -1,0 +1,15 @@
+#!/bin/sh
+# Odbija direktan push na master. Radi se na zasebnoj grani, pa Pull Request.
+# Zašto i kako uključiti: knowledge/git_hooks.md
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    if [ "$remote_ref" = "refs/heads/master" ]; then
+        echo "Greška: direktan push na master nije dozvoljen." >&2
+        echo "Napravi granu, pushuj nju i otvori Pull Request:" >&2
+        echo "  git switch -c ime-grane" >&2
+        echo "  git push -u origin ime-grane" >&2
+        echo "Detalji: knowledge/git_hooks.md" >&2
+        exit 1
+    fi
+done
+exit 0

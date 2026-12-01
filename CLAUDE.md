@@ -11,7 +11,8 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
   ispraviti sve linkove ka njemu.
 - U `docs/` su samo materijali predmeta (PDF-ovi, prezentacije, slike sa sajta). Beleške i
   sažeci (`.md`) idu u `knowledge/` (`REFERENCE.md`, `pravila/`, `projekat/`,
-  `pregled_resenja.md`, `ideje_lab3_lab4.md`, `pitanja_lab3_lab4.md`, `dunder.md`, `itertools.md`).
+  `pregled_resenja.md`, `ideje_lab3_lab4.md`, `pitanja_lab3_lab4.md`, `dunder.md`, `itertools.md`,
+  `git_hooks.md`).
 - Kod i izveštaji projekta za predaju (`.py`, `.odt`): `projekat/`.
 - Šta koje rešenje radi: [knowledge/pregled_resenja.md](knowledge/pregled_resenja.md).
 - Rešenja: `examples/labN/zadatakNN_imefunkcije.py`, jedan zadatak po fajlu.
@@ -86,3 +87,10 @@ menjanja rešenja pročitati fajl za tu oblast. Ukratko:
 - Izveštaj faze I (`projekat/Borba_za_teritoriju_Faza_I.odt`) je prenet u
   [knowledge/projekat/izvestaj_faza_I.md](knowledge/projekat/izvestaj_faza_I.md) `[ODT1]`, pa se
   ODT ne mora otvarati.
+
+## Git
+- Direktan push na `master` je zabranjen hookom [`.githooks/pre-push`](.githooks/pre-push). Radi se
+  na zasebnoj grani i otvara Pull Request. Uključivanje (jednom po klonu), razlozi i izuzeci:
+  [knowledge/git_hooks.md](knowledge/git_hooks.md).
+- Hook se ne preskače rutinski (`git push --no-verify`); samo ako sam hook ne radi ili u nuždi,
+  i tada se napiše zašto.
