@@ -6,9 +6,9 @@
 čuvanje i učitavanje (faza II), Min-Max sa alfa-beta odsecanjem, heuristika i partija
 čovek–računar (faza III).
 
-**Arhitektura:** logika igre prelazi iz `territory_duel.py` u `igra.py` (čiste funkcije nad
+**Arhitektura:** logika igre prelazi iz `borba_za_teritoriju.py` u `igra.py` (čiste funkcije nad
 stanjem). `cuvanje.py` (JSON) i `minimax.py` (algoritam i procena) koriste samo `igra.py`, a
-`territory_duel.py` ostaje samo GUI. Tako nema kružnih importa (GUI uvozi `minimax`, a
+`borba_za_teritoriju.py` ostaje samo GUI. Tako nema kružnih importa (GUI uvozi `minimax`, a
 `minimax` uvozi logiku).
 
 **Tehnologije:** Python ≥ 3.10, samo standardna biblioteka (`random`, `tkinter`, `json`, `re`,
@@ -20,7 +20,7 @@ Min-Max je izmena koda sa računskih vežbi:
 [AT3](../../docs/refs/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf), str. 127–129.
 
 **Kada početi:** zadatak 1 tek posle predaje faze I (3.12.2026.), jer ODT izveštaj faze I opisuje
-`territory_duel.py` u sadašnjem obliku.
+`borba_za_teritoriju.py` u sadašnjem obliku.
 
 ## Globalna ograničenja
 
@@ -60,7 +60,7 @@ Min-Max je izmena koda sa računskih vežbi:
 | `igra.py` | stanje, potezi, kraj igre, operator promene stanja, naredna stanja |
 | `cuvanje.py` | čuvanje i učitavanje stanja (JSON) sa proverom ispravnosti |
 | `minimax.py` | procena stanja i Min-Max sa alfa-beta odsecanjem |
-| `territory_duel.py` | samo GUI i `main()` |
+| `borba_za_teritoriju.py` | samo GUI i `main()` |
 | `test_igra.py`, `test_cuvanje.py`, `test_minimax.py` | testovi, pokretanje: `python test_igra.py` |
 
 Svaki test fajl se završava ovim blokom:
@@ -81,7 +81,7 @@ if __name__ == "__main__":
 
 **Fajlovi:**
 - Napraviti: `projekat/igra.py`, `projekat/test_igra.py`
-- Izmeniti: `projekat/territory_duel.py` (premestiti linije 9–16 i 21–104, tj. konstante i sve
+- Izmeniti: `projekat/borba_za_teritoriju.py` (premestiti linije 9–16 i 21–104, tj. konstante i sve
   funkcije pre `class IgraGUI`)
 
 **Interfejsi:**
@@ -137,11 +137,11 @@ def test_kraj_igre():
 ```
 
 - [ ] **Korak 2: Pokrenuti `python test_igra.py`.** Očekivano: `ModuleNotFoundError: No module named 'igra'`.
-- [ ] **Korak 3: Premestiti konstante i funkcije u `igra.py`.** U `territory_duel.py` ostaviti
+- [ ] **Korak 3: Premestiti konstante i funkcije u `igra.py`.** U `borba_za_teritoriju.py` ostaviti
       `VELICINA_TABLE`, `RAZMAK`, `IgraGUI` i `main`, i dodati
       `from igra import NEUTRALNO, P1, P2, napravi_pocetno_stanje, velicina_regiona, protivnik, dozvoljeni_potezi, kraj_igre, validan_potez`.
 - [ ] **Korak 4: Pokrenuti `python test_igra.py`.** Očekivano: `Svi testovi prolaze.`
-      Zatim pokrenuti `python territory_duel.py`: igra radi isto kao u fazi I.
+      Zatim pokrenuti `python borba_za_teritoriju.py`: igra radi isto kao u fazi I.
 
 ### Zadatak 2: Operator promene stanja i naredna stanja (str. 22–23)
 
@@ -291,7 +291,7 @@ def test_neispravni_podaci():
 
 ### Zadatak 4: GUI – partija čovek–čovek, čuvanje i nastavak igre (str. 22–24)
 
-**Fajlovi:** izmeniti `projekat/territory_duel.py`.
+**Fajlovi:** izmeniti `projekat/borba_za_teritoriju.py`.
 
 **Interfejsi:**
 - Koristi: `odigraj_potez` (zadatak 2), `sacuvaj_stanje`, `ucitaj_stanje` (zadatak 3).
@@ -311,7 +311,7 @@ def test_neispravni_podaci():
       Na ekranu parametara dodati dugme „Učitaj igru”, koje koristi izabrani režim, a
       `self.racunar` računa prema `current_player` iz fajla. Greške `ValueError` i `OSError`
       prikazati kroz `messagebox.showerror` sa porukom izuzetka.
-- [ ] **Korak 4: Ručna provera.** Pokrenuti `python territory_duel.py`:
+- [ ] **Korak 4: Ručna provera.** Pokrenuti `python borba_za_teritoriju.py`:
       - 5×5, K = 3, „Čovek – čovek”: posle svakog poteza region menja boju i raste, a na potezu
         je drugi igrač;
       - klik na precrtanu boju daje upozorenje, a igrač na potezu se ne menja;
@@ -323,7 +323,7 @@ def test_neispravni_podaci():
 ### Zadatak 5: Izveštaj faze II
 
 - [ ] Dokument u stilu `Borba_za_teritoriju_Faza_I.odt`, sa sledećim sadržajem:
-      - nova podela na fajlove (`igra.py`, `cuvanje.py`, `territory_duel.py`);
+      - nova podela na fajlove (`igra.py`, `cuvanje.py`, `borba_za_teritoriju.py`);
       - opis `odigraj_potez`, `sledeca_stanja`, `dodiruju_se`, `sacuvaj_stanje` i `ucitaj_stanje`;
       - pravilo da se preuzimanje proverava pre poteza (primer sa str. 19);
       - JSON format i spisak provera pri učitavanju;
@@ -419,7 +419,7 @@ def test_svi_potezi_gube():
 
 ### Zadatak 8: GUI – partija čovek–računar (str. 26)
 
-**Fajlovi:** izmeniti `projekat/territory_duel.py`.
+**Fajlovi:** izmeniti `projekat/borba_za_teritoriju.py`.
 
 **Interfejsi:**
 - Koristi: `minimax_alfa_beta` (zadatak 7), `odigraj_potez`, `self.racunar` (zadatak 4).
@@ -434,7 +434,7 @@ def test_svi_potezi_gube():
       igru. U `_ekran_parametara` otkazati zakazani potez (`self.prozor.after_cancel`), da „Nova
       igra” usred računanja ne crta po uništenom platnu. U `_klik_paleta` klik dok je računar na
       potezu ne radi ništa (ukloniti poruku „algoritam dolazi u Fazi III”).
-- [ ] **Korak 3: Ručna provera.** Pokrenuti `python territory_duel.py`:
+- [ ] **Korak 3: Ručna provera.** Pokrenuti `python borba_za_teritoriju.py`:
       - „Računar prvi”: računar odigra odmah posle starta;
       - „Čovek prvi”: posle svakog poteza čoveka računar odgovara sam;
       - kad se regioni dodirnu dok je računar na potezu, on preuzima protivnika i pobeđuje;

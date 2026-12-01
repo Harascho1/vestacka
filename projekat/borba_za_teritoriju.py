@@ -1,6 +1,6 @@
 """Borba za teritoriju - Faza I: formulacija problema i interfejs.
 
-Pokretanje: python territory_duel.py
+Pokretanje: python borba_za_teritoriju.py
 """
 import random
 import tkinter as tk

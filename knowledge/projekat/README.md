@@ -23,5 +23,5 @@ Za Min-Max i heuristiku (faza III): AT3 i predavanje „Heuristika Igre” u
 
 | Fajl | Sadržaj |
 |---|---|
-| [`territory_duel.py`](../../projekat/territory_duel.py) | Faza I: logika igre i GUI (tkinter). Pokretanje: `.venv/bin/python projekat/territory_duel.py` (sistemski Python nema tkinter). |
+| [`borba_za_teritoriju.py`](../../projekat/borba_za_teritoriju.py) | Faza I: logika igre i GUI (tkinter). Pokretanje: `.venv/bin/python projekat/borba_za_teritoriju.py` (sistemski Python nema tkinter). |
 | [`Borba_za_teritoriju_Faza_I.odt`](../../projekat/Borba_za_teritoriju_Faza_I.odt) | Izveštaj faze I. Sadržaj: [izvestaj_faza_I.md](izvestaj_faza_I.md). |

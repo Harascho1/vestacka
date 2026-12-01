@@ -5,7 +5,7 @@ Ovaj fajl prenosi sadržaj izveštaja
 bi trebalo otvarati. Kad se ODT izmeni, izmeniti i ovaj fajl.
 
 - Stanje ODT-a: poslednja izmena 30.11.2026., 5 strana, 3 slike, oko 880 reči, bez tabela.
-- Izveštaj opisuje kod [`projekat/territory_duel.py`](../../projekat/territory_duel.py) u obliku
+- Izveštaj opisuje kod [`projekat/borba_za_teritoriju.py`](../../projekat/borba_za_teritoriju.py) u obliku
   za predaju faze I (rok 3.12.2026.).
 - Pravila igre i zadaci faza: [UPUTSTVO.md](UPUTSTVO.md).
 
@@ -99,7 +99,7 @@ Sve ostale boje nisu dozvoljene.
 - Faktor grananja je najviše K.
 - Dubina partije je ograničena brojem polja (N²), a u praksi je mnogo manja.
 
-## 3. Funkcije (kod je u `territory_duel.py`)
+## 3. Funkcije (kod je u `borba_za_teritoriju.py`)
 
 | Funkcija | Opis u izveštaju |
 |---|---|
