@@ -120,3 +120,18 @@ Repo je privatan i nalog je na GitHub Free planu, pa GitHub odbija branch protec
 javan, uključiti pravilo „Require a pull request before merging” i zabranu zaobilaska. Do tada je
 ovaj hook dogovor tima, a ne garancija. Besplatna alternativa je da saradnici nemaju write
 pristup i rade preko forka.
+
+## Review za tuđe PR-ove
+
+Kad PR ka repou otvori neko drugi (saradnik ili fork), [`.github/workflows/review.yml`](../../.github/workflows/review.yml)
+automatski dodaje Luku (`Harascho1`, vlasnik repoa) za reviewer-a. Pokreće se kad se PR otvori,
+ponovo otvori ili draft postane spreman za pregled. Draft PR i Lukini PR-ovi se preskaču, jer
+autor ne može sam sebi da traži review.
+
+- Zašto ne `CODEOWNERS`: na privatnom repou sa Free planom GitHub ne traži review od code owner-a
+  automatski. Kad se pređe na Pro ili repo postane javan, `CODEOWNERS` sa `* @Harascho1` može da
+  zameni workflow.
+- Zašto `pull_request_target`: PR iz forka sa običnim `pull_request` dobija token samo za čitanje
+  i ne može da doda reviewer-a. Workflow ne pokreće kod iz PR-a, pa je `pull_request_target` ovde
+  bezbedan. Ne dodavati `actions/checkout` PR grane u ovaj workflow.
+- Workflow važi tek kad je na `master`-u, jer `pull_request_target` uzima verziju sa ciljne grane.
