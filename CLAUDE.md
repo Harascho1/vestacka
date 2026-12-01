@@ -22,7 +22,8 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
 ## Harness
 - `/cleanup` postoji u oba alata: `.claude/commands/cleanup.md` i `.opencode/commands/cleanup.md`.
   Preko `tools/cleanup-merged-branches.sh` briše mergovane grane koje su tvoje, i lokalno i na
-  `origin`-u.
+  `origin`-u, pa uvek povuče `master` (`pull`: `fetch` i samo fast-forward, i kad si na drugoj
+  grani). Ako lokalni `master` ima svoje komitove ili izmene smetaju, ništa se ne menja.
 - Grana je tvoja ako je vrh grane tvoj (`git user.email`) ili je mergovan PR tvoj; mergovana je
   ako je ušla u podrazumevanu granu ili joj je PR mergovan (pokriva squash merge). `gh` se koristi
   kada postoji, inače ostaje samo provera kroz `git`.
