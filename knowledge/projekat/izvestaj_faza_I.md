@@ -4,6 +4,10 @@ Ovaj fajl prenosi sadržaj izveštaja
 [`projekat/Borba_za_teritoriju_Faza_I.odt`](../../projekat/Borba_za_teritoriju_Faza_I.odt), da ga ne
 bi trebalo otvarati. Kad se ODT izmeni, izmeniti i ovaj fajl.
 
+ODT menja samo Luka, u LibreOffice-u. Agent ga nikad ne menja ručno (ni raspakivanjem i izmenom
+XML-a, ni skriptom). Kad izmena koda promeni nešto što izveštaj opisuje, agent Luki navede šta u
+ODT-u treba izmeniti i upiše to u „Razlike između izveštaja i koda” na kraju ovog fajla.
+
 - Stanje ODT-a: poslednja izmena 30.11.2026., 5 strana, 3 slike, oko 880 reči, bez tabela.
 - Izveštaj opisuje kod [`projekat/borba_za_teritoriju.py`](../../projekat/borba_za_teritoriju.py) u obliku
   za predaju faze I (rok 3.12.2026.).

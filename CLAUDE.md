@@ -106,6 +106,11 @@ tu oblast. Ukratko:
 - Izveštaj faze I (`projekat/Borba_za_teritoriju_Faza_I.odt`) je prenet u
   [knowledge/projekat/izvestaj_faza_I.md](knowledge/projekat/izvestaj_faza_I.md) `[ODT1]`, pa se
   ODT ne mora otvarati.
+- **Agent nikad ručno ne menja `.odt` fajlove**: ni raspakivanjem i izmenom XML-a, ni skriptom.
+  ODT menja samo Luka, u LibreOffice-u. Kad izmena koda promeni nešto što izveštaj opisuje (ime
+  fajla, funkcije, metode ili argumenta, format stanja), agent Luki navede šta u ODT-u treba
+  izmeniti i upiše to u „Razlike između izveštaja i koda” u
+  [izvestaj_faza_I.md](knowledge/projekat/izvestaj_faza_I.md).
 
 ## Git
 - Direktan push na `master` je zabranjen hookom [`.githooks/pre-push`](.githooks/pre-push). Radi se
