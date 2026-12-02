@@ -52,6 +52,7 @@ tu oblast. Ukratko:
   Sve zamene: [zamene.md](knowledge/pravila/zamene.md).
 - Imena iz koda sa vežbi se ne menjaju (`node`, `dest`, `visited`, `prev_nodes`, `found_dest`).
   Nova imena su srpska, `snake_case`, bez dijakritika: [imena.md](knowledge/pravila/imena.md).
+  Jedini izuzetak je argument tkinter događaja: uvek `event`, nikad `dogadjaj`.
 - Lab 1: svaki zadatak se rešava u okviru **jedne funkcije**, sa imenom datim u tekstu zadatka. `[L1]`
   Lab 3 i 4 dozvoljavaju pomoćne funkcije (vidi „Algoritmi traženja”).
   Detalji: [lab1.md](knowledge/pravila/lab1.md).
