@@ -33,6 +33,10 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
 - Na početku Claude sesije `.claude/settings.json` pokreće `note`, a OpenCode plugin
   `.opencode/plugins/cleanup-branches.ts` ubacuje istu napomenu u prvi prompt. Ako ima takvih
   grana, agent u prvoj rečenici ponudi `/cleanup`; ništa se ne briše bez Lukine potvrde.
+- `/pravila` postoji u oba alata: `.claude/commands/pravila.md` i `.opencode/commands/pravila.md`.
+  Čita `CLAUDE.md`, `knowledge/pravila/` i `knowledge/workflow/` i izlista sva pravila u
+  poglavljima (organizacija, kod, šta je dozvoljeno, lab vežbe, projekat, git, PR, harness).
+  Sa argumentom prikazuje samo to poglavlje, npr. `/pravila pr`. Ništa ne menja.
 
 ## Pravila pisanja koda
 Kod u `examples/` **mora** da poštuje pravila iz [knowledge/pravila/](knowledge/pravila/README.md),
