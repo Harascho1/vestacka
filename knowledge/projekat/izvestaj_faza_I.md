@@ -147,8 +147,5 @@ proverava da li je potez ispravan, a primena poteza dolazi u Fazi II.
 
 ## Razlike između izveštaja i koda (stanje 2.12.2026.)
 
-- `_ekran_igre` pravi jednu statusnu liniju i dugme „Nova igra”, a ne „statusne linije”.
-- Posle JSON primera stoje dva prazna naslova (stilovi `P6` i `Heading 3`).
-- U uvodu poglavlja 3 piše „opis svake funkcije I klase” (veliko I).
 - Ciljno stanje je prikazano slikom iz PDF-a, a ne snimkom programa. Program u fazi I može da
   prikaže samo početno stanje, jer se potezi ne primenjuju.
