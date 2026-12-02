@@ -228,11 +228,11 @@ class IgraGUI:
                 self.paleta.create_line(x1 + 6, 8, x2 - 6, 28, width=2)
                 self.paleta.create_line(x1 + 6, 28, x2 - 6, 8, width=2)
 
-    def _klik_paleta(self, dogadjaj):
+    def _klik_paleta(self, event):
         if kraj_igre(self.stanje)[0]:
             return
         k = len(self.stanje["palette"])
-        boja = int(dogadjaj.x // (VELICINA_TABLE / k))
+        boja = int(event.x // (VELICINA_TABLE / k))
         if not 0 <= boja < k:
             return
         igrac = self.stanje["current_player"]

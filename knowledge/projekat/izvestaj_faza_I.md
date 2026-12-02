@@ -145,9 +145,8 @@ proverava da li je potez ispravan, a primena poteza dolazi u Fazi II.
    je zelena sa crnim tačkicama, P1 je preuzeo region P2. Na polju dole-desno je i dalje beli krug
    „P2”.
 
-## Razlike između izveštaja i koda (stanje 1.12.2026.)
+## Razlike između izveštaja i koda (stanje 2.12.2026.)
 
-- Izveštaj piše `_klik_paleta(event)`, a u kodu je argument `dogadjaj`.
 - `_ekran_igre` pravi jednu statusnu liniju i dugme „Nova igra”, a ne „statusne linije”.
 - Posle JSON primera stoje dva prazna naslova (stilovi `P6` i `Heading 3`).
 - U uvodu poglavlja 3 piše „opis svake funkcije I klase” (veliko I).

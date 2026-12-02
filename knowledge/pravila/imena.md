@@ -8,6 +8,10 @@
   (`cvor`, `posecen`).
 - **Novo ime** (nova funkcija, novi argument, nova promenljiva) je opisno, na srpskom, u
   `snake_case`, kao u AT3: `lista_poteza`, `glavna_dijagonala`, `transponovano_stanje`.
+- **Izuzetak: `event`.** Argument funkcije ili metode koju tkinter poziva na događaj (preko
+  `bind`) uvek se zove `event`, na engleskom: `def _klik_paleta(self, event):`. Ne piše se
+  `dogadjaj`, `e` ni `evt`. Tako ga zove dokumentacija tkinter-a. Izuzetak važi samo za ovo
+  ime, a ostala nova imena u GUI-ju su i dalje na srpskom (odluka, Luka).
 - Imena su **bez dijakritika**: `igrac`, `udaljenost`, `obradjeni`, a ne `igrač` (AT3 str. 123).
 - Novo ime ne sme da bude engleska varijanta imena koje vežbe već imaju (vidi tabele ispod).
 
