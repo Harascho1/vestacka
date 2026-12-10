@@ -13,8 +13,10 @@ Važe za svaki fajl u `examples/`. Pravila o čistim funkcijama su u
   3. funkcije, pomoćne pre glavne,
   4. blok `if __name__ == "__main__":`.
 - **Zaglavlje** počinje redom `"""Lab vežba N – Zadatak M: naslov`, a posle praznog reda sledi
-  kratak opis zadatka. U lab 3 i 4 tu piše i koji algoritam sa vežbi je izmenjen i kako. U lab 4
-  piše i šta je stanje, šta radi operator (`nova_stanja`), a šta `cilj`.
+  kratak opis zadatka. U lab 3, 4 i 5 tu piše i koji algoritam sa vežbi je izmenjen i kako. U lab
+  4 i 5 piše i šta je stanje, šta radi operator (`nova_stanja`), a šta `cilj`. U lab 5 piše i
+  CSP (promenljive, domeni, ograničenja), heuristika i forward checking
+  ([csp.md](pretraga/csp.md)).
 - Kad primer iz PDF-a greši ili zove funkciju drugim imenom, to se navodi u zaglavlju kao
   `Napomena:` (lab 1, zadaci 7 i 12).
 - **Blok `main`** poziva primer iz PDF-a.
@@ -93,8 +95,8 @@ Kako se uvozi svaki modul iz materijala:
 - **Nema anotacija tipova** (`def f(x: int) -> list`). Kod algoritama sa vežbi ih skoro nema,
   samo `pos: tuple` i `stanje: list[list]` (AT3 str. 122 i 130). U PY2 su anotacije tema
   predavanja (str. 10), a ne način pisanja.
-- Lab 1: pomoćne funkcije se ne pišu `[L1]`, vidi [lab1.md](lab1.md). Lab 3 i 4: pomoćne funkcije
-  su dozvoljene `[L3]`.
+- Lab 1: pomoćne funkcije se ne pišu `[L1]`, vidi [lab1.md](lab1.md). Lab 3, 4 i 5: pomoćne
+  funkcije su dozvoljene `[L3]` (za lab 5 odluka, [csp.md](pretraga/csp.md)).
 
 ## Klase i dunder imena
 

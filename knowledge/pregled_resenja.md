@@ -8,6 +8,8 @@ fajla, a tekstovi vežbi su u `docs/lab/`. Pravila pisanja koda: [pravila/](prav
 - **Lab 3:** algoritmi traženja nad zadatim grafom (20 zadataka).
 - **Lab 4:** traženje u prostoru stanja, gde stanja pravi operator `nova_stanja` (10 zadataka).
   Koriste se samo algoritmi sa heuristikom (A*, prvo-najbolji, planinarenje).
+- **Lab 5:** CSP, backtracking kao izmena traženja po dubini, sa forward checking tehnikom i
+  heuristikom MRV, Degree ili LCV (10 zadataka).
 - `examples/vestackaFlesh/` su kopije četiri rešenja: lab 3 zadaci 1 i 7, lab 4 zadaci 1 i 7.
 - **Računske vežbe:** kod sa slajdova PY1, PY2, AT1–AT3 u `examples/vezbe/`, pokrenut i proveren.
   To je polazni kod koji lab 3, lab 4 i projekat menjaju. Spisak je na kraju ovog fajla, a pravila
@@ -77,6 +79,25 @@ fajla, a tekstovi vežbi su u `docs/lab/`. Pravila pisanja koda: [pravila/](prav
 | 8 | [zadatak08_zabe.py](../examples/lab4/zadatak08_zabe.py) | dve žabe na 8 lokvanja u krugu | A* |
 | 9 | [zadatak09_slagalica.py](../examples/lab4/zadatak09_slagalica.py) | tabla 5×5 popunjena sa 5 figura | planinarenje |
 | 10 | [zadatak10_domine_na_tabli.py](../examples/lab4/zadatak10_domine_na_tabli.py) | 10 domina na tabli 4×5 sa brojevima | planinarenje |
+
+## Lab 5 – CSP (`suzi_domene`, `nova_stanja`, `cilj`)
+
+Svaki zadatak menja `depth_first_search`: stanje je `(dodela, domeni)`, a forward checking
+(`suzi_domene`) briše vrednosti koje se kose sa novom dodelom. PDF nema primere, pa su primeri u
+`main` bloku naši. Pravila: [pravila/pretraga/csp.md](pravila/pretraga/csp.md).
+
+| Zad. | Fajl | Problem | Heuristika |
+|---|---|---|---|
+| 1 | [zadatak01_bojenje_grafa_mrv.py](../examples/lab5/zadatak01_bojenje_grafa_mrv.py) | bojenje grafa sa tri boje (mapa Australije) | MRV |
+| 2 | [zadatak02_bojenje_grafa_degree.py](../examples/lab5/zadatak02_bojenje_grafa_degree.py) | bojenje grafa sa tri boje (mapa Australije) | Degree |
+| 3 | [zadatak03_bojenje_grafa_lcv.py](../examples/lab5/zadatak03_bojenje_grafa_lcv.py) | bojenje grafa sa tri boje (graf na kom LCV menja redosled) | LCV |
+| 4 | [zadatak04_kraljice_mrv.py](../examples/lab5/zadatak04_kraljice_mrv.py) | 4 kraljice na tabli 4×4 | MRV |
+| 5 | [zadatak05_kraljice_degree.py](../examples/lab5/zadatak05_kraljice_degree.py) | 4 kraljice na tabli 4×4; graf ograničenja je potpun, pa je stepen svima isti | Degree |
+| 6 | [zadatak06_kraljice_lcv.py](../examples/lab5/zadatak06_kraljice_lcv.py) | 4 kraljice na tabli 4×4 | LCV |
+| 7 | [zadatak07_sudoku_mrv.py](../examples/lab5/zadatak07_sudoku_mrv.py) | matrica 4×4, brojevi 1–4 različiti po vrstama i kolonama | MRV |
+| 8 | [zadatak08_sudoku_lcv.py](../examples/lab5/zadatak08_sudoku_lcv.py) | matrica 4×4, brojevi 1–4 različiti po vrstama i kolonama | LCV |
+| 9 | [zadatak09_magicni_kvadrat_degree.py](../examples/lab5/zadatak09_magicni_kvadrat_degree.py) | magični kvadrat 4×4, brojevi 1–16, zbir 34 | Degree |
+| 10 | [zadatak10_magicni_kvadrat_mrv.py](../examples/lab5/zadatak10_magicni_kvadrat_mrv.py) | magični kvadrat 4×4, brojevi 1–16, zbir 34 | MRV |
 
 ## Računske vežbe – kod sa slajdova (`examples/vezbe/`)
 
