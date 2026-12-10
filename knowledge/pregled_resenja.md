@@ -83,17 +83,19 @@ fajla, a tekstovi vežbi su u `docs/lab/`. Pravila pisanja koda: [pravila/](prav
 ## Lab 5 – CSP (`suzi_domene`, `nova_stanja`, `cilj`)
 
 Svaki zadatak menja `depth_first_search`: stanje je `(dodela, domeni)`, a forward checking
-(`suzi_domene`) briše vrednosti koje se kose sa novom dodelom. PDF nema primere, pa su primeri u
-`main` bloku naši. Pravila: [pravila/pretraga/csp.md](pravila/pretraga/csp.md).
+(`suzi_domene`) briše vrednosti koje se kose sa novom dodelom. Bojenje grafa i kraljice imaju
+primere sa slajdova `[C1]` `[C2]`: isti graf, iste oznake (R, G, B; K1..K4, kolone 1..4) i isti
+prikaz domena (`{-,G,B}`, `{-,-,3,4}`). Sudoku i magični kvadrat nemaju primer u materijalu, pa
+su primeri naši, sa istim prikazom domena. Pravila: [pravila/pretraga/csp.md](pravila/pretraga/csp.md).
 
 | Zad. | Fajl | Problem | Heuristika |
 |---|---|---|---|
-| 1 | [zadatak01_bojenje_grafa_mrv.py](../examples/lab5/zadatak01_bojenje_grafa_mrv.py) | bojenje grafa sa tri boje (mapa Australije) | MRV |
-| 2 | [zadatak02_bojenje_grafa_degree.py](../examples/lab5/zadatak02_bojenje_grafa_degree.py) | bojenje grafa sa tri boje (mapa Australije) | Degree |
-| 3 | [zadatak03_bojenje_grafa_lcv.py](../examples/lab5/zadatak03_bojenje_grafa_lcv.py) | bojenje grafa sa tri boje (graf na kom LCV menja redosled) | LCV |
-| 4 | [zadatak04_kraljice_mrv.py](../examples/lab5/zadatak04_kraljice_mrv.py) | 4 kraljice na tabli 4×4 | MRV |
-| 5 | [zadatak05_kraljice_degree.py](../examples/lab5/zadatak05_kraljice_degree.py) | 4 kraljice na tabli 4×4; graf ograničenja je potpun, pa je stepen svima isti | Degree |
-| 6 | [zadatak06_kraljice_lcv.py](../examples/lab5/zadatak06_kraljice_lcv.py) | 4 kraljice na tabli 4×4 | LCV |
+| 1 | [zadatak01_bojenje_grafa_mrv.py](../examples/lab5/zadatak01_bojenje_grafa_mrv.py) | graf sa slajdova: 1 = R, 2 = G, 3 = B, 5 = R, 4 = G, kao na slajdu | MRV |
+| 2 | [zadatak02_bojenje_grafa_degree.py](../examples/lab5/zadatak02_bojenje_grafa_degree.py) | graf sa slajdova: 3 = R, 2 = G, 5 = B, 4 = G, 1 = B, kao na slajdu (kod boji 1 pre 4) | Degree |
+| 3 | [zadatak03_bojenje_grafa_lcv.py](../examples/lab5/zadatak03_bojenje_grafa_lcv.py) | graf sa slajdova: 1 = R, 2 = G, 5 = R, 4 = G, 3 = B, kao na slajdu | LCV |
+| 4 | [zadatak04_kraljice_mrv.py](../examples/lab5/zadatak04_kraljice_mrv.py) | 4 kraljice: (K1,K2,K3,K4)=(2,4,1,3), kao na slajdu | MRV |
+| 5 | [zadatak05_kraljice_degree.py](../examples/lab5/zadatak05_kraljice_degree.py) | 4 kraljice: (2,4,1,3); graf ograničenja je potpun, pa je stepen svima isti | Degree |
+| 6 | [zadatak06_kraljice_lcv.py](../examples/lab5/zadatak06_kraljice_lcv.py) | 4 kraljice: (2,4,1,3); slajd posle K1 = 1 bira K1 = 3 i dobija (3,1,4,2), a LCV tu ne razlikuje kolone | LCV |
 | 7 | [zadatak07_sudoku_mrv.py](../examples/lab5/zadatak07_sudoku_mrv.py) | matrica 4×4, brojevi 1–4 različiti po vrstama i kolonama | MRV |
 | 8 | [zadatak08_sudoku_lcv.py](../examples/lab5/zadatak08_sudoku_lcv.py) | matrica 4×4, brojevi 1–4 različiti po vrstama i kolonama | LCV |
 | 9 | [zadatak09_magicni_kvadrat_degree.py](../examples/lab5/zadatak09_magicni_kvadrat_degree.py) | magični kvadrat 4×4, brojevi 1–16, zbir 34 | Degree |

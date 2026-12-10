@@ -129,6 +129,10 @@ def magicni_kvadrat_degree(n=4):
     return path
 
 
+def domen_u_tekst(domen, n):
+    return "{" + ",".join(str(b) if b in domen else "-" for b in range(1, n * n + 1)) + "}"
+
+
 def matrica_u_tekst(dodela, n):
     brojevi = dict(dodela)
     return "\n".join(" ".join(f"{brojevi.get((v, k), '.'):>2}" for k in range(n))
@@ -139,5 +143,5 @@ if __name__ == "__main__":
     put = magicni_kvadrat_degree(4)
     for pre, posle in zip(put, put[1:]):
         pos, broj = posle[0][-1]
-        print(f"polje {pos}: mogucih {len(dict(pre[1])[pos])}, upisan {broj}")
+        print(f"polje {pos}: {domen_u_tekst(dict(pre[1])[pos], 4)}, upisan {broj}")
     print(matrica_u_tekst(put[-1][0], 4))
