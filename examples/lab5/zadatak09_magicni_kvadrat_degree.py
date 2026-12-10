@@ -130,7 +130,13 @@ def magicni_kvadrat_degree(n=4):
 
 
 def domen_u_tekst(domen, n):
-    return "{" + ",".join(str(b) if b in domen else "-" for b in range(1, n * n + 1)) + "}"
+    delovi = list()
+    for vrednost in range(1, n * n + 1):
+        if vrednost in domen:
+            delovi.append(str(vrednost))
+        else:
+            delovi.append("-")
+    return "{" + ",".join(delovi) + "}"
 
 
 def matrica_u_tekst(dodela, n):
