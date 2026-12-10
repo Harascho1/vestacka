@@ -35,6 +35,7 @@ svako piše razlog (npr. `==` umesto `is`, `set()` umesto `set(start)`).
 | [pretraga/izmene.md](pretraga/izmene.md) | kako se kostur menja (lab 3): ceo graf, putevi u redu, novi rečnici |
 | [pretraga/prostor_stanja.md](pretraga/prostor_stanja.md) | lab 4: `nova_stanja`, `cilj`, `h_function`, oblik stanja |
 | [pretraga/min_max.md](pretraga/min_max.md) | Min-Max i α-β odsecanje (projekat, faza III) |
+| [pretraga/csp.md](pretraga/csp.md) | lab 5: backtracking kao izmena dubine, forward checking, MRV, Degree, LCV |
 
 Srodno: [dunder.md](../dunder.md) (dozvoljena `__imena__`), [itertools.md](../itertools.md)
 (funkcije iz `itertools`), [REFERENCE.md](../REFERENCE.md) (oznake `[F2]`, `[L3]` i strane).
@@ -53,7 +54,7 @@ Strana je redni broj strane u PDF fajlu.
 | AT3 | [Algoritmi traženja u Python-u (III deo)](../../docs/refs/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf): Min-Max, α-β, iks-oks |
 | PY1 | [Python](../../docs/refs/python): osnove jezika |
 | PY2 | [Python II](../../docs/refs/VI%20-%202%20-%20Python%20II.pdf): funkcionalno programiranje |
-| LAB1, LAB3, LAB4 | tekstovi lab vežbi u [docs/lab/](../../docs/lab/) |
+| LAB1, LAB3, LAB4, LAB5 | tekstovi lab vežbi u [docs/lab/](../../docs/lab/) |
 
 ## Odstupanja u projektu
 

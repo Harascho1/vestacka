@@ -54,7 +54,7 @@ tu oblast. Ukratko:
   Nova imena su srpska, `snake_case`, bez dijakritika: [imena.md](knowledge/pravila/imena.md).
   Jedini izuzetak je argument tkinter događaja: uvek `event`, nikad `dogadjaj`.
 - Lab 1: svaki zadatak se rešava u okviru **jedne funkcije**, sa imenom datim u tekstu zadatka. `[L1]`
-  Lab 3 i 4 dozvoljavaju pomoćne funkcije (vidi „Algoritmi traženja”).
+  Lab 3, 4 i 5 dozvoljavaju pomoćne funkcije (vidi „Algoritmi traženja”).
   Detalji: [lab1.md](knowledge/pravila/lab1.md).
 - Predmet uči funkcionalni stil ([funkcionalni_stil.md](knowledge/pravila/funkcionalni_stil.md)):
   - nema globalnih promenljivih `[F1]`
@@ -71,7 +71,7 @@ tu oblast. Ukratko:
   Relativni importi (`from . import ...`) se **ne koriste**. `[I1]`
 - Verzija Pythona: **≥ 3.10** (`match`/`case`, `itertools.pairwise`). `[V1]`
 
-## Algoritmi traženja (lab 3 i 4)
+## Algoritmi traženja (lab 3, 4 i 5)
 - Rešenje je izmena algoritma sa računskih vežbi: `breadth_first_search`, `depth_first_search`,
   `hill_climbing_search`, `best_first_search` `[A1]`, `a_star` `[A2]`. Dozvoljeno je dodati
   argumente, promeniti povratnu vrednost, izmeniti deo koda i dodati funkcije. `[L3]`
@@ -83,8 +83,12 @@ tu oblast. Ukratko:
   proverava posebna funkcija, a ne koriste se formalna pravila koja direktno daju rešenje. `[L4]`
 - **Lab 4: samo algoritmi sa heuristikom** (`hill_climbing_search`, `best_first_search`, `a_star`)
   i funkcija `h_function`. Širina i dubina se **nikad** ne koriste u lab 4. (pravilo za lab 4)
+- Lab 5 (CSP): backtracking kao izmena `depth_first_search`, sa forward checking tehnikom i
+  heuristikom MRV, Degree ili LCV `[L5]`. Stanje je `(dodela, domeni)`, a forward checking je
+  funkcija `suzi_domene`: [csp.md](knowledge/pravila/pretraga/csp.md).
 - Kod svakog algoritma, red po red, i pravila za izmene: [knowledge/pravila/pretraga/](knowledge/pravila/pretraga/)
-  (`kostur.md`, `varijante.md`, `a_star.md`, `izmene.md`, `prostor_stanja.md`, `min_max.md`).
+  (`kostur.md`, `varijante.md`, `a_star.md`, `izmene.md`, `prostor_stanja.md`, `min_max.md`,
+  `csp.md`).
 
 ## Biblioteke i alati koje predmet obrađuje
 - Ugrađeno: `lambda` `[T1]`, `min`/`max` (sa `key`, `default`), `sorted`, `zip` `[T2]`,
