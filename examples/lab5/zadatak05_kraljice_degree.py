@@ -3,10 +3,12 @@
 Na šahovsku tablu 4×4 treba postaviti 4 kraljice tako da se ne napadaju.
 Rezultat je niz stanja od prazne table do table sa svim kraljicama.
 
-CSP: dve kraljice u istoj vrsti bi se napadale, pa je u svakoj vrsti tačno
-jedna. Zato je promenljiva vrsta, a vrednost kolona kraljice u toj vrsti.
-Domen svake vrste su kolone 0..n-1. Ograničenje (napada): dve kraljice nisu u
-istoj koloni ni na istoj dijagonali.
+CSP, kao na slajdovima (CSP str. 3 i 42): dve kraljice u istoj vrsti bi se
+napadale, pa je u svakoj vrsti tačno jedna. Zato su promenljive kraljice
+K1..Kn, gde je Ki kraljica u i-toj vrsti, a vrednost je kolona te kraljice.
+Domen svake kraljice su kolone 1..n. Ograničenje (napada): dve kraljice nisu u
+istoj koloni ni na istoj dijagonali. Vrste i kolone se broje od 1, kao na
+slajdovima.
 
 Stanje: par (dodela, domeni). dodela je tuple parova (vrsta, kolona) redom
 kojim su kraljice postavljene, a domeni je tuple parova (vrsta, kolone) za
@@ -29,7 +31,11 @@ vrsti (kolona ili dijagonala), pa je graf ograničenja potpun. Zato sve vrste
 bez kraljice imaju isti stepen (broj ostalih vrsta bez kraljice) i Degree
 heuristika uvek bira prvu po redu. Ovo je osobina problema, a ne greška:
 Degree razlikuje promenljive tek kad graf ograničenja nije potpun, kao kod
-bojenja grafa (zadatak 2) ili magičnog kvadrata (zadatak 9).
+bojenja grafa (zadatak 2) ili magičnog kvadrata (zadatak 9). Slajdovi nemaju
+primer Degree za kraljice, pa je tok isti kao za MRV na slajdovima „CSP FC MRV
+4 kraljice” (CSP str. 43–51) i rezultat je (K1,K2,K3,K4)=(2,4,1,3). Main blok
+ispisuje domene kao slajdovi: kolona kraljice ili slobodne kolone, gde je „-”
+obrisana kolona.
 """
 
 import queue
@@ -68,7 +74,7 @@ def cilj(stanje):
 
 
 def kraljice_degree(n=4):
-    start = (tuple(), tuple((vrsta, tuple(range(n))) for vrsta in range(n)))
+    start = (tuple(), tuple((vrsta, tuple(range(1, n + 1))) for vrsta in range(1, n + 1)))
     if cilj(start):
         path = list()
         path.append(start)
@@ -103,15 +109,52 @@ def kraljice_degree(n=4):
     return path
 
 
+def domen_u_tekst(domen, n):
+    return "{" + ",".join(str(k) if k in domen else "-" for k in range(1, n + 1)) + "}"
+
+
+def tabela_u_tekst(put, n):
+    redovi = list()
+    redovi.append("".join(f"K{vrsta:<11}" for vrsta in range(1, n + 1)).rstrip())
+    for dodela, domeni in put:
+        kraljice = dict(dodela)
+        slobodne = dict(domeni)
+        polja = [str(kraljice[vrsta]) if vrsta in kraljice else domen_u_tekst(slobodne[vrsta], n)
+                 for vrsta in range(1, n + 1)]
+        redovi.append("".join(f"{polje:<12}" for polje in polja).rstrip())
+    return "\n".join(redovi)
+
+
+def resenje_u_tekst(dodela, n):
+    kraljice = dict(dodela)
+    imena = ",".join(f"K{vrsta}" for vrsta in range(1, n + 1))
+    kolone = ",".join(str(kraljice[vrsta]) for vrsta in range(1, n + 1))
+    return f"({imena})=({kolone})"
+
+
 def tabla_u_tekst(dodela, n):
     kraljice = dict(dodela)
-    return "\n".join(" ".join("K" if kraljice.get(v) == k else "." for k in range(n))
-                     for v in range(n))
+    return "\n".join(" ".join("K" if kraljice.get(vrsta) == kolona else "."
+                              for kolona in range(1, n + 1))
+                     for vrsta in range(1, n + 1))
 
 
 if __name__ == "__main__":
     put = kraljice_degree(4)
-    for dodela, domeni in put[1:]:
-        ostali = ", ".join(f"vrsta {vrsta}: {list(domen)}" for vrsta, domen in domeni)
-        print(f"kraljica na ({dodela[-1][0]}, {dodela[-1][1]}) | slobodne kolone: {ostali or '-'}")
+    print("obilazak:", ", ".join(f"K{vrsta}" for vrsta, _ in put[-1][0]))
+    print(tabela_u_tekst(put, 4))
+    print(resenje_u_tekst(put[-1][0], 4))
     print(tabla_u_tekst(put[-1][0], 4))
+    # očekivano (kao MRV, CSP str. 51):
+    # obilazak: K1, K2, K3, K4
+    # K1          K2          K3          K4
+    # {1,2,3,4}   {1,2,3,4}   {1,2,3,4}   {1,2,3,4}
+    # 2           {-,-,-,4}   {1,-,3,-}   {1,-,3,4}
+    # 2           4           {1,-,-,-}   {1,-,3,-}
+    # 2           4           1           {-,-,3,-}
+    # 2           4           1           3
+    # (K1,K2,K3,K4)=(2,4,1,3)
+    # . K . .
+    # . . . K
+    # K . . .
+    # . . K .

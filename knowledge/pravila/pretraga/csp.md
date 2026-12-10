@@ -1,9 +1,11 @@
 # CSP (lab 5)
 
 Tekst lab 5 traži backtracking sa forward checking tehnikom i jednom heuristikom (MRV, Degree ili
-LCV), uz napomenu „za izradu zadataka izmeniti algoritam traženja po dubini” `[L5]`. Materijal
-predmeta (AT1–AT3, PY2, predavanja u `docs/refs/`) nema kod za CSP, pa je sve ispod **odluka**
-repozitorijuma, napisana po rešenjima u `examples/lab5/`.
+LCV), uz napomenu „za izradu zadataka izmeniti algoritam traženja po dubini” `[L5]`. Slajdovi
+računskih vežbi (CSP) rade bojenje grafa i 4 kraljice ručno, korak po korak `[C1]` `[C2]`, a
+predavanje (PZO) daje definicije heuristika `[C3]`. Ni jedan materijal nema Python kod za CSP, pa
+je kod ispod **odluka** repozitorijuma, napisana po rešenjima u `examples/lab5/`. Gde slajdovi
+imaju primer, rešenje mora da da isti rezultat i isti prikaz kao slajd.
 
 ## Algoritam
 
@@ -53,6 +55,11 @@ repozitorijuma, napisana po rešenjima u `examples/lab5/`.
   Zato kod izjednačenja ostaje redosled promenljivih i domena.
 - Kad je graf ograničenja potpun (kraljice), Degree svima daje isti stepen. To se ne zaobilazi,
   nego se navodi u zaglavlju kao `Napomena:`.
+- Degree je dinamički, kao u predavanju: broje se ograničenja sa promenljivama **bez vrednosti**
+  `[C3]`, a ne svi susedi u grafu.
+- Izjednačenja se ne podešavaju tako da kod pogodi slajd. Gde slajd kod izjednačenja bira drugu
+  vrednost ili promenljivu (Degree bira 4 pre 1, LCV za kraljice bira K1 = 3 posle K1 = 1), kod
+  zadržava redosled, a `Napomena:` u zaglavlju kaže šta se razlikuje i zašto.
 
 ## Imena i fajlovi
 
@@ -65,12 +72,23 @@ repozitorijuma, napisana po rešenjima u `examples/lab5/`.
 - U bojenju grafa promenljiva je čvor grafa, pa se zove `cvor`. Čvor pretrage je stanje i on se i
   dalje zove `node` i `dest` ([imena.md](../imena.md)).
 - Problem sa tablom dobija veličinu argumentom sa podrazumevanom vrednošću (`n=4`) `[F1]`, a
-  boje kao `boje=("crvena", "zelena", "plava")`.
+  boje kao `boje=("R", "G", "B")`, kao na slajdovima `[C1]`.
+- Kraljice su kao na slajdovima `[C2]`: promenljiva je vrsta i (kraljica Ki), vrednost je kolona,
+  a vrste i kolone se broje od 1 (`range(1, n + 1)`). Sudoku i magični kvadrat indeksiraju
+  matricu, pa je `pos` od 0.
 
 ## Zaglavlje i main blok
 
 - Zaglavlje je kao u lab 4 ([opste.md](../opste.md#fajl-rešenja)), a uz to opisuje CSP
   (promenljive, domeni, ograničenja), heuristiku i šta radi forward checking.
-- PDF nema primere, pa main blok ima svoj primer, a `Napomena:` u zaglavlju kaže odakle je kad
-  nije očigledno (mapa Australije, graf na kom se vidi LCV).
-- Main blok ispisuje svaki korak (promenljiva, vrednost, šta je ostalo u domenima) i rešenje.
+- Bojenje grafa i kraljice koriste primer sa slajdova: graf `1: [2, 3], 2: [1, 3, 5],
+  5: [2, 3, 4], 4: [3, 5], 3: [1, 2, 4, 5]` (čvorovi redom 1, 2, 5, 4, 3, kao „Order” na slajdu)
+  i 4 kraljice. `Napomena:` u zaglavlju navodi strane slajdova i rezultat sa slajda.
+- Sudoku i magični kvadrat nemaju primer u materijalu, pa main blok ima svoj.
+- Domen se ispisuje kao na slajdovima: sve vrednosti redom, a obrisana je „-” (`{-,G,B}`,
+  `{-,-,3,4}`). To radi `domen_u_tekst`. Bojenje i kraljice ispisuju tabelu `tabela_u_tekst`:
+  kolona po promenljivoj, red po stanju puta, dodeljena vrednost ili domen. Sudoku i magični
+  kvadrat ispisuju red po koraku: polje, domen, upisan broj.
+- Ispod ispisa je komentar `# očekivano (...)` sa izlazom i stranom slajda sa kojom se poredi.
+- Put sadrži samo uspešnu granu, pa ispis nema „X” (isprobana vrednost) ni „FC: failure” sa
+  slajdova.

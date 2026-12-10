@@ -1,8 +1,9 @@
 """Lab vežba 5 – Zadatak 1: bojenje grafa, forward checking i MRV
 
 Čvorove grafa treba obojiti sa tri boje (crvena, zelena i plava) tako da
-nijedna dva susedna čvora nemaju istu boju. Rezultat je niz stanja od prazne
-dodele do dodele u kojoj je svaki čvor obojen.
+nijedna dva susedna čvora nemaju istu boju. Boje su R (crvena), G (zelena) i
+B (plava), kao na slajdovima. Rezultat je niz stanja od prazne dodele do
+dodele u kojoj je svaki čvor obojen.
 
 CSP: promenljive su čvorovi, domen svakog čvora su tri boje, a ograničenje je
 da susedni čvorovi nemaju istu boju. Graf je u formatu sa vežbi,
@@ -23,8 +24,11 @@ napomena vežbe. Na steku su stanja sa neisprobanim bojama, pa kad grana nema
 nastavak, pretraga se vraća na poslednji izbor (backtracking). Ciljno stanje
 nije unapred poznato, pa se proverava funkcijom cilj.
 
-Napomena: PDF nema primer grafa, pa main blok boji mapu Australije, uobičajen
-primer za CSP.
+Napomena: primer je graf sa slajdova (CSP str. 2, PZO str. 39), a rezultat je
+isti kao na slajdovima „Forward checking & MRV” (CSP str. 26–30): obilazak
+1, 2, 3, 5, 4 i boje 1 = R, 2 = G, 3 = B, 5 = R, 4 = G. Main blok ispisuje
+tabelu kao na slajdu, uz početno stanje u prvom redu: dodeljena boja ili
+domen, gde je „-” obrisana boja.
 """
 
 import queue
@@ -54,7 +58,7 @@ def cilj(stanje):
     return len(stanje[1]) == 0
 
 
-def bojenje_grafa_mrv(graph, boje=("crvena", "zelena", "plava")):
+def bojenje_grafa_mrv(graph, boje=("R", "G", "B")):
     start = (tuple(), tuple((cvor, boje) for cvor in graph))
     if cilj(start):
         path = list()
@@ -90,19 +94,40 @@ def bojenje_grafa_mrv(graph, boje=("crvena", "zelena", "plava")):
     return path
 
 
+def domen_u_tekst(domen, vrednosti):
+    return "{" + ",".join(x if x in domen else "-" for x in vrednosti) + "}"
+
+
+def tabela_u_tekst(put, promenljive, vrednosti):
+    redovi = list()
+    redovi.append("".join(f"{p:<10}" for p in promenljive).rstrip())
+    for dodela, domeni in put:
+        dodeljeno = dict(dodela)
+        preostalo = dict(domeni)
+        polja = [dodeljeno[p] if p in dodeljeno else domen_u_tekst(preostalo[p], vrednosti)
+                 for p in promenljive]
+        redovi.append("".join(f"{polje:<10}" for polje in polja).rstrip())
+    return "\n".join(redovi)
+
+
 if __name__ == "__main__":
-    # Mapa Australije: čvor je oblast, a grana zajednička granica.
+    # Graf sa slajdova (CSP str. 2): čvorovi redom 1, 2, 5, 4, 3, kao „Order”.
     graf = {
-        "WA": ["NT", "SA"],
-        "NT": ["WA", "SA", "Q"],
-        "SA": ["WA", "NT", "Q", "NSW", "V"],
-        "Q": ["NT", "SA", "NSW"],
-        "NSW": ["Q", "SA", "V"],
-        "V": ["SA", "NSW"],
-        "T": [],
+        1: [2, 3],
+        2: [1, 3, 5],
+        5: [2, 3, 4],
+        4: [3, 5],
+        3: [1, 2, 4, 5],
     }
     put = bojenje_grafa_mrv(graf)
-    for dodela, domeni in put[1:]:
-        ostali = ", ".join(f"{cvor} {'/'.join(domen)}" for cvor, domen in domeni)
-        print(f"{dodela[-1][0]} = {dodela[-1][1]} | domeni: {ostali or '-'}")
-    print(dict(put[-1][0]))
+    print("obilazak:", ", ".join(str(cvor) for cvor, _ in put[-1][0]))
+    print(tabela_u_tekst(put, list(graf), ("R", "G", "B")))
+    # očekivano (CSP str. 30):
+    # obilazak: 1, 2, 3, 5, 4
+    # 1         2         5         4         3
+    # {R,G,B}   {R,G,B}   {R,G,B}   {R,G,B}   {R,G,B}
+    # R         {-,G,B}   {R,G,B}   {R,G,B}   {-,G,B}
+    # R         G         {R,-,B}   {R,G,B}   {-,-,B}
+    # R         G         {R,-,-}   {R,G,-}   B
+    # R         G         R         {-,G,-}   B
+    # R         G         R         G         B
