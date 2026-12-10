@@ -107,18 +107,32 @@ def kraljice_lcv(n=4):
 
 
 def domen_u_tekst(domen, n):
-    return "{" + ",".join(str(k) if k in domen else "-" for k in range(1, n + 1)) + "}"
+    delovi = list()
+    for vrednost in range(1, n + 1):
+        if vrednost in domen:
+            delovi.append(str(vrednost))
+        else:
+            delovi.append("-")
+    return "{" + ",".join(delovi) + "}"
 
 
 def tabela_u_tekst(put, n):
+    zaglavlje = ""
+    for vrsta in range(1, n + 1):
+        zaglavlje = zaglavlje + f"K{vrsta:<11}"
     redovi = list()
-    redovi.append("".join(f"K{vrsta:<11}" for vrsta in range(1, n + 1)).rstrip())
+    redovi.append(zaglavlje.rstrip())
     for dodela, domeni in put:
         kraljice = dict(dodela)
         slobodne = dict(domeni)
-        polja = [str(kraljice[vrsta]) if vrsta in kraljice else domen_u_tekst(slobodne[vrsta], n)
-                 for vrsta in range(1, n + 1)]
-        redovi.append("".join(f"{polje:<12}" for polje in polja).rstrip())
+        red = ""
+        for vrsta in range(1, n + 1):
+            if vrsta in kraljice:
+                polje = kraljice[vrsta]
+            else:
+                polje = domen_u_tekst(slobodne[vrsta], n)
+            red = red + f"{polje:<12}"
+        redovi.append(red.rstrip())
     return "\n".join(redovi)
 
 
