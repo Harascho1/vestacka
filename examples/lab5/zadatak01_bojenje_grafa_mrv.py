@@ -95,18 +95,32 @@ def bojenje_grafa_mrv(graph, boje=("R", "G", "B")):
 
 
 def domen_u_tekst(domen, vrednosti):
-    return "{" + ",".join(x if x in domen else "-" for x in vrednosti) + "}"
+    delovi = list()
+    for vrednost in vrednosti:
+        if vrednost in domen:
+            delovi.append(vrednost)
+        else:
+            delovi.append("-")
+    return "{" + ",".join(delovi) + "}"
 
 
 def tabela_u_tekst(put, promenljive, vrednosti):
+    zaglavlje = ""
+    for promenljiva in promenljive:
+        zaglavlje = zaglavlje + f"{promenljiva:<10}"
     redovi = list()
-    redovi.append("".join(f"{p:<10}" for p in promenljive).rstrip())
+    redovi.append(zaglavlje.rstrip())
     for dodela, domeni in put:
         dodeljeno = dict(dodela)
         preostalo = dict(domeni)
-        polja = [dodeljeno[p] if p in dodeljeno else domen_u_tekst(preostalo[p], vrednosti)
-                 for p in promenljive]
-        redovi.append("".join(f"{polje:<10}" for polje in polja).rstrip())
+        red = ""
+        for promenljiva in promenljive:
+            if promenljiva in dodeljeno:
+                polje = dodeljeno[promenljiva]
+            else:
+                polje = domen_u_tekst(preostalo[promenljiva], vrednosti)
+            red = red + f"{polje:<10}"
+        redovi.append(red.rstrip())
     return "\n".join(redovi)
 
 
