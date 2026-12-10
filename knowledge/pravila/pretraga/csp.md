@@ -92,3 +92,25 @@ imaju primer, rešenje mora da da isti rezultat i isti prikaz kao slajd.
 - Ispod ispisa je komentar `# očekivano (...)` sa izlazom i stranom slajda sa kojom se poredi.
 - Put sadrži samo uspešnu granu, pa ispis nema „X” (isprobana vrednost) ni „FC: failure” sa
   slajdova.
+
+## Primeri sa vežbi (`examples/vezbe/csp/`)
+
+Slajdovi CSP rešavaju primere ručno `[C1]` `[C2]`, bez koda. U `examples/vezbe/csp/` je za svaki
+niz slajdova jedan fajl, sa kodom koji ispisuje iste korake. Kod je kao u lab 5, uz ove razlike:
+
+- Funkcija vraća `koraci`: svako stanje redom kojim ga pretraga skine sa steka, a na kraju ciljno
+  stanje. Ne vraća put, jer slajd prikazuje i neuspele korake. Zato nema `prev_nodes` ni građenja
+  puta.
+- Stanje sa praznim domenom se pravi. `nova_stanja` za njega vraća praznu listu
+  (`ima_prazan_domen`), pa se neuspeli korak vidi u tabeli kao red sa „FC: failure”, kao na
+  slajdu. U rešenjima lab 5 se takvo stanje ne pravi.
+- Backtracking bez forward checking-a (primer 1): domeni se ne sužavaju, a `u_skladu` proverava
+  da boja nije ista kao boja nekog obojenog suseda.
+- MRV i Degree zajedno (primer 5): `izbor_promenljive` prvo nađe promenljive sa najmanjim domenom,
+  pa među njima uzme onu sa najvećim stepenom.
+- Pomoćne funkcije (`suzi_domene`, `ima_prazan_domen`, `stepen`, `broj_vrednosti`, ispis) su
+  obične `for` petlje, da se lakše prate i pamte.
+- Tabela ne prikazuje „X” (isprobanu vrednost) sa slajdova kraljica. Neuspeli pokušaj se vidi kao
+  poseban red.
+- I ovde važi da se redosled vrednosti i izjednačenja ne podešavaju prema slajdu. Gde slajd bira
+  drugačije, `Napomena:` u zaglavlju kaže šta se razlikuje.

@@ -12,6 +12,7 @@ fajla, a tekstovi vežbi su u `docs/lab/`. Pravila pisanja koda: [pravila/](prav
   heuristikom MRV, Degree ili LCV (10 zadataka).
 - `examples/vestackaFlesh/` su kopije četiri rešenja: lab 3 zadaci 1 i 7, lab 4 zadaci 1 i 7.
 - **Računske vežbe:** kod sa slajdova PY1, PY2, AT1–AT3 u `examples/vezbe/`, pokrenut i proveren.
+  Slajdovi CSP nemaju kod, pa je u `examples/vezbe/csp/` naš kod koji ponavlja njihove primere.
   To je polazni kod koji lab 3, lab 4 i projekat menjaju. Spisak je na kraju ovog fajla, a pravila
   za te fajlove u [pravila/opste.md](pravila/opste.md).
 
@@ -133,6 +134,31 @@ Grananje i ograničavanje (AT2 str. 3) je samo opis algoritma, bez koda, pa nema
 | 1 | [primer01_minimax.py](../examples/vezbe/at3/primer01_minimax.py) | Min-Max nad stablom, A ima vrednost 3 | 4–12, 71 | [min_max.md](pravila/pretraga/min_max.md) |
 | 2 | [primer02_alfa_beta.py](../examples/vezbe/at3/primer02_alfa_beta.py) | α-β nad istim stablom, obiđe 14 od 21 čvora | 73–77, 113–114 | [min_max.md](pravila/pretraga/min_max.md) |
 | 3 | [primer03_iks_oks.py](../examples/vezbe/at3/primer03_iks_oks.py) | iks-oks: Min-Max i α-β, računar igra obe strane | 116–131 | [min_max.md](pravila/pretraga/min_max.md) |
+
+### CSP – bojenje grafa i 4 kraljice
+
+Slajdovi nemaju Python kod, pa su ovo primeri sa slajdova napisani kao lab 5. Funkcija vraća
+korake (svako stanje koje pretraga obradi), a main blok ih ispisuje kao tabelu sa slajda, sa
+„FC: failure” za neuspeo korak. Pravila: [csp.md](pravila/pretraga/csp.md#primeri-sa-vežbi-examplesvezbecsp).
+
+| Primer | Fajl | Šta radi | Strane |
+|---|---|---|---|
+| 1 | [primer01_bojenje_grafa_backtracking.py](../examples/vezbe/csp/primer01_bojenje_grafa_backtracking.py) | backtracking bez forward checking-a, redom 1, 2, 5, 4, 3 | 4–14 |
+| 2 | [primer02_bojenje_grafa_forward_checking.py](../examples/vezbe/csp/primer02_bojenje_grafa_forward_checking.py) | forward checking, redom 1, 2, 5, 4, 3 | 15–20 |
+| 3 | [primer03_bojenje_grafa_degree.py](../examples/vezbe/csp/primer03_bojenje_grafa_degree.py) | forward checking i Degree | 21–25 |
+| 4 | [primer04_bojenje_grafa_mrv.py](../examples/vezbe/csp/primer04_bojenje_grafa_mrv.py) | forward checking i MRV | 26–30 |
+| 5 | [primer05_bojenje_grafa_mrv_degree.py](../examples/vezbe/csp/primer05_bojenje_grafa_mrv_degree.py) | forward checking, MRV, a kod izjednačenja Degree | 31–35 |
+| 6 | [primer06_bojenje_grafa_lcv.py](../examples/vezbe/csp/primer06_bojenje_grafa_lcv.py) | forward checking i LCV | 36–40 |
+| 7 | [primer07_kraljice_mrv.py](../examples/vezbe/csp/primer07_kraljice_mrv.py) | 4 kraljice, forward checking i MRV, sa oba neuspeha | 41–51 |
+| 8 | [primer08_kraljice_lcv.py](../examples/vezbe/csp/primer08_kraljice_lcv.py) | 4 kraljice, forward checking i LCV | 52–60 |
+
+Gde se kod razlikuje od slajda:
+- primeri 1 i 2: slajd za čvor 5 prvo bira B i vraća se, a kod ide redom R, G, B i ne vraća se;
+- primeri 3 i 5: kod na kraju boji 1 pa 4, a slajd 4 pa 1;
+- primer 8: posle K1 = 1 slajd uzima K1 = 3, a kod K1 = 2.
+
+U primerima 1, 2, 3 i 5 boje su na kraju iste kao na slajdu. Primeri 4, 6 i 7 su isti kao
+slajd, korak po korak. Detalji su u zaglavlju svakog fajla.
 
 ### PY1 – Python osnove
 

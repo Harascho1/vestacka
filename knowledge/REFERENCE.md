@@ -28,8 +28,9 @@ nalazi. Brojevi strana su redni brojevi strana u PDF fajlu (slajdovi nemaju nume
 Kod sa slajdova je prenet u `examples/vezbe/<oznaka>/` (oznaka malim slovima) i pokrenut:
 [`py1/`](../examples/vezbe/py1/), [`py2/`](../examples/vezbe/py2/),
 [`at1/`](../examples/vezbe/at1/), [`at2/`](../examples/vezbe/at2/),
-[`at3/`](../examples/vezbe/at3/). Svaki fajl u zaglavlju navodi strane u PDF-u. Spisak sa opisom:
-[pregled_resenja.md](pregled_resenja.md).
+[`at3/`](../examples/vezbe/at3/). Slajdovi CSP nemaju kod, pa je u [`csp/`](../examples/vezbe/csp/)
+naš kod koji ponavlja primere sa slajdova `[C1]` `[C2]`. Svaki fajl u zaglavlju navodi strane u
+PDF-u. Spisak sa opisom: [pregled_resenja.md](pregled_resenja.md).
 
 ## Stavke iz sažetka
 
