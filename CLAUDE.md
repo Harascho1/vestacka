@@ -85,7 +85,8 @@ tu oblast. Ukratko:
   i funkcija `h_function`. Širina i dubina se **nikad** ne koriste u lab 4. (pravilo za lab 4)
 - Lab 5 (CSP): backtracking kao izmena `depth_first_search`, sa forward checking tehnikom i
   heuristikom MRV, Degree ili LCV `[L5]`. Stanje je `(dodela, domeni)`, a forward checking je
-  funkcija `suzi_domene`: [csp.md](knowledge/pravila/pretraga/csp.md).
+  funkcija `suzi_domene`: [csp.md](knowledge/pravila/pretraga/csp.md). Bojenje grafa i kraljice
+  rade primer sa slajdova CSP i daju isti rezultat i prikaz domena (`{-,G,B}`) `[C1]` `[C2]`.
 - Kod svakog algoritma, red po red, i pravila za izmene: [knowledge/pravila/pretraga/](knowledge/pravila/pretraga/)
   (`kostur.md`, `varijante.md`, `a_star.md`, `izmene.md`, `prostor_stanja.md`, `min_max.md`,
   `csp.md`).

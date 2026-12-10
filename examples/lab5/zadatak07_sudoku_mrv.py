@@ -102,6 +102,10 @@ def sudoku_mrv(matrica):
     return path
 
 
+def domen_u_tekst(domen, n):
+    return "{" + ",".join(str(b) if b in domen else "-" for b in range(1, n + 1)) + "}"
+
+
 def matrica_u_tekst(dodela, n):
     brojevi = dict(dodela)
     return "\n".join(" ".join(str(brojevi.get((v, k), ".")) for k in range(n))
@@ -119,5 +123,5 @@ if __name__ == "__main__":
     print(matrica_u_tekst(put[0][0], 4))
     for pre, posle in zip(put, put[1:]):
         pos, broj = posle[0][-1]
-        print(f"polje {pos}: moguci {list(dict(pre[1])[pos])}, upisan {broj}")
+        print(f"polje {pos}: {domen_u_tekst(dict(pre[1])[pos], 4)}, upisan {broj}")
     print(matrica_u_tekst(put[-1][0], 4))

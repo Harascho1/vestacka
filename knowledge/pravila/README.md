@@ -52,6 +52,8 @@ Strana je redni broj strane u PDF fajlu.
 | AT1 | [Algoritmi traženja u Python-u (I deo)](../../docs/refs/Algoritmi%20trazenja%20u%20Python-u%20(I%20deo).pdf): širina, dubina, planinarenje, prvo-najbolji |
 | AT2 | [Algoritmi traženja u Python-u (II deo)](../../docs/refs/VI%20-%204%20-%20Algoritmi%20trazenja%20u%20Python-u%20(II%20deo).pdf): A*, problem konja |
 | AT3 | [Algoritmi traženja u Python-u (III deo)](../../docs/refs/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf): Min-Max, α-β, iks-oks |
+| CSP | [CSP](../../docs/refs/VI%20-%206%20-%20CSP.pdf): bojenje grafa i 4 kraljice, forward checking, MRV, Degree, LCV |
+| PZO | [Problem zadovoljenja ograničenja](../../docs/refs/CSP.pdf): predavanje o CSP |
 | PY1 | [Python](../../docs/refs/python): osnove jezika |
 | PY2 | [Python II](../../docs/refs/VI%20-%202%20-%20Python%20II.pdf): funkcionalno programiranje |
 | LAB1, LAB3, LAB4, LAB5 | tekstovi lab vežbi u [docs/lab/](../../docs/lab/) |
