@@ -27,7 +27,7 @@ Kod sa slajdova računskih vežbi, prenet tako da se pokreće. Spisak:
 [pregled_resenja.md](../pregled_resenja.md).
 
 - Putanja je `examples/vezbe/<oznaka>/primerNN_ime.py`. Oznaka je izvor iz
-  [REFERENCE.md](../REFERENCE.md), malim slovima: `py1`, `py2`, `at1`, `at2`, `at3`. `NN` je
+  [REFERENCE.md](../REFERENCE.md), malim slovima: `py1`, `py2`, `at1`, `at2`, `at3`, `csp`. `NN` je
   redni broj primera u tom PDF-u, a `ime` je ime glavne funkcije ili teme
   (`primer01_breadth_first_search.py`, `primer02_konj.py`).
 - Zaglavlje počinje redom `"""Računske vežbe AT1 – Primer 1: naslov`. Posle praznog reda sledi šta
@@ -39,6 +39,10 @@ Kod sa slajdova računskih vežbi, prenet tako da se pokreće. Spisak:
 - Kad primer namerno pokazuje ono što se u rešenjima ne piše (`print` u funkciji, podrazumevani
   argument `memo={}` koji se menja, lambda izraz dodeljen imenu na nivou modula), ostaje kao na
   slajdu, a `Napomena:` kaže zašto se tako ne piše u rešenjima.
+- Slajdovi CSP nemaju kod, nego primere rešene ručno, korak po korak. Zato su primeri u
+  `examples/vezbe/csp/` naš kod, napisan po [csp.md](pretraga/csp.md#primeri-sa-vežbi-examplesvezbecsp),
+  koji ispisuje iste korake kao slajd. Zaglavlje kaže da slajd nema kod, a `Napomena:` navodi
+  gde se tok razlikuje od slajda i zašto.
 - Kad slajd nema poziv ili rezultat, poziv se piše po tekstu primera, a rezultat se dobija
   pokretanjem. Kad rezultat zavisi od pokretanja (izjednačenje u skupu stringova), komentar
   navodi sve moguće rezultate i zašto.
