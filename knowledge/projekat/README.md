@@ -23,7 +23,8 @@ Za Min-Max i heuristiku (faza III): AT3 i predavanje „Heuristika Igre” u
 
 | Fajl | Sadržaj |
 |---|---|
-| [`borba_za_teritoriju.py`](../../projekat/borba_za_teritoriju.py) | GUI (tkinter). Pokretanje: `.venv/bin/python projekat/borba_za_teritoriju.py` (sistemski Python nema tkinter). |
+| [`borba_za_teritoriju.py`](../../projekat/borba_za_teritoriju.py) | GUI (tkinter): partija čovek–čovek, čuvanje i učitavanje igre. Pokretanje: `.venv/bin/python projekat/borba_za_teritoriju.py` (sistemski Python nema tkinter). |
 | [`igra.py`](../../projekat/igra.py) | Logika igre: stanje, dozvoljeni potezi, kraj igre, operator promene stanja (`odigraj_potez`) i naredna stanja (`sledeca_stanja`). Ne uvozi tkinter. |
-| [`test_igra.py`](../../projekat/test_igra.py) | Testovi za `igra.py`. Pokretanje: `python projekat/test_igra.py`. |
+| [`cuvanje.py`](../../projekat/cuvanje.py) | Čuvanje i učitavanje stanja u JSON, sa proverom ispravnosti podataka. |
+| [`test_igra.py`](../../projekat/test_igra.py), [`test_cuvanje.py`](../../projekat/test_cuvanje.py) | Testovi. Pokretanje: `python projekat/test_igra.py`, isto za `test_cuvanje.py`. |
 | [`Borba_za_teritoriju_Faza_I.odt`](../../projekat/Borba_za_teritoriju_Faza_I.odt) | Izveštaj faze I. Sadržaj: [izvestaj_faza_I.md](izvestaj_faza_I.md). Menja ga samo Luka; agent ga nikad ne menja ručno. |

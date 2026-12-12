@@ -152,5 +152,9 @@ proverava da li je potez ispravan, a primena poteza dolazi u Fazi II.
   [`igra.py`](../../projekat/igra.py), a u `borba_za_teritoriju.py` su samo `IgraGUI` i `main()`.
   Imena, argumenti i ponašanje su isti. Izveštaj faze I je tačan za kod koji je tada predat, a novu
   podelu opisuje izveštaj faze II.
+- Izveštaj opisuje GUI iz faze I. U fazi II `_klik_paleta` stvarno odigrava potez, a na ekranu
+  parametara je umesto „Prvi igrač je: Čovek / Računar” izbor „Režim” sa tri opcije (slika 1 u
+  izveštaju prikazuje stari ekran). Nove su metode `_postavi_racunar`, `_ucitaj` i `_sacuvaj` i
+  dugmad „Učitaj igru” i „Sačuvaj”. I ovo opisuje izveštaj faze II.
 - Ciljno stanje je prikazano slikom iz PDF-a, a ne snimkom programa. Program u fazi I može da
   prikaže samo početno stanje, jer se potezi ne primenjuju.

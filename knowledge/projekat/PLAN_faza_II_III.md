@@ -223,7 +223,7 @@ def test_sledeca_stanja():
     podatke. Za neispravne podatke baca `ValueError` sa porukom na srpskom, a za fajl koji ne
     postoji prosleđuje `OSError`.
 
-- [ ] **Korak 1: Napisati `test_cuvanje.py`**
+- [x] **Korak 1: Napisati `test_cuvanje.py`**
 
 ```python
 import json, os, tempfile
@@ -274,8 +274,8 @@ def test_neispravni_podaci():
             pass
 ```
 
-- [ ] **Korak 2: Pokrenuti `python test_cuvanje.py`.** Očekivano: `ModuleNotFoundError: No module named 'cuvanje'`.
-- [ ] **Korak 3: Napisati `sacuvaj_stanje` i `ucitaj_stanje` u `cuvanje.py`.** Provere pri
+- [x] **Korak 2: Pokrenuti `python test_cuvanje.py`.** Očekivano: `ModuleNotFoundError: No module named 'cuvanje'`.
+- [x] **Korak 3: Napisati `sacuvaj_stanje` i `ucitaj_stanje` u `cuvanje.py`.** Provere pri
       učitavanju:
       - postoje sva tri ključa;
       - paleta ima K = 2 do 15 boja, ključeve `"0"` do `"K-1"` i vrednosti koje prolaze
@@ -283,10 +283,11 @@ def test_neispravni_podaci():
       - tabla je N×N, N = 2 do 30, svako polje je `[boja, vlasnik]`, `0 ≤ boja < K` i
         vlasnik ∈ {0, 1, 2};
       - sva polja istog igrača imaju istu boju;
+      - početna polja pripadaju igračima: P1 i P2, ili oba pobedniku posle preuzimanja;
       - `current_player` ∈ {1, 2}.
 
       `json.JSONDecodeError` je podklasa `ValueError`, pa pokvaren JSON ne traži poseban slučaj.
-- [ ] **Korak 4: Pokrenuti `python test_cuvanje.py`.** Očekivano: `Svi testovi prolaze.`
+- [x] **Korak 4: Pokrenuti `python test_cuvanje.py`.** Očekivano: `Svi testovi prolaze.`
 
 ### Zadatak 4: GUI – partija čovek–čovek, čuvanje i nastavak igre (str. 22–24)
 
@@ -297,20 +298,20 @@ def test_neispravni_podaci():
 - Daje: atribut `IgraGUI.racunar: int | None`, tj. igrač koga vodi računar ili `None` za dva
   čoveka. Zamenjuje `self.covek`.
 
-- [ ] **Korak 1: Ekran parametara.** Radio dugmad „Prvi igrač je: Čovek / Računar” zameniti
+- [x] **Korak 1: Ekran parametara.** Radio dugmad „Prvi igrač je: Čovek / Računar” zameniti
       dugmadima „Režim:” sa tri opcije: „Čovek – čovek”, „Čovek prvi, računar drugi”,
       „Računar prvi, čovek drugi”. U `_start` postaviti `self.racunar` na `None`,
       `protivnik(prvi)` ili `prvi`. Izbor P1 ili P2 ostaje.
-- [ ] **Korak 2: Primena poteza u `_klik_paleta`.** Ako je na potezu `self.racunar`, ostaje
+- [x] **Korak 2: Primena poteza u `_klik_paleta`.** Ako je na potezu `self.racunar`, ostaje
       postojeća poruka. Ako je potez ispravan, `self.stanje = odigraj_potez(self.stanje, boja)`,
       pa `self._osvezi()`. Za neispravan potez ostaje upozorenje, a na potezu je isti igrač dok ne
       izabere dozvoljenu boju. U statusu „čovek”/„računar” računati iz `self.racunar`.
-- [ ] **Korak 3: Čuvanje i učitavanje.** Na ekranu igre dodati dugme „Sačuvaj”
+- [x] **Korak 3: Čuvanje i učitavanje.** Na ekranu igre dodati dugme „Sačuvaj”
       (`filedialog.asksaveasfilename(defaultextension=".json", filetypes=[("JSON", "*.json")])`).
       Na ekranu parametara dodati dugme „Učitaj igru”, koje koristi izabrani režim, a
       `self.racunar` računa prema `current_player` iz fajla. Greške `ValueError` i `OSError`
       prikazati kroz `messagebox.showerror` sa porukom izuzetka.
-- [ ] **Korak 4: Ručna provera.** Pokrenuti `python borba_za_teritoriju.py`:
+- [x] **Korak 4: Ručna provera.** Pokrenuti `python borba_za_teritoriju.py`:
       - 5×5, K = 3, „Čovek – čovek”: posle svakog poteza region menja boju i raste, a na potezu
         je drugi igrač;
       - klik na precrtanu boju daje upozorenje, a igrač na potezu se ne menja;

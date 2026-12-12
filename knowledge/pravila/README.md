@@ -71,11 +71,12 @@ upisuje se ovde.
 | Klasa `IgraGUI` za tkinter GUI, sa `__init__` i metodama | ne pišu se klase i ne definišu se specijalne metode ([opste.md](opste.md#klase-i-dunder-imena)) |
 | Konstante modula: `NEUTRALNO`, `P1`, `P2`, `PALETA`, `VELICINA_TABLE`, `RAZMAK` | konstanta se prosleđuje argumentom `[F1]` ([funkcionalni_stil.md](funkcionalni_stil.md#nema-globalnih-promenljivih-f1)) |
 | Biblioteke `tkinter` i `random` | materijal ne pominje biblioteke van liste u `CLAUDE.md` („Biblioteke i alati”) |
+| Biblioteka `json` i rad sa datotekom u `cuvanje.py` (`sacuvaj_stanje`, `ucitaj_stanje`), jer PDF projekta traži JSON (str. 25) | isto, i nema ulaza i izlaza u funkciji `[F3]` ([funkcionalni_stil.md](funkcionalni_stil.md#nema-ulaza-i-izlaza-f3)) |
+| Biblioteke `os` i `tempfile`, samo u testovima (`test_*.py`) | materijal ne pominje biblioteke van liste u `CLAUDE.md` („Biblioteke i alati”) |
 
 - Konstanta modula se posle dodele ne menja. Promenljive modula, `global` i `nonlocal` i dalje
   nisu dozvoljene.
-- Svaka druga klasa ili biblioteka traži novu potvrdu. Primer je `json` iz
-  [plana faza II i III](../projekat/PLAN_faza_II_III.md).
+- Svaka druga klasa ili biblioteka traži novu potvrdu.
 
 ## Šta je slobodno
 

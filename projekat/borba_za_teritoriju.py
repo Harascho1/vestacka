@@ -3,10 +3,11 @@
 Pokretanje: python borba_za_teritoriju.py
 """
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import filedialog, messagebox
 
 from igra import (NEUTRALNO, P1, P2, napravi_pocetno_stanje, velicina_regiona,
-                  protivnik, dozvoljeni_potezi, kraj_igre, validan_potez)
+                  protivnik, dozvoljeni_potezi, kraj_igre, validan_potez, odigraj_potez)
+from cuvanje import sacuvaj_stanje, ucitaj_stanje
 
 VELICINA_TABLE = 560
 RAZMAK = 2
@@ -19,7 +20,7 @@ class IgraGUI:
         self.prozor.resizable(False, False)
         self.okvir = None
         self.stanje = None
-        self.covek = P1
+        self.racunar = None
         self._ekran_parametara()
 
     def _novi_okvir(self):
@@ -33,28 +34,31 @@ class IgraGUI:
         self.n_var = tk.StringVar(value="10")
         self.k_var = tk.StringVar(value="8")
         self.igrac_var = tk.IntVar(value=P1)
-        self.ko_var = tk.StringVar(value="covek")
+        self.rezim_var = tk.StringVar(value="covek-covek")
         o = self.okvir
         o.config(padx=30, pady=20)
         o.columnconfigure((1, 2), minsize=110, uniform="izbor")
         tk.Label(o, text="Borba za teritoriju",
                  font=("Arial", 16, "bold")).grid(row=0, column=0, columnspan=3, pady=(0, 15))
-        natpisi = ("N (2-30):", "K (2-15):", "Prvi na potezu:", "Prvi igrač je:")
+        natpisi = ("N (2-30):", "K (2-15):", "Prvi na potezu:", "Režim:")
         for red, natpis in enumerate(natpisi, start=1):
             tk.Label(o, text=natpis).grid(row=red, column=0, sticky="w", padx=(0, 15), pady=4)
         for red, promenljiva in ((1, self.n_var), (2, self.k_var)):
             tk.Entry(o, textvariable=promenljiva, justify="center").grid(
                 row=red, column=1, columnspan=2, sticky="ew", pady=4)
-        izbori = (
-            (3, self.igrac_var, (("P1 (crni)", P1), ("P2 (beli)", P2))),
-            (4, self.ko_var, (("Čovek", "covek"), ("Računar", "racunar"))),
-        )
-        for red, promenljiva, opcije in izbori:
-            for kolona, (tekst, vrednost) in enumerate(opcije, start=1):
-                tk.Radiobutton(o, text=tekst, variable=promenljiva, value=vrednost).grid(
-                    row=red, column=kolona, sticky="w", pady=4)
+        for kolona, (tekst, vrednost) in enumerate((("P1 (crni)", P1), ("P2 (beli)", P2)), start=1):
+            tk.Radiobutton(o, text=tekst, variable=self.igrac_var, value=vrednost).grid(
+                row=3, column=kolona, sticky="w", pady=4)
+        rezimi = (("Čovek – čovek", "covek-covek"),
+                  ("Čovek prvi, računar drugi", "covek-racunar"),
+                  ("Računar prvi, čovek drugi", "racunar-covek"))
+        for red, (tekst, vrednost) in enumerate(rezimi, start=4):
+            tk.Radiobutton(o, text=tekst, variable=self.rezim_var, value=vrednost).grid(
+                row=red, column=1, columnspan=2, sticky="w", pady=4)
         tk.Button(o, text="Start", command=self._start).grid(
-            row=5, column=0, columnspan=3, sticky="ew", pady=(15, 0), ipady=3)
+            row=7, column=0, columnspan=3, sticky="ew", pady=(15, 0), ipady=3)
+        tk.Button(o, text="Učitaj igru", command=self._ucitaj).grid(
+            row=8, column=0, columnspan=3, sticky="ew", pady=(8, 0), ipady=3)
 
     def _start(self):
         try:
@@ -68,8 +72,41 @@ class IgraGUI:
         except ValueError as greska:
             messagebox.showerror("Greška", str(greska))
             return
-        self.covek = prvi if self.ko_var.get() == "covek" else protivnik(prvi)
+        self._postavi_racunar()
         self._ekran_igre()
+
+    def _postavi_racunar(self):
+        """Prvi igrac iz rezima je onaj koji je u stanju na potezu (i kod ucitane igre)."""
+        prvi = self.stanje["current_player"]
+        rezim = self.rezim_var.get()
+        if rezim == "covek-covek":
+            self.racunar = None
+        elif rezim == "covek-racunar":
+            self.racunar = protivnik(prvi)
+        else:
+            self.racunar = prvi
+
+    def _ucitaj(self):
+        putanja = filedialog.askopenfilename(filetypes=[("JSON", "*.json")])
+        if not putanja:
+            return
+        try:
+            self.stanje = ucitaj_stanje(putanja)
+        except (ValueError, OSError) as greska:
+            messagebox.showerror("Greška", str(greska))
+            return
+        self._postavi_racunar()
+        self._ekran_igre()
+
+    def _sacuvaj(self):
+        putanja = filedialog.asksaveasfilename(defaultextension=".json",
+                                               filetypes=[("JSON", "*.json")])
+        if not putanja:
+            return
+        try:
+            sacuvaj_stanje(self.stanje, putanja)
+        except OSError as greska:
+            messagebox.showerror("Greška", str(greska))
 
     def _ekran_igre(self):
         self._novi_okvir()
@@ -82,8 +119,11 @@ class IgraGUI:
                                 highlightthickness=0)
         self.paleta.pack(pady=(10, 0))
         self.paleta.bind("<Button-1>", self._klik_paleta)
-        tk.Button(self.okvir, text="Nova igra",
-                  command=self._ekran_parametara, width=18).pack(pady=(10, 0), ipady=3)
+        dugmad = tk.Frame(self.okvir)
+        dugmad.pack(pady=(10, 0))
+        for tekst, komanda in (("Sačuvaj", self._sacuvaj), ("Nova igra", self._ekran_parametara)):
+            tk.Button(dugmad, text=tekst, command=komanda, width=18).pack(
+                side="left", padx=5, ipady=3)
         self._osvezi()
 
     def _osvezi(self):
@@ -94,7 +134,7 @@ class IgraGUI:
         if kraj:
             tekst = "Kraj igre: nerešeno" if pobednik is None else f"Pobednik: P{pobednik}"
         else:
-            ko = "čovek" if igrac == self.covek else "računar"
+            ko = "računar" if igrac == self.racunar else "čovek"
             tekst = f"Na potezu: P{igrac} ({ko})"
         self.status.config(text=f"{tekst}   |   Region P1: {velicina_regiona(self.stanje, P1)}"
                                 f"   P2: {velicina_regiona(self.stanje, P2)}")
@@ -144,10 +184,11 @@ class IgraGUI:
         if not 0 <= boja < k:
             return
         igrac = self.stanje["current_player"]
-        if igrac != self.covek:
+        if igrac == self.racunar:
             messagebox.showinfo("Računar", "Na potezu je računar (algoritam dolazi u Fazi III).")
         elif validan_potez(self.stanje, igrac, boja):
-            messagebox.showinfo("Potez", "Potez je ispravan. Primena poteza dolazi u Fazi II.")
+            self.stanje = odigraj_potez(self.stanje, boja)
+            self._osvezi()
         else:
             messagebox.showwarning("Potez", "Potez nije ispravan: ta boja nije dozvoljena.")
 
