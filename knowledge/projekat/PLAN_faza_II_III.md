@@ -92,7 +92,7 @@ if __name__ == "__main__":
   `kraj_igre(stanje) -> tuple[bool, int | None]`, `validan_potez(stanje, igrac, boja) -> bool`.
   Potpisi ostaju isti kao sada.
 
-- [ ] **Korak 1: Napisati testove postojećeg ponašanja u `test_igra.py`**
+- [x] **Korak 1: Napisati testove postojećeg ponašanja u `test_igra.py`**
 
 ```python
 from igra import (P1, P2, ucitaj_paletu, napravi_pocetno_stanje, velicina_regiona,
@@ -136,11 +136,11 @@ def test_kraj_igre():
     assert kraj_igre(stanje(tabla("00 00", "11 22"))) == (False, None)
 ```
 
-- [ ] **Korak 2: Pokrenuti `python test_igra.py`.** Očekivano: `ModuleNotFoundError: No module named 'igra'`.
-- [ ] **Korak 3: Premestiti konstante i funkcije u `igra.py`.** U `borba_za_teritoriju.py` ostaviti
+- [x] **Korak 2: Pokrenuti `python test_igra.py`.** Očekivano: `ModuleNotFoundError: No module named 'igra'`.
+- [x] **Korak 3: Premestiti konstante i funkcije u `igra.py`.** U `borba_za_teritoriju.py` ostaviti
       `VELICINA_TABLE`, `RAZMAK`, `IgraGUI` i `main`, i dodati
       `from igra import NEUTRALNO, P1, P2, napravi_pocetno_stanje, velicina_regiona, protivnik, dozvoljeni_potezi, kraj_igre, validan_potez`.
-- [ ] **Korak 4: Pokrenuti `python test_igra.py`.** Očekivano: `Svi testovi prolaze.`
+- [x] **Korak 4: Pokrenuti `python test_igra.py`.** Očekivano: `Svi testovi prolaze.`
       Zatim pokrenuti `python borba_za_teritoriju.py`: igra radi isto kao u fazi I.
 
 ### Zadatak 2: Operator promene stanja i naredna stanja (str. 22–23)
