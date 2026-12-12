@@ -76,7 +76,8 @@ Rezultat svake faze je izveštaj: dokument sa obrazloženjem rešenja i datoteka
       tačkice koje označavaju pripadnost regionu.
 - [x] Unos poteza (potez je izbor boje) i provera da li je unos ispravan.
 
-Urađeno: kod [`projekat/borba_za_teritoriju.py`](../../projekat/borba_za_teritoriju.py), izveštaj
+Urađeno: kod [`projekat/igra.py`](../../projekat/igra.py) (logika) i
+[`projekat/borba_za_teritoriju.py`](../../projekat/borba_za_teritoriju.py) (GUI), izveštaj
 [`projekat/Borba_za_teritoriju_Faza_I.odt`](../../projekat/Borba_za_teritoriju_Faza_I.odt)
 (sadržaj izveštaja: [izvestaj_faza_I.md](izvestaj_faza_I.md)).
 

@@ -145,7 +145,12 @@ proverava da li je potez ispravan, a primena poteza dolazi u Fazi II.
    je zelena sa crnim tačkicama, P1 je preuzeo region P2. Na polju dole-desno je i dalje beli krug
    „P2”.
 
-## Razlike između izveštaja i koda (stanje 2.12.2026.)
+## Razlike između izveštaja i koda (stanje 12.12.2026.)
 
+- Izveštaj u odeljku 3 kaže da je sav kod u `borba_za_teritoriju.py`. Od faze II su logika igre
+  (sve funkcije iz tabele osim `main()`) i konstante `NEUTRALNO`, `P1`, `P2` i `PALETA` u
+  [`igra.py`](../../projekat/igra.py), a u `borba_za_teritoriju.py` su samo `IgraGUI` i `main()`.
+  Imena, argumenti i ponašanje su isti. Izveštaj faze I je tačan za kod koji je tada predat, a novu
+  podelu opisuje izveštaj faze II.
 - Ciljno stanje je prikazano slikom iz PDF-a, a ne snimkom programa. Program u fazi I može da
   prikaže samo početno stanje, jer se potezi ne primenjuju.
