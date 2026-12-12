@@ -3,6 +3,7 @@
 Stanje igre je recnik sa kljucevima "palette", "board" i "current_player".
 Polje table je [boja, vlasnik], a vlasnik je NEUTRALNO, P1 ili P2.
 """
+import queue
 import random
 
 NEUTRALNO, P1, P2 = 0, 1, 2
@@ -99,3 +100,49 @@ def kraj_igre(stanje):
 
 def validan_potez(stanje, igrac, boja):
     return boja in dozvoljeni_potezi(stanje, igrac)
+
+
+def dodiruju_se(stanje):
+    """Da li neko polje regiona P1 ima susedno polje koje pripada P2."""
+    tabla = stanje["board"]
+    n = len(tabla)
+    return any(tabla[r][c][1] == P2
+               for poz in region(stanje, P1)
+               for r, c in susedi(n, poz))
+
+
+def odigraj_potez(stanje, boja):
+    """Operator promene stanja: vraca novo stanje posle poteza igraca na potezu."""
+    igrac = stanje["current_player"]
+    if not validan_potez(stanje, igrac, boja):
+        raise ValueError("Potez nije dozvoljen.")
+    tabla = stanje["board"]
+    n = len(tabla)
+    polja = region(stanje, igrac)
+    # Protivnik se preuzima samo ako se regioni dodiruju pre poteza.
+    if dodiruju_se(stanje) and boja == boja_regiona(stanje, protivnik(igrac)):
+        polja = polja + region(stanje, protivnik(igrac))
+    # Obilazak po sirini od svih polja regiona, kroz neutralna polja izabrane boje.
+    queue_nodes = queue.Queue(n * n)
+    visited = set()
+    for node in polja:
+        visited.add(node)
+        queue_nodes.put(node)
+    while not queue_nodes.empty():
+        node = queue_nodes.get()
+        for dest in susedi(n, node):
+            r, c = dest
+            if dest not in visited and tabla[r][c] == [boja, NEUTRALNO]:
+                visited.add(dest)
+                queue_nodes.put(dest)
+    nova_tabla = [[[boja, igrac] if (r, c) in visited else list(polje)
+                   for c, polje in enumerate(red)]
+                  for r, red in enumerate(tabla)]
+    return {"palette": stanje["palette"], "board": nova_tabla,
+            "current_player": protivnik(igrac)}
+
+
+def sledeca_stanja(stanje):
+    """Vraca listu parova (boja, novo stanje), po jedan za svaku dozvoljenu boju."""
+    return [(boja, odigraj_potez(stanje, boja))
+            for boja in dozvoljeni_potezi(stanje, stanje["current_player"])]

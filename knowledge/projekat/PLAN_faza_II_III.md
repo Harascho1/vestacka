@@ -158,8 +158,8 @@ def test_kraj_igre():
   - `sledeca_stanja(stanje) -> list[tuple[int, dict]]`: par `(boja, novo_stanje)` za svaku boju
     iz `dozvoljeni_potezi`, istim redom.
 
-- [ ] **Korak 1: Dodati testove u `test_igra.py`** (dopuniti import sa `region`, `odigraj_potez`,
-      `sledeca_stanja`, `dodiruju_se`, i dodati `import copy`)
+- [x] **Korak 1: Dodati testove u `test_igra.py`** (dopuniti import sa `region`, `odigraj_potez`,
+      `sledeca_stanja`, `dodiruju_se`)
 
 ```python
 def test_potez_osvaja_lanac():
@@ -170,9 +170,8 @@ def test_potez_osvaja_lanac():
 
 def test_potez_ne_menja_ulaz():
     s = stanje(tabla("011 221 233", "100 000 002"))
-    kopija = copy.deepcopy(s)
     odigraj_potez(s, 1)
-    assert s == kopija
+    assert s == stanje(tabla("011 221 233", "100 000 002"))
 
 def test_nedozvoljen_potez():
     try:
@@ -200,8 +199,8 @@ def test_sledeca_stanja():
     assert all(n["current_player"] == P2 for _, n in sledeca)
 ```
 
-- [ ] **Korak 2: Pokrenuti `python test_igra.py`.** Očekivano: `ImportError` za `odigraj_potez`.
-- [ ] **Korak 3: Napisati `dodiruju_se`, `odigraj_potez` i `sledeca_stanja` u `igra.py`.**
+- [x] **Korak 2: Pokrenuti `python test_igra.py`.** Očekivano: `ImportError` za `odigraj_potez`.
+- [x] **Korak 3: Napisati `dodiruju_se`, `odigraj_potez` i `sledeca_stanja` u `igra.py`.**
       Redosled u `odigraj_potez`:
       1. skup novih polja = region igrača;
       2. ako se regioni dodiruju **pre poteza** i `boja` je boja protivnika, dodati ceo region
@@ -210,7 +209,7 @@ def test_sledeca_stanja():
          dok ima novih;
       4. novu tablu napraviti comprehension-om: polje iz skupa postaje `[boja, igrac]`, ostala se
          kopiraju. `current_player` postaje protivnik, a `palette` se prenosi.
-- [ ] **Korak 4: Pokrenuti `python test_igra.py`.** Očekivano: `Svi testovi prolaze.`
+- [x] **Korak 4: Pokrenuti `python test_igra.py`.** Očekivano: `Svi testovi prolaze.`
 
 ### Zadatak 3: Čuvanje i učitavanje stanja (str. 24–25)
 

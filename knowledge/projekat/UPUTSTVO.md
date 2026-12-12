@@ -92,7 +92,7 @@ Plan izrade: [PLAN_faza_II_III.md](PLAN_faza_II_III.md), zadaci 1–5.
 
 - [x] Funkcija za proveru valjanosti poteza na osnovu stanja igre i izabrane boje
       (`validan_potez` iz faze I).
-- [ ] Funkcija koja menja stanje posle izbora boje:
+- [x] Funkcija koja menja stanje posle izbora boje (`odigraj_potez` u `igra.py`):
   - osvaja sva povezana neutralna polja izabrane boje i menja boju svih polja regiona igrača;
   - ako se regioni dodiruju i izabrana je trenutna boja protivnika, preuzima polja protivnika i
     proglašava pobednika.
@@ -101,7 +101,8 @@ Plan izrade: [PLAN_faza_II_III.md](PLAN_faza_II_III.md), zadaci 1–5.
   - ponavljanje unosa dok se ne izabere dozvoljena boja;
   - primena poteza i prikaz novog stanja posle svakog poteza;
   - provera kraja igre (protivnički region osvojen ili nema dozvoljenog poteza, tada pobeđuje veći region).
-- [ ] Za svaku dozvoljenu boju napraviti naredno stanje igre (treba za fazu III).
+- [x] Za svaku dozvoljenu boju napraviti naredno stanje igre, treba za fazu III
+      (`sledeca_stanja` u `igra.py`).
 - [ ] Čuvanje trenutnog stanja u datoteku i učitavanje sačuvanog stanja:
   - sačuvati dimenzije table, broj boja i paletu, raspored boja na tabli, osvojena polja oba
     igrača i igrača koji je sledeći na potezu;
