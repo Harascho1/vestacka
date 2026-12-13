@@ -29,6 +29,7 @@ Za Min-Max i heuristiku (faza III): AT3 i predavanje „Heuristika Igre” u
 | [`test_igra.py`](../../projekat/test_igra.py), [`test_cuvanje.py`](../../projekat/test_cuvanje.py), [`test_primeri.py`](../../projekat/test_primeri.py) | Testovi. Pokretanje: `python projekat/test_igra.py`, isto za ostale. |
 | [`primeri/`](../../projekat/primeri/) | Stanja sa slajdova projekta u JSON-u, vidi [ispod](#stanja-sa-slajdova-primeri). Otvaraju se dugmetom „Učitaj igru”, a proverava ih `test_primeri.py`. |
 | [`Borba_za_teritoriju_Faza_I.odt`](../../projekat/Borba_za_teritoriju_Faza_I.odt) | Izveštaj faze I. Sadržaj: [izvestaj_faza_I.md](izvestaj_faza_I.md). Menja ga samo Luka; agent ga nikad ne menja ručno. |
+| [`Borba_za_teritoriju_Faza_II.odt`](../../projekat/Borba_za_teritoriju_Faza_II.odt) | Izveštaj faze II. Važi isto pravilo: menja ga samo Luka. |
 
 ## Stanja sa slajdova (`primeri/`)
 
@@ -42,6 +43,9 @@ Table 10×10 su pročitane sa slika u PDF-u projekta. Sve su iz iste partije, ov
 | `str13_u_toku.json` | 13 | P1 | 20 / 17 |
 | `str19_kraj.json` | 14, 19 | P2 (kraj, pobedio P1) | 69 / 0 |
 | `str25_json.json` | 25 (primer formata, tabla 3×3) | P1 | 1 / 2 |
+
+`los_primer.json` nije sa slajda: to je primer sa str. 25 u kome jedno polje ima vlasnika 3. Služi za
+prikaz poruke o grešci pri učitavanju („Vlasnik polja mora biti 0, 1 ili 2.”).
 
 - Igrač na potezu je određen po bojama koje u paleti na slajdu nisu precrtane. Na str. 21 paleta je
   ostala ista kao na str. 20, iako je potez odigran, pa važi paleta sa str. 9 i 18 (ista tabla).
