@@ -112,7 +112,8 @@ argumente, glavna funkcija nosi ime problema i vraća najbolje rešenje do sada 
 `main` pokreće algoritam 10 puta (`seed` 1–10), ispisuje dobrote na svakih 20 generacija, pa
 najbolji i prosečan rezultat. Pravila i odluke: [pravila/genetski.md](pravila/genetski.md).
 Šta je u kom zadatku gen, hromozom, dobrota i ostali pojmovi, sa primerima:
-[lab6_pojmovi.md](lab6_pojmovi.md).
+[lab6_pojmovi.md](lab6_pojmovi.md). Pitanja i odgovori o genetskom algoritmu, sa poređenjima na
+zadatku 1: [pitanja_lab6.md](pitanja_lab6.md).
 
 | Zad. | Fajl | Problem | Izbor, zamena, rekombinacija | Rezultat u 10 pokretanja |
 |---|---|---|---|---|

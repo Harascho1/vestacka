@@ -3,6 +3,7 @@
 Za svaki zadatak iz [lab 6](../docs/lab/Laboratorijska_vezba_6.pdf): šta je u njemu gen, hromozom,
 dobrota i ostali pojmovi genetskog algoritma, sa primerom. Kako radi sam algoritam:
 [pravila/genetski.md](pravila/genetski.md). Rešenja: [pregled_resenja.md](pregled_resenja.md#lab-6--genetski-algoritmi-fitnes-rulet_selekcija-nova_generacija).
+Pitanja i odgovori o pojmovima: [pitanja_lab6.md](pitanja_lab6.md).
 
 Primeri hromozoma su prve dve jedinke početne populacije sa `seed = 1`, napravljene funkcijom
 `pocetna_populacija` iz rešenja. Dobrota i potomci su izračunati funkcijama iz rešenja. Tačke

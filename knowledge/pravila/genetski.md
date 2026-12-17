@@ -6,7 +6,8 @@ rekombinacija, mutacija i zamena populacije su posebne funkcije, a gotove biblio
 algoritme (DEAP, PyGAD) se ne koriste `[L6]`. Slajdovi računskih vežbi (GA) imaju Python kod za
 problem punjenja ranca `[G1]`, a predavanje (EVO) definiše kodiranja i operatore `[G2]`. Rešenja su
 u `examples/lab6/`, a spisak u [pregled_resenja.md](../pregled_resenja.md). Pojmovi (gen, hromozom,
-dobrota, operatori) za svaki zadatak, sa primerima: [lab6_pojmovi.md](../lab6_pojmovi.md).
+dobrota, operatori) za svaki zadatak, sa primerima: [lab6_pojmovi.md](../lab6_pojmovi.md). Pitanja i
+odgovori za odbranu: [pitanja_lab6.md](../pitanja_lab6.md).
 
 ## Kod sa vežbi (GA str. 12–20)
 
