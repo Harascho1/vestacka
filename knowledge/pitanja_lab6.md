@@ -1,12 +1,13 @@
 # Moguća pitanja za odbranu – lab vežba 6 (genetski algoritmi)
 
 Pitanja i odgovori o genetskom algoritmu, sa poređenjima na zadatku 1 (putujući trgovac).
-Pitanja su podeljena u četiri dela:
+Pitanja su podeljena u pet delova:
 
 1. algoritam,
 2. pojmovi,
 3. operatori,
-4. rezultati.
+4. rezultati,
+5. kod.
 
 Odgovor je sakriven ispod „Odgovor”, pa prvo odgovori sam. Odgovori se odnose na rešenja u
 [`examples/lab6`](../examples/lab6). Pravila i odluke su u [pravila/genetski.md](pravila/genetski.md),
@@ -177,6 +178,57 @@ kod stabilnog stanja i nijedno kod zamene cele populacije.
 
 </details>
 
+**3.5. Ako je zamena populacije elitizam sa E = 2, da li ta dva hromozoma prave 98 potomaka?**
+
+<details><summary>Odgovor</summary>
+
+Ne. E = 2 znači da se dva najbolja hromozoma samo prepišu u novu generaciju, bez izmene. Ostalih
+98 su potomci roditelja koje rulet ili rangiranje bira iz cele populacije, sa novim parom za svaka
+dva potomka. Elitni hromozomi mogu da budu roditelji, ali ne jedini.
+
+</details>
+
+**3.6. Koliko potomaka daje jedan par i može li isti hromozom da bude u više parova?**
+
+<details><summary>Odgovor</summary>
+
+Svaki izabrani par daje 2 potomka, pa 98 potomaka nastaje od 49 parova. Izbor roditelja se
+ponavlja za svaki par i niko se ne izbacuje iz izbora. Zato isti hromozom (naročito dobar) može da
+bude u više parova, sa različitim partnerima, pa čak i oba roditelja u istom paru.
+
+</details>
+
+**3.7. Koliko parova treba za E = 1, 2, 3 ili 4?**
+
+<details><summary>Odgovor</summary>
+
+Treba 100 − E potomaka, odnosno (100 − E) / 2 parova, zaokruženo naviše. Kad je 100 − E neparno,
+drugi potomak poslednjeg para se odbacuje:
+
+| E | Potomaka | Parova | Odbačeno |
+|---|---|---|---|
+| 1 | 99 | 50 | 1 |
+| 2 | 98 | 49 | 0 |
+| 3 | 97 | 49 | 1 |
+| 4 | 96 | 48 | 0 |
+
+To radi `nova_generacija` sa slajda (GA str. 19): `if len(nova) < len(populacija):
+nova.append(potomak)` dodaje potomka samo dok populacija nije puna.
+
+</details>
+
+**3.8. Da li `kreiranje_potomaka` uvek vraća dva potomka i gde to piše?**
+
+<details><summary>Odgovor</summary>
+
+Da, u svih 10 zadataka vraća `potomak1, potomak2`. Kad rekombinacija ne prođe (verovatnoća
+1 − pr), potomci su kopije roditelja, ali ih je i tada dva i oba prolaze mutaciju. To nije naše
+pravilo: kod sa slajda GA str. 18 vraća dva potomka, a predavanje EVO str. 18 kaže „za svaki par
+(h1, h2) proizvesti dva potomka”. Veličinu populacije ne čuva to što se vraćaju dva potomka, nego
+petlja u `nova_generacija`, koja dodaje potomke dok ih ne bude tačno 100.
+
+</details>
+
 ## 4. Rezultati
 
 **4.1. Zašto zadatak 1 za svaki `seed` daje isti put, osim za `seed = 1`?**
@@ -187,5 +239,86 @@ To je očekivano. Pokretanja 2–10 našla su isti najkraći put (336,42), samo 
 grada ili u suprotnom smeru. Seed 1 je zaglavio u lokalnom optimumu od 372,69. Razlika je kod
 istočnih gradova: seed 1 ide `6 → 2 → 10 → 5 → 11 → 1`, a optimum `6 → 11 → 5 → 10 → 2 → 1`.
 Zato vežba traži 10 pokretanja i najbolji i prosečan rezultat.
+
+</details>
+
+## 5. Kod
+
+**5.1. Šta je funkcija `fitnes`?**
+
+<details><summary>Odgovor</summary>
+
+`fitnes` je funkcija dobrote. Ime je sa slajda (GA str. 13), od engleskog „fitness”. U zadatku 1
+vraća f = 1 / D: `fitnes(hromozom, gradovi)`.
+
+</details>
+
+**5.2. Šta je `geni` i da li je to domen?**
+
+<details><summary>Odgovor</summary>
+
+U zadatku 1 je `geni = list(gradovi.keys())`, odnosno `[1, 2, 3, …, 15]`: spisak svih gradova
+redom kojim su upisani u rečnik `gradovi`. Od njega `slucajna_jedinka` pravi slučajne redoslede:
+`random.sample(geni, len(geni))`.
+
+Skoro je domen: to su sve vrednosti koje gen može da ima. Ali kod permutacije je svaka od njih u
+hromozomu tačno jednom, pa je hromozom samo drugačiji redosled iste liste. U celobrojnom kodiranju
+(zadatak 5) domen je `boje = (0, 1, 2)`, i tu se vrednosti u hromozomu ponavljaju.
+
+</details>
+
+**5.3. Kako radi `rulet_selekcija` u kodu?**
+
+<details><summary>Odgovor</summary>
+
+Funkcija poređa dobrote jednu za drugom na duži od 0 do zbira svih dobrota, izvuče slučajnu tačku
+`r` na toj duži i vrati jedinku u čijem je parčetu `r`. Jedinka sa većom dobrotom ima duže parče,
+pa i veću šansu.
+
+```python
+def rulet_selekcija(populacija, fitnesi):
+    ukupno = sum(fitnesi)                  # dužina cele duži (točka)
+    if ukupno == 0:                        # svi imaju dobrotu 0
+        return random.choice(populacija)   # pa se bira bilo ko
+
+    r = random.uniform(0, ukupno)          # slučajna tačka na duži
+    zbir = 0.0
+    for jedinka, f in zip(populacija, fitnesi):
+        zbir += f                          # kraj parčeta ove jedinke
+        if zbir >= r:                      # r je u njenom parčetu
+            return jedinka
+    return populacija[-1]                  # zaštita od greške zaokruživanja
+```
+
+Primer sa EVO str. 35: dobrote A = 3, B = 1 i C = 2 daju parčiće 0–3, 3–4 i 4–6. Za `r` = 3,5 zbir
+posle A je 3, što je manje od `r`, a posle B je 4 ≥ `r`, pa funkcija vraća B.
+
+</details>
+
+**5.4. Zašto zadatak 2 zove `rulet_selekcija` ako bira roditelje rangiranjem?**
+
+<details><summary>Odgovor</summary>
+
+Izbor rangiranjem je isti točak kao rulet, samo su parčići srazmerni rangu (1–100), a ne dobroti.
+Predavanje kaže „pri izboru roditelja se ne gleda dobrota već rang” (EVO str. 34). Zato zadatak 2
+zove istu funkciju sa slajda, ali joj umesto dobrota šalje rangove: `rulet_selekcija(populacija,
+rangovi)`. To je naša odluka, zapisana u [genetski.md](pravila/genetski.md#operatori), da se ne
+piše nova funkcija za isti točak.
+
+</details>
+
+**5.5. Gde je rekombinacija u kodu?**
+
+<details><summary>Odgovor</summary>
+
+Rekombinacija su funkcije `ukrstanje_*`, a poziva ih `kreiranje_potomaka` samo kad je
+`random.random() < verovatnoca_ukrstanja`:
+
+- zadatak 1: `ukrstanje_jedna_tacka` u `zadatak01_putujuci_trgovac_rulet.py`;
+- zadatak 2: `ukrstanje_dve_tacke` sa pomoćnom funkcijom `dopuna` u
+  `zadatak02_putujuci_trgovac_rangiranje.py`.
+
+Ostali zadaci imaju `ukrstanje_jedna_tacka`, `ukrstanje_dve_tacke` ili `ukrstanje_tri_tacke`, po
+tekstu zadatka.
 
 </details>
