@@ -11,7 +11,8 @@ Pitanja su podeljena u pet delova:
 
 Odgovor je sakriven ispod „Odgovor”, pa prvo odgovori sam. Odgovori se odnose na rešenja u
 [`examples/lab6`](../examples/lab6). Pravila i odluke su u [pravila/genetski.md](pravila/genetski.md),
-a pojmovi za svaki zadatak, sa primerima, u [lab6_pojmovi.md](lab6_pojmovi.md).
+a pojmovi za svaki zadatak, sa primerima, u [lab6_pojmovi.md](lab6_pojmovi.md). Svi odgovori
+ukratko, za brzo ponavljanje: [skriptica_lab6.md](skriptica_lab6.md).
 
 ---
 

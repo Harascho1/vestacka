@@ -10,14 +10,16 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
 
 ## Organizacija rešenja
 - Tekstovi lab vežbi: `docs/lab/`. Predavanja (reference): `docs/refs/`. Tekst projekta i
-  rokovi: `docs/projekat/`.
+  rokovi: `docs/projekat/`. PDF-ovi koje mi napravimo: `docs/created/`.
 - **Svaki PDF ide u `docs/`, a svaki `.md` u `knowledge/`**, uvek i bez izuzetka. Jedini `.md`
   van `knowledge/` su ovaj `CLAUDE.md` i komande harness-a u `.claude/commands/` i
   `.opencode/commands/`. Kad se fajl premesti, ispraviti sve linkove ka njemu.
-- U `docs/` su samo materijali predmeta (PDF-ovi, prezentacije, slike sa sajta). Beleške i
+- **Svaki PDF koji mi napravimo** (npr. od beleške iz `knowledge/`) ide u `docs/created/`, a ne
+  pored materijala predmeta.
+- Ostatak `docs/` su samo materijali predmeta (PDF-ovi, prezentacije, slike sa sajta). Beleške i
   sažeci (`.md`) idu u `knowledge/` (`REFERENCE.md`, `pravila/`, `projekat/`,
   `pregled_resenja.md`, `ideje_lab3_lab4.md`, `pitanja_lab3_lab4.md`, `lab6_pojmovi.md`,
-  `pitanja_lab6.md`,
+  `pitanja_lab6.md`, `skriptica_lab6.md`,
   `dunder.md`, `itertools.md`, `workflow/`).
 - Kod i izveštaji projekta za predaju (`.py`, `.odt`): `projekat/`.
 - Šta koje rešenje radi: [knowledge/pregled_resenja.md](knowledge/pregled_resenja.md).
