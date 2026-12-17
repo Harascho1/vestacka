@@ -51,6 +51,11 @@ queue_paths.put(path + [dest])
   kroz argumente.
 - U projektu su prihvaćene i konstante modula `NEUTRALNO`, `P1`, `P2`, `PALETA`,
   `VELICINA_TABLE` i `RAZMAK` ([odstupanja u projektu](README.md#odstupanja-u-projektu)).
+- Genetski algoritam (lab 6) zove `random.seed(seed)` i funkcije modula `random`, kao kod sa
+  slajdova (GA str. 14–20). Generator slučajnih brojeva je jedino stanje van funkcije koje se
+  menja, a `seed` je argument, pa ista vrednost uvek daje isti rezultat (odluka,
+  [genetski.md](genetski.md#šta-se-menja-u-rešenjima)). Parametri sa slajda (`N`,
+  `VEROVATNOCA_MUTACIJE`, `BROJ_ELITNIH`) se i dalje prosleđuju argumentima.
 
 ## Nema ulaza i izlaza `[F3]`
 

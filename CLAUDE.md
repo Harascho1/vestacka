@@ -16,10 +16,12 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
 - Kod i izveštaji projekta za predaju (`.py`, `.odt`): `projekat/`.
 - Šta koje rešenje radi: [knowledge/pregled_resenja.md](knowledge/pregled_resenja.md).
 - Rešenja: `examples/labN/zadatakNN_imefunkcije.py`, jedan zadatak po fajlu.
-- Primeri sa računskih vežbi (kod sa slajdova PY1, PY2, AT1–AT3, pokrenut i proveren):
-  `examples/vezbe/<oznaka>/primerNN_ime.py`, gde je oznaka `py1`, `py2`, `at1`, `at2`, `at3`
-  ili `csp`. Slajdovi CSP nemaju kod, pa su primeri u `csp/` naš kod koji ponavlja korake sa
-  slajdova ([csp.md](knowledge/pravila/pretraga/csp.md)).
+- Primeri sa računskih vežbi (kod sa slajdova PY1, PY2, AT1–AT3 i GA, pokrenut i proveren):
+  `examples/vezbe/<oznaka>/primerNN_ime.py`, gde je oznaka `py1`, `py2`, `at1`, `at2`, `at3`,
+  `csp`, `ga` ili `evo`. Slajdovi CSP nemaju kod, pa su primeri u `csp/` naš kod koji ponavlja
+  korake sa slajdova ([csp.md](knowledge/pravila/pretraga/csp.md)). Isto važi za ručne primere sa
+  slajdova GA i predavanja EVO u `ga/` i `evo/`, a `ga/primer01_ranac.py` je kod sa slajda
+  ([genetski.md](knowledge/pravila/genetski.md)).
   Spisak je u [knowledge/pregled_resenja.md](knowledge/pregled_resenja.md), a pravila za te fajlove u
   [opste.md](knowledge/pravila/opste.md).
 - Svaki fajl sadrži funkciju i blok `if __name__ == "__main__":` koji poziva primer iz PDF-a.
@@ -56,7 +58,8 @@ tu oblast. Ukratko:
   Nova imena su srpska, `snake_case`, bez dijakritika: [imena.md](knowledge/pravila/imena.md).
   Jedini izuzetak je argument tkinter događaja: uvek `event`, nikad `dogadjaj`.
 - Lab 1: svaki zadatak se rešava u okviru **jedne funkcije**, sa imenom datim u tekstu zadatka. `[L1]`
-  Lab 3, 4 i 5 dozvoljavaju pomoćne funkcije (vidi „Algoritmi traženja”).
+  Lab 3, 4 i 5 dozvoljavaju pomoćne funkcije (vidi „Algoritmi traženja”), a lab 6 traži posebne
+  funkcije za operatore (vidi „Genetski algoritmi”).
   Detalji: [lab1.md](knowledge/pravila/lab1.md).
 - Predmet uči funkcionalni stil ([funkcionalni_stil.md](knowledge/pravila/funkcionalni_stil.md)):
   - nema globalnih promenljivih `[F1]`
@@ -93,6 +96,21 @@ tu oblast. Ukratko:
   (`kostur.md`, `varijante.md`, `a_star.md`, `izmene.md`, `prostor_stanja.md`, `min_max.md`,
   `csp.md`).
 
+## Genetski algoritmi (lab 6)
+- Rešenje je izmena koda sa slajdova GA (ranac, str. 12–20): `slucajna_jedinka`,
+  `pocetna_populacija`, `fitnes`, `rulet_selekcija`, `ukrstanje_jedna_tacka`, `mutacija`,
+  `elitizam`, `kreiranje_potomaka`, `nova_generacija`, `genetski_algoritam` `[G1]`. Imena sa slajda
+  se ne menjaju, a glavna funkcija nosi ime problema (`putujuci_trgovac_rulet`, `dame`).
+- Koraci sa predavanja, bez DEAP, PyGAD i sličnih biblioteka. Izbor roditelja, rekombinacija,
+  mutacija i zamena populacije su posebne funkcije `[L6]`. Operatori (rangiranje, stabilno
+  stanje, rekombinacija sa više tačaka, permutaciono kodiranje) su iz predavanja EVO `[G2]`.
+- Podaci i parametri idu kroz argumente `[F1]`, a ne kroz konstante modula kao na slajdu.
+  `random.seed(seed)` na početku glavne funkcije je jedino stanje van funkcije koje se menja
+  (odluka). Funkcija vraća najbolje rešenje do sada i istoriju dobrota, a `main` ispisuje svakih
+  20 generacija i najbolji i prosečan rezultat 10 pokretanja (`seed` 1–10) `[L6]`.
+- Metod stabilnog stanja menja 20 najlošijih jedinki po generaciji (odluka, tekst vežbe ne kaže
+  koliko). Sve odluke i operatori: [genetski.md](knowledge/pravila/genetski.md).
+
 ## Biblioteke i alati koje predmet obrađuje
 - Ugrađeno: `lambda` `[T1]`, `min`/`max` (sa `key`, `default`), `sorted`, `zip` `[T2]`,
   generatori (`yield`, `iter`, `next`) `[T3]`, `map`, `filter` `[T4]`,
@@ -101,7 +119,9 @@ tu oblast. Ukratko:
   `operator` `[T6]`, `itertools` (`count`, `cycle`, `repeat`, `accumulate`, `chain`, `compress`,
   `dropwhile`, `filterfalse`, `groupby`, `islice`, `pairwise`, `starmap`, `takewhile`, `tee`,
   `zip_longest`, `product`, `permutations`, `combinations`, `combinations_with_replacement`) `[T7]`,
-  `re` `[T9]`, `queue` (`Queue`, `LifoQueue`, `PriorityQueue`) `[A1]`.
+  `re` `[T9]`, `queue` (`Queue`, `LifoQueue`, `PriorityQueue`) `[A1]`, `random` (`seed`,
+  `random`, `randint`, `uniform`, `choice`) `[G1]`, uz `sample` za permutacije (odluka). `math` samo za formulu u lab 6,
+  zadatak 6 (`cos`, `pi`; odluka).
 - Spoljna biblioteka (pip): jedino `tail-recursive` (`@tail_recursive`, `.tail_call`). `[I2]`
 - Nijedan materijal ne zabranjuje druge biblioteke izričito, ali ne pominje ni jednu van ove liste
   (nema numpy, pandas i sl.).

@@ -36,11 +36,12 @@ svako piše razlog (npr. `==` umesto `is`, `set()` umesto `set(start)`).
 | [pretraga/prostor_stanja.md](pretraga/prostor_stanja.md) | lab 4: `nova_stanja`, `cilj`, `h_function`, oblik stanja |
 | [pretraga/min_max.md](pretraga/min_max.md) | Min-Max i α-β odsecanje (projekat, faza III) |
 | [pretraga/csp.md](pretraga/csp.md) | lab 5: backtracking kao izmena dubine, forward checking, MRV, Degree, LCV |
+| [genetski.md](genetski.md) | lab 6: genetski algoritam sa slajdova, operatori, kodiranja, ispis i 10 pokretanja |
 
 Srodno: [dunder.md](../dunder.md) (dozvoljena `__imena__`), [itertools.md](../itertools.md)
 (funkcije iz `itertools`), [REFERENCE.md](../REFERENCE.md) (oznake `[F2]`, `[L3]` i strane).
 
-Kod sa vežbi koji se pokreće (PY1, PY2, AT1–AT3, i primeri sa slajdova CSP) je u
+Kod sa vežbi koji se pokreće (PY1, PY2, AT1–AT3, GA, i primeri sa slajdova CSP, GA i EVO) je u
 `examples/vezbe/`, a spisak sa linkovima ka ovim pravilima je u
 [pregled_resenja.md](../pregled_resenja.md).
 
@@ -55,9 +56,11 @@ Strana je redni broj strane u PDF fajlu.
 | AT3 | [Algoritmi traženja u Python-u (III deo)](../../docs/refs/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf): Min-Max, α-β, iks-oks |
 | CSP | [CSP](../../docs/refs/VI%20-%206%20-%20CSP.pdf): bojenje grafa i 4 kraljice, forward checking, MRV, Degree, LCV |
 | PZO | [Problem zadovoljenja ograničenja](../../docs/refs/CSP.pdf): predavanje o CSP |
+| GA | [Genetski algoritmi – primeri](../../docs/refs/VI%20-%207%20-%20Genetski%20algoritmi%20-%202026.pdf): koraci GA, ranac (sa kodom), putujući trgovac |
+| EVO | [Evolucioni pristupi: genetski algoritmi](../../docs/refs/Genetski%20algoritmi.pdf): predavanje o GA, kodiranja i operatori |
 | PY1 | [Python](../../docs/refs/python): osnove jezika |
 | PY2 | [Python II](../../docs/refs/VI%20-%202%20-%20Python%20II.pdf): funkcionalno programiranje |
-| LAB1, LAB3, LAB4, LAB5 | tekstovi lab vežbi u [docs/lab/](../../docs/lab/) |
+| LAB1, LAB3, LAB4, LAB5, LAB6 | tekstovi lab vežbi u [docs/lab/](../../docs/lab/) |
 
 ## Odstupanja u projektu
 

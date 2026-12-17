@@ -16,6 +16,9 @@ nalazi. Brojevi strana su redni brojevi strana u PDF fajlu (slajdovi nemaju nume
 | AT1 | [`docs/refs/Algoritmi trazenja u Python-u (I deo).pdf`](../docs/refs/Algoritmi%20trazenja%20u%20Python-u%20(I%20deo).pdf) | 66 | Računske vežbe: BFS, DFS, planinarenje, prvo-najbolji |
 | AT2 | [`docs/refs/VI - 4 - Algoritmi trazenja u Python-u (II deo).pdf`](../docs/refs/VI%20-%204%20-%20Algoritmi%20trazenja%20u%20Python-u%20(II%20deo).pdf) | 36 | Računske vežbe: grananje i ograničavanje, A*, problem konja |
 | AT3 | [`docs/refs/VI - 5 - Algoritmi trazenja u Python-u (III deo).pdf`](../docs/refs/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf) | 131 | Računske vežbe: Min-Max, α-β odsecanje, iks-oks (lab 3 i 4 ga ne koriste) |
+| LAB6 | [`docs/lab/Laboratorijska_vezba_6.pdf`](../docs/lab/Laboratorijska_vezba_6.pdf) | 5 | Tekst lab vežbe 6 (10 zadataka, genetski algoritmi). U PDF-u piše „Laboratorijska vežba 4”, a naslov fajla je vežba 6 |
+| GA | [`docs/refs/VI - 7 - Genetski algoritmi - 2026.pdf`](../docs/refs/VI%20-%207%20-%20Genetski%20algoritmi%20-%202026.pdf) | 35 | Računske vežbe „Genetski algoritmi – primeri”: koraci GA, ranac (ručno i Python kod), rangiranje, putujući trgovac |
+| EVO | [`docs/refs/Genetski algoritmi.pdf`](../docs/refs/Genetski%20algoritmi.pdf) | 56 | Predavanje „Evolucioni pristupi: genetski algoritmi”: kodiranja, izbor roditelja, stabilno stanje, elitizam, rekombinacija, mutacija (nema Python koda) |
 | CSP | [`docs/refs/VI - 6 - CSP.pdf`](../docs/refs/VI%20-%206%20-%20CSP.pdf) | 60 | Računske vežbe: CSP, bojenje grafa i 4 kraljice sa backtracking-om, forward checking-om, MRV, Degree i LCV (nema Python koda) |
 | PZO | [`docs/refs/CSP.pdf`](../docs/refs/CSP.pdf) | 42 | Predavanje „Problem zadovoljenja ograničenja”: definicije, backtracking, MRV, Degree, LCV, forward checking, AC-3 |
 | TR | [`docs/refs/4 Trazenje - Uvod.pdf`](../docs/refs/4%20Trazenje%20-%20Uvod.pdf) | 34 | Predavanje „Traženje – uvod” |
@@ -28,8 +31,10 @@ nalazi. Brojevi strana su redni brojevi strana u PDF fajlu (slajdovi nemaju nume
 Kod sa slajdova je prenet u `examples/vezbe/<oznaka>/` (oznaka malim slovima) i pokrenut:
 [`py1/`](../examples/vezbe/py1/), [`py2/`](../examples/vezbe/py2/),
 [`at1/`](../examples/vezbe/at1/), [`at2/`](../examples/vezbe/at2/),
-[`at3/`](../examples/vezbe/at3/). Slajdovi CSP nemaju kod, pa je u [`csp/`](../examples/vezbe/csp/)
-naš kod koji ponavlja primere sa slajdova `[C1]` `[C2]`. Svaki fajl u zaglavlju navodi strane u
+[`at3/`](../examples/vezbe/at3/), [`ga/`](../examples/vezbe/ga/). Slajdovi CSP nemaju kod, pa je u
+[`csp/`](../examples/vezbe/csp/) naš kod koji ponavlja primere sa slajdova `[C1]` `[C2]`. Isto važi
+za ručne primere sa slajdova GA i predavanja EVO, u [`ga/`](../examples/vezbe/ga/) i
+[`evo/`](../examples/vezbe/evo/) `[G1]` `[G2]`. Svaki fajl u zaglavlju navodi strane u
 PDF-u. Spisak sa opisom: [pregled_resenja.md](pregled_resenja.md).
 
 ## Stavke iz sažetka
@@ -60,6 +65,9 @@ PDF-u. Spisak sa opisom: [pregled_resenja.md](pregled_resenja.md).
 | C1 | Bojenje grafa: promenljive 1–5, boje R, G, B, ograničenja (2); redosled „1,2,5,4,3” i tabela domena posle svake dodele; forward checking (15–20), Degree (21–25), MRV (26–30), MRV i Degree (31–35), LCV (36–40) | [CSP](../docs/refs/VI%20-%206%20-%20CSP.pdf#page=2) | 2–40 |
 | C2 | 4 kraljice: Ki je kraljica u i-toj vrsti, domen su kolone 1–4 (3, 42); prikaz domena `{-,-,3,4}`, gde je „-” obrisana vrednost, a „X” isprobana; MRV daje (2,4,1,3) (43–51), LCV daje (3,1,4,2) (52–60) | [CSP](../docs/refs/VI%20-%206%20-%20CSP.pdf#page=3) | 3–60 |
 | C3 | MRV (22), Degree kao tie-breaker za MRV, „najviše ograničenja u odnosu na preostale promenljive” (23), LCV (24), forward checking (26–30); isti graf i 4 kraljice kao primeri za vežbu (39–41) | [PZO](../docs/refs/CSP.pdf#page=22) | 22–41 |
+| L6 | Koraci GA sa predavanja (početna populacija, dobrota, izbor roditelja, rekombinacija, mutacija, zamena populacije, uslov za kraj); bez DEAP, PyGAD i sličnih; izbor roditelja, rekombinacija, mutacija i zamena kao posebne funkcije; ispis na svakih 20 generacija; 10 pokretanja sa različitim seed-om, najbolji i prosečan rezultat | [LAB6](../docs/lab/Laboratorijska_vezba_6.pdf#page=1) | 1 |
+| G1 | Koraci GA (2); ručni primer ranca sa elitizmom, ruletom, maskom 1111000 i mutacijom 1/n (5–11); Python kod: konstante (12), `tezina_i_vrednost`, `fitnes` (13), `slucajna_jedinka`, `pocetna_populacija`, `najbolje_dopustivo` (14), `rulet_selekcija` (15), `ukrstanje_jedna_tacka`, `mutacija` (16), `elitizam` (17), `kreiranje_potomaka` (18), `nova_generacija` (19), `genetski_algoritam` (20), rezultat 495 (21–22); rangiranje, dve tačke, zamena cele populacije (23–28); putujući trgovac, permutaciono kodiranje i mutacija zamenom (29–35) | [GA](../docs/refs/VI%20-%207%20-%20Genetski%20algoritmi%20-%202026.pdf#page=2) | 2–35 |
+| G2 | Koraci GA (14); rulet i rangiranje (34–35); metod stabilnog stanja (36); elitizam (37); rekombinacija jedna tačka (39–41), dve tačke (42–43), uniformna (44–45), pregled (46), permutaciono (47), vrednostima (48); mutacija binarno (51–52), permutaciono (53), vrednostima (54) | [EVO](../docs/refs/Genetski%20algoritmi.pdf#page=14) | 14–54 |
 | A1 | Format grafa (5); `breadth_first_search` sa `queue.Queue` (9–11); `depth_first_search` sa `queue.LifoQueue` (24–26); `hill_climbing_search` i graf sa heuristikom (41–44); `best_first_search` sa `queue.PriorityQueue` (56–59) | [AT1](../docs/refs/Algoritmi%20trazenja%20u%20Python-u%20(I%20deo).pdf#page=5) | 5–59 |
 | A2 | Grananje i ograničavanje (3); `a_star` i format težinskog grafa sa heuristikom (6–11); A* za problem konja: `get_destination`, `valid_move`, `h_function` (30–35) | [AT2](../docs/refs/VI%20-%204%20-%20Algoritmi%20trazenja%20u%20Python-u%20(II%20deo).pdf#page=6) | 3–35 |
 | S1 | Stablo traženja (9); uniformna cena (20); bidirekciono traženje (30); izbegavanje petlji: „ne kreiraj put koji sadrži petlje” (33) | [TR](../docs/refs/4%20Trazenje%20-%20Uvod.pdf#page=9) | 9–33 |
