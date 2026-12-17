@@ -111,6 +111,8 @@ Svaki zadatak menja kod sa slajdova GA za ranac (str. 12–20): podaci i paramet
 argumente, glavna funkcija nosi ime problema i vraća najbolje rešenje do sada i istoriju dobrota.
 `main` pokreće algoritam 10 puta (`seed` 1–10), ispisuje dobrote na svakih 20 generacija, pa
 najbolji i prosečan rezultat. Pravila i odluke: [pravila/genetski.md](pravila/genetski.md).
+Šta je u kom zadatku gen, hromozom, dobrota i ostali pojmovi, sa primerima:
+[lab6_pojmovi.md](lab6_pojmovi.md).
 
 | Zad. | Fajl | Problem | Izbor, zamena, rekombinacija | Rezultat u 10 pokretanja |
 |---|---|---|---|---|
