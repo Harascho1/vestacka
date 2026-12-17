@@ -17,7 +17,7 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
 - U `docs/` su samo materijali predmeta (PDF-ovi, prezentacije, slike sa sajta). Beleške i
   sažeci (`.md`) idu u `knowledge/` (`REFERENCE.md`, `pravila/`, `projekat/`,
   `pregled_resenja.md`, `ideje_lab3_lab4.md`, `pitanja_lab3_lab4.md`, `lab6_pojmovi.md`,
-  `pitanja_lab6.md`,
+  `pitanja_lab6.md`, `skriptica_lab6.md`,
   `dunder.md`, `itertools.md`, `workflow/`).
 - Kod i izveštaji projekta za predaju (`.py`, `.odt`): `projekat/`.
 - Šta koje rešenje radi: [knowledge/pregled_resenja.md](knowledge/pregled_resenja.md).
