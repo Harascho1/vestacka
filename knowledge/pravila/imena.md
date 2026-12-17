@@ -102,3 +102,35 @@ Promenljive: `stanje` (ne `state`), `tabla` (ne `board`), `igrac` (ne `player`),
 | `funkcija_min_max` | `max_stanje` ili `min_stanje`, po igraču (str. 126) |
 | `alpha`, `beta` | parovi `(potez, vrednost)`, a ne brojevi |
 | `s` | potez u petlji α-β funkcija |
+
+## Genetski algoritmi (GA)
+
+Imena sa slajdova GA str. 12–20 se ne menjaju ([genetski.md](genetski.md)).
+
+| Ime | Uloga | Ne piše se |
+|---|---|---|
+| `hromozom`, `h` | jedna jedinka, lista gena | `individual`, `chromosome` |
+| `jedinka` | jedinka u petlji ruleta | `ind` |
+| `populacija` | lista hromozoma | `pop`, `population` |
+| `fitnesi`, `f` | lista dobrota populacije i dobrota u petlji | `dobrote`, `scores` |
+| `fitnes(hromozom, ...)` | funkcija dobrote | `dobrota`, `fitness` |
+| `roditelj1`, `roditelj2`, `r1`, `r2` | roditelji | `parent1`, `otac`, `majka` |
+| `potomak1`, `potomak2`, `p1`, `p2` | potomci | `child`, `dete` |
+| `tacka` | tačka prelaska | `point`, `cut` |
+| `nova` | nova generacija | `next_gen`, `nova_populacija` |
+| `poredak` | indeksi sortirani po dobroti | `order`, `indeksi` |
+| `ukupno`, `r`, `zbir` | rulet: zbir dobrota, slučajna tačka, tekući zbir | `total`, `suma` |
+| `najbolje_resenje`, `najbolji_fitnes` | najbolje rešenje do sada | `best` |
+| `velicina_populacije`, `broj_generacija`, `verovatnoca_ukrstanja`, `verovatnoca_mutacije`, `broj_elitnih`, `seed` | parametri, imena konstanti sa slajda malim slovima | `n`, `pc`, `pm` |
+
+Imena koja nisu na slajdu, a rešenja ih koriste (odluka):
+
+| Ime | Uloga |
+|---|---|
+| `rangiranje(fitnesi)`, `rangovi` | rangovi 1..n za izbor rangiranjem |
+| `ukrstanje_dve_tacke`, `ukrstanje_tri_tacke`, `prva`, `druga`, `treca` | rekombinacija sa više tačaka i njene tačke |
+| `dopuna` | permutaciona rekombinacija sa više tačaka |
+| `broj_zamenjenih`, `preziveli`, `fitnesi_prezivelih` | metod stabilnog stanja |
+| `geni` | svi geni permutacije, npr. brojevi gradova |
+| `istorija`, `istorija_u_tekst` | najbolja i prosečna dobrota po generaciji i njen ispis |
+| `ukrstanje_maskom`, `maska` | rekombinacija maskom u primerima sa slajdova |

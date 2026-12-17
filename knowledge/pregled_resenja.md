@@ -10,9 +10,12 @@ fajla, a tekstovi vežbi su u `docs/lab/`. Pravila pisanja koda: [pravila/](prav
   Koriste se samo algoritmi sa heuristikom (A*, prvo-najbolji, planinarenje).
 - **Lab 5:** CSP, backtracking kao izmena traženja po dubini, sa forward checking tehnikom i
   heuristikom MRV, Degree ili LCV (10 zadataka).
+- **Lab 6:** genetski algoritmi, kao izmena koda sa slajdova GA za ranac (10 zadataka). Svaki
+  fajl se pokreće 10 puta, sa `seed` od 1 do 10.
 - `examples/vestackaFlesh/` su kopije četiri rešenja: lab 3 zadaci 1 i 7, lab 4 zadaci 1 i 7.
-- **Računske vežbe:** kod sa slajdova PY1, PY2, AT1–AT3 u `examples/vezbe/`, pokrenut i proveren.
-  Slajdovi CSP nemaju kod, pa je u `examples/vezbe/csp/` naš kod koji ponavlja njihove primere.
+- **Računske vežbe:** kod sa slajdova PY1, PY2, AT1–AT3 i GA u `examples/vezbe/`, pokrenut i
+  proveren. Slajdovi CSP nemaju kod, pa je u `examples/vezbe/csp/` naš kod koji ponavlja njihove
+  primere. Isto je urađeno za ručne primere sa slajdova GA i predavanja EVO (`ga/`, `evo/`).
   To je polazni kod koji lab 3, lab 4 i projekat menjaju. Spisak je na kraju ovog fajla, a pravila
   za te fajlove u [pravila/opste.md](pravila/opste.md).
 
@@ -102,6 +105,30 @@ su primeri naši, sa istim prikazom domena. Pravila: [pravila/pretraga/csp.md](p
 | 9 | [zadatak09_magicni_kvadrat_degree.py](../examples/lab5/zadatak09_magicni_kvadrat_degree.py) | magični kvadrat 4×4, brojevi 1–16, zbir 34 | Degree |
 | 10 | [zadatak10_magicni_kvadrat_mrv.py](../examples/lab5/zadatak10_magicni_kvadrat_mrv.py) | magični kvadrat 4×4, brojevi 1–16, zbir 34 | MRV |
 
+## Lab 6 – genetski algoritmi (`fitnes`, `rulet_selekcija`, `nova_generacija`)
+
+Svaki zadatak menja kod sa slajdova GA za ranac (str. 12–20): podaci i parametri idu kroz
+argumente, glavna funkcija nosi ime problema i vraća najbolje rešenje do sada i istoriju dobrota.
+`main` pokreće algoritam 10 puta (`seed` 1–10), ispisuje dobrote na svakih 20 generacija, pa
+najbolji i prosečan rezultat. Pravila i odluke: [pravila/genetski.md](pravila/genetski.md).
+
+| Zad. | Fajl | Problem | Izbor, zamena, rekombinacija | Rezultat u 10 pokretanja |
+|---|---|---|---|---|
+| 1 | [zadatak01_putujuci_trgovac_rulet.py](../examples/lab6/zadatak01_putujuci_trgovac_rulet.py) | zatvoren put kroz 15 gradova | rulet, stabilno stanje, 1 tačka | najbolje 336,42 (optimum), prosek 340,05; optimum 9 od 10 |
+| 2 | [zadatak02_putujuci_trgovac_rangiranje.py](../examples/lab6/zadatak02_putujuci_trgovac_rangiranje.py) | zatvoren put kroz 15 gradova | rangiranje, elitizam E = 2, 2 tačke | 336,42 u svih 10 |
+| 3 | [zadatak03_kurir.py](../examples/lab6/zadatak03_kurir.py) | put iz grada 1 bez povratka, f = 1/D² | rulet, elitizam E = 2, 3 tačke | najbolje 290,33 (optimum), prosek 313,60; optimum 5 od 10 |
+| 4 | [zadatak04_dame.py](../examples/lab6/zadatak04_dame.py) | 12 dama na tabli 12×12 | rangiranje, zamena cele populacije, 2 tačke | K = 0 u svih 10 |
+| 5 | [zadatak05_bojenje_grafa.py](../examples/lab6/zadatak05_bojenje_grafa.py) | bojenje 15 čvorova sa 3 boje | rulet, zamena cele populacije, 1 tačka | K = 0 u svih 10 |
+| 6 | [zadatak06_minimum_funkcije.py](../examples/lab6/zadatak06_minimum_funkcije.py) | minimum R(x, y), binarno 2 × 16 bita | rangiranje, elitizam E = 2, 2 tačke | R = 0,0000024 u svih 10, najmanje što 16 bita može (x = 0 nije u kodiranju) |
+| 7 | [zadatak07_poslovi_na_masinama.py](../examples/lab6/zadatak07_poslovi_na_masinama.py) | 20 poslova na 4 mašine | rulet, zamena cele populacije, 3 tačke | najbolje Tmax = 88, prosek 88,2; optimum 87 postoji, ali nije nađen |
+| 8 | [zadatak08_maksimalni_presek.py](../examples/lab6/zadatak08_maksimalni_presek.py) | maksimalni presek grafa sa 16 čvorova | rangiranje, stabilno stanje, 1 tačka, mutacija 2/N | 27 od 32 grane (optimum) u svih 10 |
+| 9 | [zadatak09_magicni_kvadrat.py](../examples/lab6/zadatak09_magicni_kvadrat.py) | magični kvadrat 4×4, n = 200, 500 generacija | rangiranje, stabilno stanje, 2 tačke | S = 0 u 3 od 10, prosek S = 2,2 |
+| 10 | [zadatak10_kasnjenje_poslova.py](../examples/lab6/zadatak10_kasnjenje_poslova.py) | redosled 12 poslova, ukupno kašnjenje | rulet, elitizam E = 2, 3 tačke | T = 50 (optimum) u svih 10 |
+
+Optimumi su izračunati posebno (dinamičko programiranje za puteve i kašnjenje, pretraga svih
+podela za presek i mašine) i nisu deo rešenja. Stabilno stanje menja 20 jedinki po generaciji
+(odluka, [genetski.md](pravila/genetski.md#operatori)).
+
 ## Računske vežbe – kod sa slajdova (`examples/vezbe/`)
 
 Svaki fajl je primer sa jednog ili više slajdova, prenet red po red i pokrenut. Izmene u odnosu na
@@ -159,6 +186,38 @@ Gde se kod razlikuje od slajda:
 
 U primerima 1, 2, 3 i 5 boje su na kraju iste kao na slajdu. Primeri 4, 6 i 7 su isti kao
 slajd, korak po korak. Detalji su u zaglavlju svakog fajla.
+
+### GA – genetski algoritmi, primeri
+
+Slajdovi imaju Python kod samo za ranac (primer 1). Ostali primeri su ručni primeri sa slajdova:
+parove, maske i mutirane gene main blok zadaje kao na slajdu, a kod računa F, W ili D, rulet ili
+rangove, potomke i novu populaciju. Pravila: [genetski.md](pravila/genetski.md#primeri-sa-vežbi-examplesvezbega-i-examplesvezbeevo).
+
+| Primer | Fajl | Šta radi | Strane |
+|---|---|---|---|
+| 1 | [primer01_ranac.py](../examples/vezbe/ga/primer01_ranac.py) | kod sa slajdova: ranac sa 22 predmeta, elitizam, rulet, 1 tačka; vrednost 495 kao na slajdu | 12–21 |
+| 2 | [primer02_ranac_elitizam.py](../examples/vezbe/ga/primer02_ranac_elitizam.py) | jedna generacija: elitizam, rulet (14/58, …), maska 1111000, mutacija | 5–11 |
+| 3 | [primer03_ranac_rangiranje.py](../examples/vezbe/ga/primer03_ranac_rangiranje.py) | jedna generacija: rangiranje, dve tačke, zamena cele populacije | 23–28 |
+| 4 | [primer04_putujuci_trgovac.py](../examples/vezbe/ga/primer04_putujuci_trgovac.py) | trgovac: permutaciono kodiranje, rekombinacija sa jednom tačkom, mutacija zamenom | 29–35 |
+
+Gde se kod razlikuje od slajda:
+- primer 2: str. 6 piše W = 17 za 1100000, a tačno je 15 (str. 11 piše 15); pita na str. 8 ima
+  22% i 15% za [4] i [3], a tačno je 20,7% i 15,5%;
+- primer 3: drugi potomak drugog para je 0101101, a str. 26 piše 0100101, pa je jedinka 8
+  0101001 (F = 14), a ne 0100001; maska je 1100011, jer na str. 26 jedinica znači gen iz drugog
+  roditelja, a na str. 9 iz prvog;
+- primer 4: D je dužina puta bez povratka, kao na slajdu; F sa str. 32 ne sledi iz D, pa kod
+  računa F = 1/D.
+
+### EVO – predavanje o genetskim algoritmima
+
+Predavanje nema kod. Primeri ponavljaju primere operatora sa slajdova.
+
+| Primer | Fajl | Šta radi | Strane |
+|---|---|---|---|
+| 1 | [primer01_rulet.py](../examples/vezbe/evo/primer01_rulet.py) | rulet: dobrote 3, 1, 2 daju 50%, 17%, 33% | 35 |
+| 2 | [primer02_ukrstanje.py](../examples/vezbe/evo/primer02_ukrstanje.py) | maska ukrštanja: jedna i dve tačke, uniformno, pregled (i P2 koje slajd ne daje), permutaciono, vrednostima | 41–48 |
+| 3 | [primer03_mutacija.py](../examples/vezbe/evo/primer03_mutacija.py) | mutacija: binarno, permutaciono (zamena 2 i 7), vrednostima | 51–54 |
 
 ### PY1 – Python osnove
 
