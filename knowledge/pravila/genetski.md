@@ -6,7 +6,8 @@ rekombinacija, mutacija i zamena populacije su posebne funkcije, a gotove biblio
 algoritme (DEAP, PyGAD) se ne koriste `[L6]`. Slajdovi računskih vežbi (GA) imaju Python kod za
 problem punjenja ranca `[G1]`, a predavanje (EVO) definiše kodiranja i operatore `[G2]`. Rešenja su
 u `examples/lab6/`, a spisak u [pregled_resenja.md](../pregled_resenja.md). Pojmovi (gen, hromozom,
-dobrota, operatori) za svaki zadatak, sa primerima: [lab6_pojmovi.md](../lab6_pojmovi.md).
+dobrota, operatori) za svaki zadatak, sa primerima: [lab6_pojmovi.md](../lab6_pojmovi.md). Pitanja i
+odgovori za odbranu: [pitanja_lab6.md](../pitanja_lab6.md).
 
 ## Kod sa vežbi (GA str. 12–20)
 
@@ -57,6 +58,11 @@ daje isti rezultat kao slajd 21 (vrednost 495).
 7. Uslov za kraj je broj generacija, kao na slajdu 20. Nema ranijeg prekida kad se nađe optimum.
 
 ## Kodiranje
+
+**Hromozom je isto što i jedno moguće rešenje problema**: ceo put, ceo raspored dama, ceo
+raspored poslova. Moguće rešenje ne mora da bude ispravno ni dobro (dame mogu da se napadaju,
+kvadrat ne mora da bude magičan), a dobrota kaže koliko je blizu cilja. Populacija je skup takvih
+rešenja, a odgovor algoritma je najbolje od njih.
 
 Hromozom je lista, kao na slajdu (GA str. 14), a kopija je `h[:]`.
 
