@@ -3,6 +3,11 @@
 Sažetak pravila iz materijala predmeta. Za svaku stavku, oznaka u zagradi (npr. `[F2]`)
 vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
 
+## Odgovori
+- **Teorijsko pitanje** (šta znači pojam, kako radi algoritam ili operator) dobija odgovor od
+  **jedne, najviše dve rečenice**. Više se piše samo kad Luka traži. Ako uz pitanje traži i
+  izmenu (npr. „ubaci to u knowledge”), za izmenu se doda jedna kratka rečenica.
+
 ## Organizacija rešenja
 - Tekstovi lab vežbi: `docs/lab/`. Predavanja (reference): `docs/refs/`. Tekst projekta i
   rokovi: `docs/projekat/`.
