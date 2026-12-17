@@ -11,6 +11,8 @@ pregledan. „Rezultat” je iz 10 pokretanja (`seed` 1–10).
 
 Isto u svim zadacima:
 
+- **Hromozom je jedno moguće rešenje** zadatka. Ne mora da bude ispravno ni dobro, a koliko je
+  dobro kaže dobrota ([genetski.md](pravila/genetski.md#kodiranje)).
 - **Izbor roditelja.** Rulet: verovatnoća izbora je srazmerna dobroti. Rangiranje: jedinke se
   poređaju po dobroti i dobiju rangove 1..n (najlošija 1), pa je verovatnoća srazmerna rangu.
 - **Zamena populacije.** Elitizam E = 2: dve najbolje jedinke prelaze u novu generaciju, ostalo

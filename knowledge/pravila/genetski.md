@@ -58,6 +58,11 @@ daje isti rezultat kao slajd 21 (vrednost 495).
 
 ## Kodiranje
 
+**Hromozom je isto što i jedno moguće rešenje problema**: ceo put, ceo raspored dama, ceo
+raspored poslova. Moguće rešenje ne mora da bude ispravno ni dobro (dame mogu da se napadaju,
+kvadrat ne mora da bude magičan), a dobrota kaže koliko je blizu cilja. Populacija je skup takvih
+rešenja, a odgovor algoritma je najbolje od njih.
+
 Hromozom je lista, kao na slajdu (GA str. 14), a kopija je `h[:]`.
 
 | Kodiranje | Početna jedinka | Zadaci |
