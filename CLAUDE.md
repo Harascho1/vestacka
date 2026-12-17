@@ -7,13 +7,20 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
 - **Teorijsko pitanje** (šta znači pojam, kako radi algoritam ili operator) dobija odgovor od
   **jedne, najviše dve rečenice**. Više se piše samo kad Luka traži. Ako uz pitanje traži i
   izmenu (npr. „ubaci to u knowledge”), za izmenu se doda jedna kratka rečenica.
+- **Pitanje na koje odgovor već postoji u repou** (`knowledge/`: `pitanja_*.md`,
+  `skriptica_*.md`, `lab6_pojmovi.md`, `pravila/`) ne odgovara glavni model, nego agent
+  `odgovor-iz-repoa` na najslabijem modelu: u Claude Code-u `haiku`, u OpenCode-u
+  `opencode/deepseek-v4.1-flash-free`. Posao je samo da se odgovor nađe i prepiše, pa se tako troši
+  najmanje tokena. Ako agent vrati `NEMA U REPOU`, odgovara glavni model. Novo pitanje, kod i
+  izmene radi glavni model.
 
 ## Organizacija rešenja
 - Tekstovi lab vežbi: `docs/lab/`. Predavanja (reference): `docs/refs/`. Tekst projekta i
   rokovi: `docs/projekat/`. PDF-ovi koje mi napravimo: `docs/created/`.
 - **Svaki PDF ide u `docs/`, a svaki `.md` u `knowledge/`**, uvek i bez izuzetka. Jedini `.md`
-  van `knowledge/` su ovaj `CLAUDE.md` i komande harness-a u `.claude/commands/` i
-  `.opencode/commands/`. Kad se fajl premesti, ispraviti sve linkove ka njemu.
+  van `knowledge/` su ovaj `CLAUDE.md`, komande harness-a u `.claude/commands/` i
+  `.opencode/commands/` i agenti u `.claude/agents/` i `.opencode/agents/`. Kad se fajl premesti,
+  ispraviti sve linkove ka njemu.
 - **Svaki PDF koji mi napravimo** (npr. od beleške iz `knowledge/`) ide u `docs/created/`, a ne
   pored materijala predmeta.
 - Ostatak `docs/` su samo materijali predmeta (PDF-ovi, prezentacije, slike sa sajta). Beleške i
@@ -49,6 +56,11 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
   Daje kratak pregled gde su pravila (`CLAUDE.md`, `knowledge/pravila/`, `knowledge/workflow/`) i
   na šta se odnosi koji fajl, bez nabrajanja samih pravila. Sa argumentom prikazuje samo tu
   grupu, npr. `/pravila pr`. Ništa ne menja.
+- Agent `odgovor-iz-repoa` postoji u oba alata: `.claude/agents/odgovor-iz-repoa.md` (`haiku`) i
+  `.opencode/agents/odgovor-iz-repoa.md` (`opencode/deepseek-v4.1-flash-free`). Odgovara na
+  pitanje iz `knowledge/` u jednoj ili dve rečenice, sa izvorom, i ništa ne menja (vidi
+  „Odgovori”). Novi agent se u Claude Code-u vidi tek u novoj sesiji, a u OpenCode-u posle
+  `opencode reload`.
 
 ## Pravila pisanja koda
 Kod u `examples/` **mora** da poštuje pravila iz [knowledge/pravila/](knowledge/pravila/README.md),
