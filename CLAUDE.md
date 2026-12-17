@@ -61,6 +61,12 @@ vodi na PDF i stranu u [knowledge/REFERENCE.md](knowledge/REFERENCE.md).
   pitanje iz `knowledge/` u jednoj ili dve rečenice, sa izvorom, i ništa ne menja (vidi
   „Odgovori”). Novi agent se u Claude Code-u vidi tek u novoj sesiji, a u OpenCode-u posle
   `opencode reload`.
+- OpenCode (2.4.3) čita ovaj `CLAUDE.md` samo ako u korenu repoa nema `AGENTS.md` i ako nijedan
+  od flagova `OPENCODE_DISABLE_CLAUDE_CODE` i `OPENCODE_DISABLE_CLAUDE_CODE_PROMPT` nije `1` ili
+  `true`. Zato se `AGENTS.md` ne pravi. Ako je neki od tih flagova uključen, plugin
+  `.opencode/plugins/claude-md-warning.ts` ubacuje upozorenje u prvi prompt: agent u prvoj
+  rečenici upozori korisnika i kaže kako da isključi flag, pa pre rada pročita `CLAUDE.md`. Uz
+  `OPENCODE_DISABLE_PROJECT_CONFIG` OpenCode ne učitava ni plugin, pa upozorenja nema.
 
 ## Pravila pisanja koda
 Kod u `examples/` **mora** da poštuje pravila iz [knowledge/pravila/](knowledge/pravila/README.md),
