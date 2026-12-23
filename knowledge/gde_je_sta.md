@@ -38,6 +38,10 @@ odeljcima na dnu.
 - `labs/vestackaFlesh/`: kopije četiri rešenja iz lab 3 i lab 4.
 - `examples/<oznaka>/primerNN_ime.py`: kod sa računskih vežbi. Oznaka je izvor iz
   [reference.md](reference.md), malim slovima (`py1`, `at1`, `csp`, `ga`, ...).
+- `examples/neuronske_mreze/`: kod koji je predmet podelio uz vežbe „Neuronske mreže” (PyTorch),
+  nepromenjen, pa za njega ne važe pravila iz [pravila/](pravila/README.md). Slike za `primer 2`
+  (`dataset/train/` i `dataset/test/`) nisu u gitu jer ih je 70.000; nalaze se u `primeri.zip` na
+  stranici predmeta.
 - `projekat/`: kod, testovi i izveštaji projekta ([projekat/README.md](projekat/README.md)).
 
 Šta radi koji fajl: [pregled_resenja.md](pregled_resenja.md).

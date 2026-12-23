@@ -4,7 +4,7 @@ Kratak opis svakog fajla u `labs/` i `examples/`, da se rešenje lako nađe. Tek
 fajla, a tekstovi vežbi su u `docs/refs/lab/`. Pravila pisanja koda: [pravila/](pravila/README.md).
 
 - **Lab 1:** funkcionalno programiranje u Pythonu, liste i rečnici (20 zadataka).
-- **Lab 2:** nema rešenja u `labs/`, a ni teksta vežbe u `docs/refs/lab/`.
+- **Lab 2:** nema rešenja u `labs/`. Tekst vežbe je u `docs/refs/lab/`.
 - **Lab 3:** algoritmi traženja nad zadatim grafom (20 zadataka).
 - **Lab 4:** traženje u prostoru stanja, gde stanja pravi operator `nova_stanja` (10 zadataka).
   Koriste se samo algoritmi sa heuristikom (A*, prvo-najbolji, planinarenje).
