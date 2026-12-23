@@ -1,11 +1,11 @@
 # Opšta pravila
 
-Važe za svaki fajl u `examples/`. Pravila o čistim funkcijama su u
+Važe za svaki fajl u `labs/` i `examples/`. Pravila o čistim funkcijama su u
 [funkcionalni_stil.md](funkcionalni_stil.md).
 
 ## Fajl rešenja
 
-- Jedan zadatak je u jednom fajlu: `examples/labN/zadatakNN_imefunkcije.py`, gde je `NN`
+- Jedan zadatak je u jednom fajlu: `labs/labN/zadatakNN_imefunkcije.py`, gde je `NN`
   dvocifren broj zadatka (`zadatak03_udaljenosti.py`). (pravilo repozitorijuma, `CLAUDE.md`)
 - Redosled u fajlu je uvek isti:
   1. zaglavlje (docstring modula),
@@ -22,13 +22,13 @@ Važe za svaki fajl u `examples/`. Pravila o čistim funkcijama su u
   `Napomena:` (lab 1, zadaci 7 i 12).
 - **Blok `main`** poziva primer iz PDF-a.
 
-## Primeri sa vežbi (`examples/vezbe/`)
+## Primeri sa vežbi (`examples/`)
 
 Kod sa slajdova računskih vežbi, prenet tako da se pokreće. Spisak:
 [pregled_resenja.md](../pregled_resenja.md).
 
-- Putanja je `examples/vezbe/<oznaka>/primerNN_ime.py`. Oznaka je izvor iz
-  [REFERENCE.md](../REFERENCE.md), malim slovima: `py1`, `py2`, `at1`, `at2`, `at3`, `csp`, `ga`,
+- Putanja je `examples/<oznaka>/primerNN_ime.py`. Oznaka je izvor iz
+  [reference.md](../reference.md), malim slovima: `py1`, `py2`, `at1`, `at2`, `at3`, `csp`, `ga`,
   `evo`. `NN` je redni broj primera u tom PDF-u, a `ime` je ime glavne funkcije ili teme
   (`primer01_breadth_first_search.py`, `primer02_konj.py`).
 - Zaglavlje počinje redom `"""Računske vežbe AT1 – Primer 1: naslov`. Posle praznog reda sledi šta
@@ -41,13 +41,13 @@ Kod sa slajdova računskih vežbi, prenet tako da se pokreće. Spisak:
   argument `memo={}` koji se menja, lambda izraz dodeljen imenu na nivou modula), ostaje kao na
   slajdu, a `Napomena:` kaže zašto se tako ne piše u rešenjima.
 - Slajdovi CSP nemaju kod, nego primere rešene ručno, korak po korak. Zato su primeri u
-  `examples/vezbe/csp/` naš kod, napisan po [csp.md](pretraga/csp.md#primeri-sa-vežbi-examplesvezbecsp),
+  `examples/csp/` naš kod, napisan po [csp.md](pretraga/csp.md#primeri-sa-vežbi-examplescsp),
   koji ispisuje iste korake kao slajd. Zaglavlje kaže da slajd nema kod, a `Napomena:` navodi
   gde se tok razlikuje od slajda i zašto.
 - Slajdovi GA imaju kod samo za ranac (str. 12–20), a ostale primere rešavaju ručno. Predavanje
-  EVO nema kod. Primeri u `examples/vezbe/ga/` i `examples/vezbe/evo/` su zato kod sa slajda
+  EVO nema kod. Primeri u `examples/ga/` i `examples/evo/` su zato kod sa slajda
   (`primer01_ranac.py`) i naš kod koji ponavlja ručne primere, sa parovima, tačkama prelaska i
-  mutiranim genima sa slajda kao ulazom ([genetski.md](genetski.md#primeri-sa-vežbi-examplesvezbega-i-examplesvezbeevo)).
+  mutiranim genima sa slajda kao ulazom ([genetski.md](genetski.md#primeri-sa-vežbi-examplesga-i-examplesevo)).
   Zaglavlje primera iz predavanja počinje redom `"""Predavanje EVO – Primer 1: naslov`.
 - Kad slajd nema poziv ili rezultat, poziv se piše po tekstu primera, a rezultat se dobija
   pokretanjem. Kad rezultat zavisi od pokretanja (izjednačenje u skupu stringova), komentar
@@ -99,8 +99,8 @@ Kako se uvozi svaki modul iz materijala:
 
 ## Funkcije
 
-- **U rešenjima (`examples/`) nema docstring-a u funkciji.** Opis je u zaglavlju fajla. (odluka:
-  nijedna funkcija na vežbama nema docstring)
+- **U rešenjima (`labs/`) i primerima (`examples/`) nema docstring-a u funkciji.**
+  Opis je u zaglavlju fajla. (odluka: nijedna funkcija na vežbama nema docstring)
 - **U kodu projekta (`projekat/`) docstring u funkciji je dozvoljen** i piše se odmah ispod reda
   `def`.
 - Kratak `#` komentar u redu iznad koda je dozvoljen (AT3 str. 122, PY2 str. 61).

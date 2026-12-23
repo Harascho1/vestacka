@@ -14,10 +14,10 @@ stanjem). `cuvanje.py` (JSON) i `minimax.py` (algoritam i procena) koriste samo 
 **Tehnologije:** Python ≥ 3.10, samo standardna biblioteka (`random`, `tkinter`, `json`, `re`,
 `math`). Testovi su obične funkcije sa `assert`, bez pytest-a.
 
-**Specifikacija:** [UPUTSTVO.md](UPUTSTVO.md) (faze II i III) i
-[PDF projekta](../../docs/projekat/VI%20Projekat%202026%20-%20Borba%20za%20teritoriju.pdf), str. 22–27.
+**Specifikacija:** [uputstvo.md](uputstvo.md) (faze II i III) i
+[PDF projekta](../../docs/refs/projekat/VI%20Projekat%202026%20-%20Borba%20za%20teritoriju.pdf), str. 22–27.
 Min-Max je izmena koda sa računskih vežbi:
-[AT3](../../docs/refs/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf), str. 127–129.
+[AT3](../../docs/refs/vezbe/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf), str. 127–129.
 
 **Kada početi:** zadatak 1 tek posle predaje faze I (3.12.2026.), jer ODT izveštaj faze I opisuje
 `borba_za_teritoriju.py` u sadašnjem obliku.

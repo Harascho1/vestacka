@@ -4,7 +4,7 @@ Tekst lab 5 traži backtracking sa forward checking tehnikom i jednom heuristiko
 LCV), uz napomenu „za izradu zadataka izmeniti algoritam traženja po dubini” `[L5]`. Slajdovi
 računskih vežbi (CSP) rade bojenje grafa i 4 kraljice ručno, korak po korak `[C1]` `[C2]`, a
 predavanje (PZO) daje definicije heuristika `[C3]`. Ni jedan materijal nema Python kod za CSP, pa
-je kod ispod **odluka** repozitorijuma, napisana po rešenjima u `examples/lab5/`. Gde slajdovi
+je kod ispod **odluka** repozitorijuma, napisana po rešenjima u `labs/lab5/`. Gde slajdovi
 imaju primer, rešenje mora da da isti rezultat i isti prikaz kao slajd.
 
 ## Algoritam
@@ -93,9 +93,9 @@ imaju primer, rešenje mora da da isti rezultat i isti prikaz kao slajd.
 - Put sadrži samo uspešnu granu, pa ispis nema „X” (isprobana vrednost) ni „FC: failure” sa
   slajdova.
 
-## Primeri sa vežbi (`examples/vezbe/csp/`)
+## Primeri sa vežbi (`examples/csp/`)
 
-Slajdovi CSP rešavaju primere ručno `[C1]` `[C2]`, bez koda. U `examples/vezbe/csp/` je za svaki
+Slajdovi CSP rešavaju primere ručno `[C1]` `[C2]`, bez koda. U `examples/csp/` je za svaki
 niz slajdova jedan fajl, sa kodom koji ispisuje iste korake. Kod je kao u lab 5, uz ove razlike:
 
 - Funkcija vraća `koraci`: svako stanje redom kojim ga pretraga skine sa steka, a na kraju ciljno

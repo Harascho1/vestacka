@@ -1,6 +1,6 @@
 # Pravila pisanja koda
 
-Pravila u ovom folderu **moraju** da se poštuju u svakom rešenju u `examples/`, bez izuzetka. Za
+Pravila u ovom folderu **moraju** da se poštuju u svakom fajlu u `labs/` i `examples/`, bez izuzetka. Za
 kod projekta (`projekat/`) važe ista pravila, osim odstupanja koja je Luka lično prihvatio:
 [Odstupanja u projektu](#odstupanja-u-projektu).
 
@@ -39,10 +39,10 @@ svako piše razlog (npr. `==` umesto `is`, `set()` umesto `set(start)`).
 | [genetski.md](genetski.md) | lab 6: genetski algoritam sa slajdova, operatori, kodiranja, ispis i 10 pokretanja |
 
 Srodno: [dunder.md](../dunder.md) (dozvoljena `__imena__`), [itertools.md](../itertools.md)
-(funkcije iz `itertools`), [REFERENCE.md](../REFERENCE.md) (oznake `[F2]`, `[L3]` i strane).
+(funkcije iz `itertools`), [reference.md](../reference.md) (oznake `[F2]`, `[L3]` i strane).
 
 Kod sa vežbi koji se pokreće (PY1, PY2, AT1–AT3, GA, i primeri sa slajdova CSP, GA i EVO) je u
-`examples/vezbe/`, a spisak sa linkovima ka ovim pravilima je u
+`examples/`, a spisak sa linkovima ka ovim pravilima je u
 [pregled_resenja.md](../pregled_resenja.md).
 
 ## Oznake izvora
@@ -51,16 +51,16 @@ Strana je redni broj strane u PDF fajlu.
 
 | Oznaka | PDF |
 |---|---|
-| AT1 | [Algoritmi traženja u Python-u (I deo)](../../docs/refs/Algoritmi%20trazenja%20u%20Python-u%20(I%20deo).pdf): širina, dubina, planinarenje, prvo-najbolji |
-| AT2 | [Algoritmi traženja u Python-u (II deo)](../../docs/refs/VI%20-%204%20-%20Algoritmi%20trazenja%20u%20Python-u%20(II%20deo).pdf): A*, problem konja |
-| AT3 | [Algoritmi traženja u Python-u (III deo)](../../docs/refs/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf): Min-Max, α-β, iks-oks |
-| CSP | [CSP](../../docs/refs/VI%20-%206%20-%20CSP.pdf): bojenje grafa i 4 kraljice, forward checking, MRV, Degree, LCV |
-| PZO | [Problem zadovoljenja ograničenja](../../docs/refs/CSP.pdf): predavanje o CSP |
-| GA | [Genetski algoritmi – primeri](../../docs/refs/VI%20-%207%20-%20Genetski%20algoritmi%20-%202026.pdf): koraci GA, ranac (sa kodom), putujući trgovac |
-| EVO | [Evolucioni pristupi: genetski algoritmi](../../docs/refs/Genetski%20algoritmi.pdf): predavanje o GA, kodiranja i operatori |
-| PY1 | [Python](../../docs/refs/python): osnove jezika |
-| PY2 | [Python II](../../docs/refs/VI%20-%202%20-%20Python%20II.pdf): funkcionalno programiranje |
-| LAB1, LAB3, LAB4, LAB5, LAB6 | tekstovi lab vežbi u [docs/lab/](../../docs/lab/) |
+| AT1 | [Algoritmi traženja u Python-u (I deo)](../../docs/refs/vezbe/Algoritmi%20trazenja%20u%20Python-u%20(I%20deo).pdf): širina, dubina, planinarenje, prvo-najbolji |
+| AT2 | [Algoritmi traženja u Python-u (II deo)](../../docs/refs/vezbe/VI%20-%204%20-%20Algoritmi%20trazenja%20u%20Python-u%20(II%20deo).pdf): A*, problem konja |
+| AT3 | [Algoritmi traženja u Python-u (III deo)](../../docs/refs/vezbe/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf): Min-Max, α-β, iks-oks |
+| CSP | [CSP](../../docs/refs/vezbe/VI%20-%206%20-%20CSP.pdf): bojenje grafa i 4 kraljice, forward checking, MRV, Degree, LCV |
+| PZO | [Problem zadovoljenja ograničenja](../../docs/refs/predavanja/CSP.pdf): predavanje o CSP |
+| GA | [Genetski algoritmi – primeri](../../docs/refs/vezbe/VI%20-%207%20-%20Genetski%20algoritmi%20-%202026.pdf): koraci GA, ranac (sa kodom), putujući trgovac |
+| EVO | [Evolucioni pristupi: genetski algoritmi](../../docs/refs/predavanja/Genetski%20algoritmi.pdf): predavanje o GA, kodiranja i operatori |
+| PY1 | [Python](../../docs/refs/vezbe/python): osnove jezika |
+| PY2 | [Python II](../../docs/refs/vezbe/VI%20-%202%20-%20Python%20II.pdf): funkcionalno programiranje |
+| LAB1, LAB3, LAB4, LAB5, LAB6 | tekstovi lab vežbi u [docs/refs/lab/](../../docs/refs/lab/) |
 
 ## Odstupanja u projektu
 

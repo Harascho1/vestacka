@@ -2,7 +2,7 @@
 
 Kratak sažetak odgovora iz [pitanja_lab6.md](pitanja_lab6.md), za brzo ponavljanje pred odbranu.
 Primeri su iz zadatka 1 (putujući trgovac, 15 gradova). PDF za štampu, napravljen od ovog fajla:
-[docs/created/skriptica_lab6.pdf](../docs/created/skriptica_lab6.pdf).
+[docs/crafted/skriptica_lab6.pdf](../docs/crafted/skriptica_lab6.pdf).
 
 ---
 

@@ -11,7 +11,7 @@ ODT-u treba izmeniti i upiše to u „Razlike između izveštaja i koda” na kr
 - Stanje ODT-a: poslednja izmena 30.11.2026., 5 strana, 3 slike, oko 880 reči, bez tabela.
 - Izveštaj opisuje kod [`projekat/borba_za_teritoriju.py`](../../projekat/borba_za_teritoriju.py) u obliku
   za predaju faze I (rok 3.12.2026.).
-- Pravila igre i zadaci faza: [UPUTSTVO.md](UPUTSTVO.md).
+- Pravila igre i zadaci faza: [uputstvo.md](uputstvo.md).
 
 ## Naslov i tim
 

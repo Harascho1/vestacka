@@ -3,9 +3,9 @@
 Ovaj fajl prenosi sadržaj dva izvora, da ih ne bi trebalo ponovo čitati:
 
 - snimak sa sajta predmeta:
-  [`docs/projekat/rokovi_projekat_2026.png`](../../docs/projekat/rokovi_projekat_2026.png) (ciljevi i rokovi),
+  [`docs/refs/projekat/rokovi_projekat_2026.png`](../../docs/refs/projekat/rokovi_projekat_2026.png) (ciljevi i rokovi),
 - tekst projekta:
-  [`docs/projekat/VI Projekat 2026 - Borba za teritoriju.pdf`](../../docs/projekat/VI%20Projekat%202026%20-%20Borba%20za%20teritoriju.pdf).
+  [`docs/refs/projekat/VI Projekat 2026 - Borba za teritoriju.pdf`](../../docs/refs/projekat/VI%20Projekat%202026%20-%20Borba%20za%20teritoriju.pdf).
   Brojevi u zagradama (str. N) su strane tog PDF-a.
 
 Kod i izveštaji za predaju su u [`projekat/`](../../projekat/). Spisak svih fajlova projekta:
@@ -79,7 +79,7 @@ Rezultat svake faze je izveštaj: dokument sa obrazloženjem rešenja i datoteka
 Urađeno: kod [`projekat/igra.py`](../../projekat/igra.py) (logika) i
 [`projekat/borba_za_teritoriju.py`](../../projekat/borba_za_teritoriju.py) (GUI), izveštaj
 [`projekat/Borba_za_teritoriju_Faza_I.odt`](../../projekat/Borba_za_teritoriju_Faza_I.odt)
-(sadržaj izveštaja: [izvestaj_faza_I.md](izvestaj_faza_I.md)).
+(sadržaj izveštaja: [izvestaj_faza_i.md](izvestaj_faza_i.md)).
 
 U ovoj fazi **nije** potreban kompletan operator promene stanja ni odigravanje poteza (to je faza II).
 
@@ -88,7 +88,7 @@ kraj igre (str. 19), unos poteza pre i posle izbora boje (str. 20–21).
 
 ## Faza II – operator promene stanja (rok 14.12.2026.) (str. 22–25)
 
-Plan izrade: [PLAN_faza_II_III.md](PLAN_faza_II_III.md), zadaci 1–5.
+Plan izrade: [plan_faza_ii_iii.md](plan_faza_ii_iii.md), zadaci 1–5.
 
 - [x] Funkcija za proveru valjanosti poteza na osnovu stanja igre i izabrane boje
       (`validan_potez` iz faze I).
@@ -135,7 +135,7 @@ Format datoteke je JSON (str. 25):
 
 ## Faza III – Min-Max i heuristika (rok 04.01.2027.) (str. 26–27)
 
-Plan izrade: [PLAN_faza_II_III.md](PLAN_faza_II_III.md), zadaci 6–9.
+Plan izrade: [plan_faza_ii_iii.md](plan_faza_ii_iii.md), zadaci 6–9.
 
 - [ ] Min-Max sa alfa-beta odsecanjem:
   - ulaz: trenutno stanje igre, igrač na potezu i maksimalna dubina pretraživanja;
@@ -147,6 +147,6 @@ Plan izrade: [PLAN_faza_II_III.md](PLAN_faza_II_III.md), zadaci 6–9.
 - [ ] Partija između čoveka i računara.
 
 Materijali predmeta za ovu fazu: računske vežbe
-[`VI - 5 - Algoritmi trazenja u Python-u (III deo).pdf`](../../docs/refs/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf)
+[`VI - 5 - Algoritmi trazenja u Python-u (III deo).pdf`](../../docs/refs/vezbe/VI%20-%205%20-%20Algoritmi%20trazenja%20u%20Python-u%20(III%20deo).pdf)
 (Min-Max, alfa-beta odsecanje, iks-oks) i predavanje
-[`4 Trazenje - Heuristika Igre.pdf`](../../docs/refs/4%20Trazenje%20-%20Heuristika%20Igre.pdf).
+[`4 Trazenje - Heuristika Igre.pdf`](../../docs/refs/predavanja/4%20Trazenje%20-%20Heuristika%20Igre.pdf).

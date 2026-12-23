@@ -33,8 +33,7 @@ grana `refs/heads/master`, ispisuje uputstvo i vraća `1`, pa Git odustaje od pu
 
 - Zip je binaran, pa PR ne prikazuje šta je u njemu i izmena ne može da se pregleda.
 - Svaka verzija zip-a ostaje u istoriji repoa i kad se fajl kasnije obriše.
-- Zip obično ponavlja fajlove koji su već u repou. Tako je bilo sa `examples/vestackaFlesh.zip`,
-  koji je imao iste fajlove kao `examples/vestackaFlesh/`.
+- Zip obično ponavlja fajlove koji su već u repou.
 
 Kako se sprovodi:
 
@@ -52,9 +51,6 @@ git commit --amend --no-edit
 
 Ako je zip u ranijem komitu, izbacuje se iz tog komita (`git rebase -i`, oznaka `edit` za taj
 komit, pa `git rm --cached` i `git commit --amend --no-edit`, pa `git rebase --continue`).
-
-Dva zip-a u `docs/refs/Vezbe-20261118(legacy)/Neuronske mreže/` su materijal predmeta i već su
-na GitHubu. Hook gleda samo komitove koji se pushuju, pa njih ne dira.
 
 ## Kako se uključuje (jednom po klonu)
 
@@ -82,7 +78,7 @@ git switch master
 git pull
 git switch -c tip/ime-grane
 # izmene i commit
-git push -u origin ime-grane
+git push -u origin tip/ime-grane
 # zatim Pull Request ka master na GitHubu; posle merge-a:
 git switch master
 git pull

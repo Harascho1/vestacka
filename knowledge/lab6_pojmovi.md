@@ -1,6 +1,6 @@
 # Lab 6 – pojmovi genetskog algoritma po zadacima
 
-Za svaki zadatak iz [lab 6](../docs/lab/Laboratorijska_vezba_6.pdf): šta je u njemu gen, hromozom,
+Za svaki zadatak iz [lab 6](../docs/refs/lab/Laboratorijska_vezba_6.pdf): šta je u njemu gen, hromozom,
 dobrota i ostali pojmovi genetskog algoritma, sa primerom. Kako radi sam algoritam:
 [pravila/genetski.md](pravila/genetski.md). Rešenja: [pregled_resenja.md](pregled_resenja.md#lab-6--genetski-algoritmi-fitnes-rulet_selekcija-nova_generacija).
 Pitanja i odgovori o pojmovima: [pitanja_lab6.md](pitanja_lab6.md).
