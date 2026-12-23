@@ -63,3 +63,14 @@ GUI projekta traži `tkinter`, koji ima Python iz `.venv/` (nije u gitu):
 
 `tools/test.sh` pokreće zajedničke testove i `projekat/test_*.py`. GUI
 (`projekat/borba_za_teritoriju.py`) nema test.
+
+## Review za tuđe PR-ove
+
+Repo je javan, pa GitHub podrazumevano blokira `pull_request_target`, na kom radi zajednički
+`.github/workflows/review.yml`, i provera pada sa `startup_failure`. Zato je ovde:
+
+- `.github/CODEOWNERS` (`* @Harascho1`) dodaje Luku za review kad PR otvori neko drugi;
+- workflow „review za tudje pr” isključen na GitHubu (`gh workflow disable review.yml`), a fajl ostaje
+  jer dolazi iz šablona.
+
+Ako repo opet postane privatan, `CODEOWNERS` na Free planu ne radi: `gh workflow enable review.yml`.
