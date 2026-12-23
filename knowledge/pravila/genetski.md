@@ -5,7 +5,7 @@ izbor roditelja, rekombinacija, mutacija, zamena populacije i uslov za kraj. Izb
 rekombinacija, mutacija i zamena populacije su posebne funkcije, a gotove biblioteke za genetske
 algoritme (DEAP, PyGAD) se ne koriste `[L6]`. Slajdovi računskih vežbi (GA) imaju Python kod za
 problem punjenja ranca `[G1]`, a predavanje (EVO) definiše kodiranja i operatore `[G2]`. Rešenja su
-u `examples/lab6/`, a spisak u [pregled_resenja.md](../pregled_resenja.md). Pojmovi (gen, hromozom,
+u `labs/lab6/`, a spisak u [pregled_resenja.md](../pregled_resenja.md). Pojmovi (gen, hromozom,
 dobrota, operatori) za svaki zadatak, sa primerima: [lab6_pojmovi.md](../lab6_pojmovi.md). Pitanja i
 odgovori za odbranu: [pitanja_lab6.md](../pitanja_lab6.md).
 
@@ -26,7 +26,7 @@ i promenljivih sa slajda se ne menjaju ([imena.md](imena.md#genetski-algoritmi-g
 | `nova_generacija(populacija, fitnesi)` | nova populacija | 19 |
 | `genetski_algoritam()` | petlja po generacijama, uslov za kraj | 20 |
 
-Kod sa slajda je u [primer01_ranac.py](../../examples/vezbe/ga/primer01_ranac.py), red po red, i
+Kod sa slajda je u [primer01_ranac.py](../../examples/ga/primer01_ranac.py), red po red, i
 daje isti rezultat kao slajd 21 (vrednost 495).
 
 ## Šta se menja u rešenjima
@@ -128,9 +128,9 @@ Hromozom je lista, kao na slajdu (GA str. 14), a kopija je `h[:]`.
   ga ne pominje (odluka). Euklidsko rastojanje se piše bez njega: `(dx ** 2 + dy ** 2) ** 0.5`.
 - DEAP, PyGAD i druge biblioteke za genetske algoritme se ne koriste `[L6]`.
 
-## Primeri sa vežbi (`examples/vezbe/ga/` i `examples/vezbe/evo/`)
+## Primeri sa vežbi (`examples/ga/` i `examples/evo/`)
 
-- [primer01_ranac.py](../../examples/vezbe/ga/primer01_ranac.py) je kod sa slajdova GA str. 12–20,
+- [primer01_ranac.py](../../examples/ga/primer01_ranac.py) je kod sa slajdova GA str. 12–20,
   red po red, sa konstantama modula kao na slajdu. `Napomena:` u zaglavlju kaže zašto se tako ne
   piše u rešenjima.
 - Ostali primeri ponavljaju primere koje slajdovi rešavaju ručno (GA str. 5–11, 23–28, 29–35) i

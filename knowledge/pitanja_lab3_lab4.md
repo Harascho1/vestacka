@@ -11,7 +11,7 @@ Pitanja su podeljena u sedam delova:
 7. izmene koje asistent može da traži na odbrani.
 
 Odgovor je sakriven ispod „Odgovor”, pa prvo odgovori sam. Odgovori se odnose na rešenja u
-[`examples/lab3`](../examples/lab3) i [`examples/lab4`](../examples/lab4). Protivprimeri u
+[`labs/lab3`](../labs/lab3) i [`labs/lab4`](../labs/lab4). Protivprimeri u
 odgovorima su provereni pokretanjem tih rešenja.
 
 ---
@@ -403,7 +403,7 @@ Kao na vežbama, praznu listu `[]`. Za heuristiku čvora iz koga se ne stiže do
 
 ## 4. Lab 3 – po zadacima
 
-### Zadatak 1 – visina stabla traženja ([rešenje](../examples/lab3/zadatak01_visina_stabla.py))
+### Zadatak 1 – visina stabla traženja ([rešenje](../labs/lab3/zadatak01_visina_stabla.py))
 
 **4.1.1. Zašto je visina jednaka dužini poslednjeg izvađenog puta?**
 
@@ -441,7 +441,7 @@ U neusmerenom grafu put sme da ide i „nagore”, pa je najduži prost put A C 
 
 </details>
 
-### Zadatak 2 – broj disjunktnih puteva ([rešenje](../examples/lab3/zadatak02_broj_disjunktnih_puteva.py))
+### Zadatak 2 – broj disjunktnih puteva ([rešenje](../labs/lab3/zadatak02_broj_disjunktnih_puteva.py))
 
 **4.2.1. Kako se nalazi više disjunktnih puteva?**
 
@@ -481,7 +481,7 @@ pohlepna strategija, iako ne garantuje optimum.
 
 </details>
 
-### Zadatak 3 – udaljenosti od čvora ([rešenje](../examples/lab3/zadatak03_udaljenosti.py))
+### Zadatak 3 – udaljenosti od čvora ([rešenje](../labs/lab3/zadatak03_udaljenosti.py))
 
 **4.3.1. Zašto BFS daje najkraću udaljenost?**
 
@@ -519,7 +519,7 @@ Nemaju udaljenost, pa ih nema u rezultatu. Ako treba da budu u rezultatu, dodaju
 
 </details>
 
-### Zadatak 4 – graf sa heuristikom ([rešenje](../examples/lab3/zadatak04_graf_sa_heuristikom.py))
+### Zadatak 4 – graf sa heuristikom ([rešenje](../labs/lab3/zadatak04_graf_sa_heuristikom.py))
 
 **4.4.1. Zašto je dovoljan jedan BFS iz G, a ne BFS iz svakog čvora?**
 
@@ -555,7 +555,7 @@ Jeste, i to tačna (h = h\*) kad sve grane koštaju 1. Pa je i konzistentna.
 
 </details>
 
-### Zadatak 5 – broj disjunktnih podgrafova ([rešenje](../examples/lab3/zadatak05_broj_podgrafova.py))
+### Zadatak 5 – broj disjunktnih podgrafova ([rešenje](../labs/lab3/zadatak05_broj_podgrafova.py))
 
 **4.5.1. Koliko se puta poziva obilazak?**
 
@@ -575,7 +575,7 @@ od redosleda čvorova. Tamo bi trebalo razlikovati slabo i jako povezane kompone
 
 </details>
 
-### Zadatak 6 – stablo traženja ([rešenje](../examples/lab3/zadatak06_stablo_trazenja.py))
+### Zadatak 6 – stablo traženja ([rešenje](../labs/lab3/zadatak06_stablo_trazenja.py))
 
 **4.6.1. Kako radi ugnježden rečnik?**
 
@@ -612,7 +612,7 @@ Razlika bi postojala tek uz `visited`.
 
 </details>
 
-### Zadatak 7 – heuristika za dva cilja ([rešenje](../examples/lab3/zadatak07_graf_sa_heuristikom_dva_cilja.py))
+### Zadatak 7 – heuristika za dva cilja ([rešenje](../labs/lab3/zadatak07_graf_sa_heuristikom_dva_cilja.py))
 
 **4.7.1. Kako se rešava jednim obilaskom, iako su dozvoljena dva?**
 
@@ -639,7 +639,7 @@ Ako su ciljevi isti čvor, on ne treba da uđe u red dvaput i bude obrađen dva 
 
 </details>
 
-### Zadatak 8 – bidirekciono traženje ([rešenje](../examples/lab3/zadatak08_bidirekciono_trazenje.py))
+### Zadatak 8 – bidirekciono traženje ([rešenje](../labs/lab3/zadatak08_bidirekciono_trazenje.py))
 
 **4.8.1. Kako se prepoznaje zajednički čvor?**
 
@@ -680,7 +680,7 @@ Da obe rastu ravnomerno i sretnu se oko sredine. U tome je ušteda (b^(d/2) umes
 
 </details>
 
-### Zadatak 9 – broj čvorova na zadatoj dužini ([rešenje](../examples/lab3/zadatak09_broj_cvorova_na_duzini.py))
+### Zadatak 9 – broj čvorova na zadatoj dužini ([rešenje](../labs/lab3/zadatak09_broj_cvorova_na_duzini.py))
 
 **4.9.1. Zašto red puteva, a ne `visited`?**
 
@@ -708,7 +708,7 @@ Isti čvor može biti kraj više puteva iste dužine, a broje se različiti čvo
 
 </details>
 
-### Zadatak 10 – put preko zadatog čvora ([rešenje](../examples/lab3/zadatak10_put_preko_cvora.py))
+### Zadatak 10 – put preko zadatog čvora ([rešenje](../labs/lab3/zadatak10_put_preko_cvora.py))
 
 **4.10.1. Zašto se put koji je stigao do `end` bez `via` odbacuje?**
 
@@ -735,7 +735,7 @@ Jeste. BFS vadi puteve po dužini, pa je prvi put koji zadovolji uslov najkraći
 
 </details>
 
-### Zadatak 11 – grane koje se mogu izbaciti ([rešenje](../examples/lab3/zadatak11_grane_za_izbacivanje.py))
+### Zadatak 11 – grane koje se mogu izbaciti ([rešenje](../labs/lab3/zadatak11_grane_za_izbacivanje.py))
 
 **4.11.1. Zašto su to baš grane koje nisu u BFS stablu?**
 
@@ -781,7 +781,7 @@ Obiđe se samo podgraf prvog čvora. Tekst pretpostavlja povezan graf („i dalj
 
 </details>
 
-### Zadatak 12 – putevi zadate dužine ([rešenje](../examples/lab3/zadatak12_putevi_zadate_duzine.py))
+### Zadatak 12 – putevi zadate dužine ([rešenje](../labs/lab3/zadatak12_putevi_zadate_duzine.py))
 
 **4.12.1. Zašto DFS?**
 
@@ -802,7 +802,7 @@ grane, a BFS ceo nivo. Rezultat bi bio isti, ali BFS troši više memorije.
 
 </details>
 
-### Zadatak 13 – grane za brisanje ciklusa ([rešenje](../examples/lab3/zadatak13_grane_za_brisanje.py))
+### Zadatak 13 – grane za brisanje ciklusa ([rešenje](../labs/lab3/zadatak13_grane_za_brisanje.py))
 
 **4.13.1. Šta je povratna grana i zašto se brišu baš one?**
 
@@ -853,7 +853,7 @@ Iz jednog čvora se ne mora stići do svih ciklusa grafa.
 
 </details>
 
-### Zadatak 14 – jako povezan graf ([rešenje](../examples/lab3/zadatak14_jako_povezan.py))
+### Zadatak 14 – jako povezan graf ([rešenje](../labs/lab3/zadatak14_jako_povezan.py))
 
 **4.14.1. Koja je ideja?**
 
@@ -891,7 +891,7 @@ Proverava da je DFS iz S otkrio sve čvorove, tj. da se iz S stiže do svih.
 
 </details>
 
-### Zadatak 15 – Ojlerov put ([rešenje](../examples/lab3/zadatak15_ima_ojlerov_put.py))
+### Zadatak 15 – Ojlerov put ([rešenje](../labs/lab3/zadatak15_ima_ojlerov_put.py))
 
 **4.15.1. Koji su uslovi za Ojlerov put u neusmerenom grafu?**
 
@@ -936,7 +936,7 @@ Sused se navodi više puta u listi, kao kod Kenigsberških mostova u primeru.
 
 </details>
 
-### Zadatak 16 – put S → M → G ([rešenje](../examples/lab3/zadatak16_put_s_m_g.py))
+### Zadatak 16 – put S → M → G ([rešenje](../labs/lab3/zadatak16_put_s_m_g.py))
 
 **4.16.1. Zašto se u prvom pozivu zabranjuje G?**
 
@@ -965,7 +965,7 @@ ne može izbeći. Sigurno rešenje bi bila pretraga nad putevima, kao u zadatku 
 
 </details>
 
-### Zadatak 17 – težinski graf sa heuristikom ([rešenje](../examples/lab3/zadatak17_tezinski_graf_sa_heuristikom.py))
+### Zadatak 17 – težinski graf sa heuristikom ([rešenje](../labs/lab3/zadatak17_tezinski_graf_sa_heuristikom.py))
 
 **4.17.1. Zašto ne obični BFS?**
 
@@ -1002,7 +1002,7 @@ kasnija negativna grana može da je smanji.
 
 </details>
 
-### Zadatak 18 – najudaljeniji čvorovi ([rešenje](../examples/lab3/zadatak18_najudaljeniji_cvorovi.py))
+### Zadatak 18 – najudaljeniji čvorovi ([rešenje](../labs/lab3/zadatak18_najudaljeniji_cvorovi.py))
 
 **4.18.1. Kako se nalaze najudaljeniji čvorovi?**
 
@@ -1021,7 +1021,7 @@ bili oni. To je stvar tumačenja, pa ga treba reći.
 
 </details>
 
-### Zadatak 19 – ciklus kroz S i M ([rešenje](../examples/lab3/zadatak19_ciklus_preko_cvora.py))
+### Zadatak 19 – ciklus kroz S i M ([rešenje](../labs/lab3/zadatak19_ciklus_preko_cvora.py))
 
 **4.19.1. Zašto se u drugom pozivu zabranjuje `prvi[1:-1]`, a ne i S?**
 
@@ -1041,7 +1041,7 @@ X, pa se iz M ne može nazad. Funkcija vraća `[]`, a postoji ciklus S Y W M X S
 
 </details>
 
-### Zadatak 20 – težinski graf, dva cilja ([rešenje](../examples/lab3/zadatak20_tezinski_graf_sa_heuristikom_dva_cilja.py))
+### Zadatak 20 – težinski graf, dva cilja ([rešenje](../labs/lab3/zadatak20_tezinski_graf_sa_heuristikom_dva_cilja.py))
 
 **4.20.1. Kako se ovo rešava jednim obilaskom?**
 
@@ -1157,7 +1157,7 @@ nijedno rešenje.
 
 ## 6. Lab 4 – po zadacima
 
-### Zadatak 1 – Master mind ([rešenje](../examples/lab4/zadatak01_master_mind.py))
+### Zadatak 1 – Master mind ([rešenje](../labs/lab4/zadatak01_master_mind.py))
 
 **6.1.1. Stanje, operator, cilj?**
 
@@ -1198,7 +1198,7 @@ Oba nalaze najmanji broj zamena, ali A* zbog heuristike obradi mnogo manje stanj
 
 </details>
 
-### Zadatak 2 – pioni ([rešenje](../examples/lab4/zadatak02_pioni.py))
+### Zadatak 2 – pioni ([rešenje](../labs/lab4/zadatak02_pioni.py))
 
 **6.2.1. Stanje i operator?**
 
@@ -1248,7 +1248,7 @@ koga je najmanje pomeranja.
 
 </details>
 
-### Zadatak 3 – pogađanje broja ([rešenje](../examples/lab4/zadatak03_pogadjanje_broja.py))
+### Zadatak 3 – pogađanje broja ([rešenje](../labs/lab4/zadatak03_pogadjanje_broja.py))
 
 **6.3.1. Zašto stanje sadrži i niz pokušaja, a ne samo otkrivene pozicije?**
 
@@ -1283,7 +1283,7 @@ toga bi se u najgorem slučaju prvo birale cifre kojih nema (6 i 9), pa bi treba
 
 </details>
 
-### Zadatak 4 – domine u krug ([rešenje](../examples/lab4/zadatak04_domine_u_krug.py))
+### Zadatak 4 – domine u krug ([rešenje](../labs/lab4/zadatak04_domine_u_krug.py))
 
 **6.4.1. Stanje i operator?**
 
@@ -1335,7 +1335,7 @@ rešavanje, ali objašnjava zašto rešenje postoji.
 
 </details>
 
-### Zadatak 5 – kuglice ([rešenje](../examples/lab4/zadatak05_poredjaj_kuglice.py))
+### Zadatak 5 – kuglice ([rešenje](../labs/lab4/zadatak05_poredjaj_kuglice.py))
 
 **6.5.1. Zašto prvo-najbolji i koja je heuristika?**
 
@@ -1376,7 +1376,7 @@ traži najmanji broj zamena, A* bi trebalo pisati sa redom sa prioritetom, kao u
 
 </details>
 
-### Zadatak 6 – najkraći put na tabli ([rešenje](../examples/lab4/zadatak06_najkraci_put.py))
+### Zadatak 6 – najkraći put na tabli ([rešenje](../labs/lab4/zadatak06_najkraci_put.py))
 
 **6.6.1. Zašto je Menhetn rastojanje dopustivo?**
 
@@ -1412,7 +1412,7 @@ Iz primera sa konjem sa vežbi (`valid_move`): polje mora biti na tabli i slobod
 
 </details>
 
-### Zadatak 7 – tabla 3×3 sa zbirom 15 ([rešenje](../examples/lab4/zadatak07_popuni_tablu.py))
+### Zadatak 7 – tabla 3×3 sa zbirom 15 ([rešenje](../labs/lab4/zadatak07_popuni_tablu.py))
 
 **6.7.1. Kako `validno` seče loše grane?**
 
@@ -1440,7 +1440,7 @@ Tekst traži samo vrste i kolone, ne i dijagonale. Rešenje 1 6 8 / 9 2 4 / 5 7 
 
 </details>
 
-### Zadatak 8 – žabe ([rešenje](../examples/lab4/zadatak08_zabe.py))
+### Zadatak 8 – žabe ([rešenje](../labs/lab4/zadatak08_zabe.py))
 
 **6.8.1. Koliko ima stanja i zašto A*?**
 
@@ -1477,7 +1477,7 @@ Zbog `visited` se svako od 64 stanja obradi najviše jednom, pa pretraga staje i
 
 </details>
 
-### Zadatak 9 – slagalica 5×5 ([rešenje](../examples/lab4/zadatak09_slagalica.py))
+### Zadatak 9 – slagalica 5×5 ([rešenje](../labs/lab4/zadatak09_slagalica.py))
 
 **6.9.1. Kako se dobijaju orijentacije figure?**
 
@@ -1516,7 +1516,7 @@ Orijentacijama se dodaju rotacije odraza u ogledalu `[(v, -k) for v, k in oblik]
 
 </details>
 
-### Zadatak 10 – domine na tabli ([rešenje](../examples/lab4/zadatak10_domine_na_tabli.py))
+### Zadatak 10 – domine na tabli ([rešenje](../labs/lab4/zadatak10_domine_na_tabli.py))
 
 **6.10.1. Zašto domina ide samo desno ili dole od prvog nepokrivenog polja?**
 

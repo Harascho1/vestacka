@@ -4,7 +4,7 @@ metoda je generator parnih brojeva od 2 do 98 (PY2 str. 17–18). yield vraća
 jedan po jedan element, tek kad zatreba, umesto cele liste. Elementi se
 uzimaju petljom for ili jedan po jedan sa next.
 
-Pravila: [T3] u CLAUDE.md, knowledge/REFERENCE.md
+Pravila: [T3] u CLAUDE.md, knowledge/reference.md
 """
 
 

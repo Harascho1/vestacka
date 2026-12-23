@@ -15,9 +15,9 @@ pa se piše njegova verzija, a ne širina sa izmenama.
   `collections.deque`, lista kao stek (`append`/`pop`) ni `heapq`.
 
 Kod koji se pokreće, sa grafom i pozivom sa slajda:
-[dubina](../../../examples/vezbe/at1/primer02_depth_first_search.py),
-[planinarenje](../../../examples/vezbe/at1/primer03_hill_climbing_search.py),
-[prvo-najbolji](../../../examples/vezbe/at1/primer04_best_first_search.py).
+[dubina](../../../examples/at1/primer02_depth_first_search.py),
+[planinarenje](../../../examples/at1/primer03_hill_climbing_search.py),
+[prvo-najbolji](../../../examples/at1/primer04_best_first_search.py).
 
 ## Dubina (AT1 str. 24–26)
 

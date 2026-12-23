@@ -1,0 +1,180 @@
+{
+PREPOZNAVANJE CIFARA
+0,1,2,3,4,5,6,7,8,9
+Ulaz -> bin. mat 7x7 (49 neurona)
+
+Mreza se trenira sa 
+Alpha=0.1 dok greska ne 
+pocne da sporije opada
+onda treniranje nastavlja
+se Alpha=0.999
+}
+
+.ooooo.
+oo...oo
+oo..ooo
+oo.o.oo
+ooo..oo
+oo...oo
+.ooooo. : o.........[o.........]
+
+...oo..
+..ooo..
+.o.oo..
+...oo..
+...oo..
+...oo..
+.oooooo : .o........[.o........]
+
+.ooooo.
+oo...oo
+.....oo
+...oo..
+.oo....
+oo...oo
+ooooooo : ..o.......[..o.......]
+
+.ooooo.
+oo...oo
+.....oo
+...ooo.
+.....oo
+oo...oo
+.ooooo. : ...o......[...o......]
+
+...ooo.
+..oooo.
+.oo.oo.
+oo..oo.
+ooooooo
+....oo.
+....oo. : ....o.....[....o.....]
+
+ooooooo
+oo.....
+oo.....
+oooooo.
+.....oo
+oo...oo
+.ooooo. : .....o....[.....o....]
+
+.ooooo.
+oo...oo
+oo.....
+oooooo.
+oo...oo
+oo...oo
+.ooooo. : ......o...[......o...]
+
+ooooooo
+oo...oo
+....oo.
+...oo..
+..oo...
+.oo....
+oo..... : .......o..[.......o..]
+
+.ooooo.
+oo...oo
+oo...oo
+.ooooo.
+oo...oo
+oo...oo
+.ooooo. : ........o.[........o.]
+
+.ooooo.
+oo...oo
+oo...oo
+.oooooo
+.....oo
+oo...oo
+.ooooo. : .........o[.........o]
+
+
+{ TESTIRANJE }
+
+..oooo.
+.o....o
+.o....o
+..ooooo
+......o
+.....o.
+..ooo.. ;[.........o]
+
+.ooooo.
+o.....o
+o.....o
+.ooooo.
+o.....o
+o.....o
+.ooooo. ;[........o.]
+
+ooooooo
+.....o.
+....o..
+...o...
+..o....
+.o.....
+o...... ;[.......o..]
+
+.ooooo.
+o......
+o......
+oooooo.
+o.....o
+o.....o
+.ooooo. ;[......o...]
+
+ooooooo
+o......
+o......
+oooooo.
+......o
+......o
+oooooo. ;[.....o....] 
+
+....oo.
+...o.o.
+..o..o.
+.o...o.
+ooooooo
+.....o.
+.....o. ;[....X.....]
+
+..oooo.
+.o....o
+......o
+...ooo.
+......o
+.o....o
+..oooo. ;[...o......]
+
+.ooooo.
+o.....o
+.....oo
+...oo..
+.oo....
+oo.....
+ooooooo ;[..o.......]
+
+...o...
+..oo...
+.o.o...
+...o...
+...o...
+...o...
+..ooo.. ;[.o........]
+
+.ooooo.
+o....oo
+o...o.o
+o..o..o
+o.o...o
+oo....o
+.ooooo. ;[o.........]
+
+{ 
+jedina greska u 
+prepoznavanju je kod test 
+primera za cifru 4
+}

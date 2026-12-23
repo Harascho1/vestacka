@@ -6,7 +6,7 @@ kostur **red po red**, a menja samo ono što zadatak traži `[L3]`. Razlike izme
 su u [varijante.md](varijante.md), a izmene za lab 3 u [izmene.md](izmene.md).
 
 Kod koji se pokreće, sa grafom i pozivom sa slajda:
-[at1/primer01_breadth_first_search.py](../../../examples/vezbe/at1/primer01_breadth_first_search.py).
+[at1/primer01_breadth_first_search.py](../../../examples/at1/primer01_breadth_first_search.py).
 
 ## Kod
 

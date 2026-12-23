@@ -4,16 +4,16 @@
 
 | Fajl | Sadržaj |
 |---|---|
-| [UPUTSTVO.md](UPUTSTVO.md) | Ciljevi, rokovi, pravila igre i zadaci po fazama, sa oznakama šta je urađeno. Prenosi PDF projekta i sliku rokova, pa njih ne treba otvarati. **Početi odavde.** |
-| [izvestaj_faza_I.md](izvestaj_faza_I.md) | Sadržaj našeg ODT izveštaja faze I i razlike između izveštaja i koda. |
-| [PLAN_faza_II_III.md](PLAN_faza_II_III.md) | Plan izrade faza II i III, zadaci 1–9 sa testovima. |
+| [uputstvo.md](uputstvo.md) | Ciljevi, rokovi, pravila igre i zadaci po fazama, sa oznakama šta je urađeno. Prenosi PDF projekta i sliku rokova, pa njih ne treba otvarati. **Početi odavde.** |
+| [izvestaj_faza_i.md](izvestaj_faza_i.md) | Sadržaj našeg ODT izveštaja faze I i razlike između izveštaja i koda. |
+| [plan_faza_ii_iii.md](plan_faza_ii_iii.md) | Plan izrade faza II i III, zadaci 1–9 sa testovima. |
 
-## Izvori predmeta ([`docs/projekat/`](../../docs/projekat/))
+## Izvori predmeta ([`docs/refs/projekat/`](../../docs/refs/projekat/))
 
 | Oznaka | Fajl | Sažetak |
 |---|---|---|
-| PRJ | [`VI Projekat 2026 - Borba za teritoriju.pdf`](../../docs/projekat/VI%20Projekat%202026%20-%20Borba%20za%20teritoriju.pdf) | [UPUTSTVO.md](UPUTSTVO.md) |
-| ROK | [`rokovi_projekat_2026.png`](../../docs/projekat/rokovi_projekat_2026.png) | [UPUTSTVO.md](UPUTSTVO.md), „Rokovi za faze” |
+| PRJ | [`VI Projekat 2026 - Borba za teritoriju.pdf`](../../docs/refs/projekat/VI%20Projekat%202026%20-%20Borba%20za%20teritoriju.pdf) | [uputstvo.md](uputstvo.md) |
+| ROK | [`rokovi_projekat_2026.png`](../../docs/refs/projekat/rokovi_projekat_2026.png) | [uputstvo.md](uputstvo.md), „Rokovi za faze” |
 
 Za Min-Max i heuristiku (faza III): AT3 i predavanje „Heuristika Igre” u
 [`docs/refs/`](../../docs/refs/), pravila pisanja u
@@ -28,7 +28,7 @@ Za Min-Max i heuristiku (faza III): AT3 i predavanje „Heuristika Igre” u
 | [`cuvanje.py`](../../projekat/cuvanje.py) | Čuvanje i učitavanje stanja u JSON, sa proverom ispravnosti podataka. |
 | [`test_igra.py`](../../projekat/test_igra.py), [`test_cuvanje.py`](../../projekat/test_cuvanje.py), [`test_primeri.py`](../../projekat/test_primeri.py) | Testovi. Pokretanje: `python projekat/test_igra.py`, isto za ostale. |
 | [`primeri/`](../../projekat/primeri/) | Stanja sa slajdova projekta u JSON-u, vidi [ispod](#stanja-sa-slajdova-primeri). Otvaraju se dugmetom „Učitaj igru”, a proverava ih `test_primeri.py`. |
-| [`Borba_za_teritoriju_Faza_I.odt`](../../projekat/Borba_za_teritoriju_Faza_I.odt) | Izveštaj faze I. Sadržaj: [izvestaj_faza_I.md](izvestaj_faza_I.md). Menja ga samo Luka; agent ga nikad ne menja ručno. |
+| [`Borba_za_teritoriju_Faza_I.odt`](../../projekat/Borba_za_teritoriju_Faza_I.odt) | Izveštaj faze I. Sadržaj: [izvestaj_faza_i.md](izvestaj_faza_i.md). Menja ga samo Luka; agent ga nikad ne menja ručno. |
 | [`Borba_za_teritoriju_Faza_II.odt`](../../projekat/Borba_za_teritoriju_Faza_II.odt) | Izveštaj faze II. Važi isto pravilo: menja ga samo Luka. |
 
 ## Stanja sa slajdova (`primeri/`)
