@@ -1,0 +1,15 @@
+{
+  "Fuel_Type": {
+    "Petrol": 1,
+    "Diesel": 2,
+    "CNG": 3
+  },
+  "Seller_Type": {
+    "Dealer": 1,
+    "Individual": 2
+  },
+  "Transmission": {
+    "Manual": 1,
+    "Automatic": 2
+  }
+}

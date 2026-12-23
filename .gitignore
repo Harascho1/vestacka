@@ -3,3 +3,6 @@
 __pycache__/
 *.pyc
 *.zip
+# 70.000 slika iz primeri.zip sa stranice predmeta
+examples/neuronske_mreze/primer 2/dataset/train/
+examples/neuronske_mreze/primer 2/dataset/test/
