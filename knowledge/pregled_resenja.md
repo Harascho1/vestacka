@@ -12,6 +12,7 @@ fajla, a tekstovi vežbi su u `docs/refs/lab/`. Pravila pisanja koda: [pravila/]
   heuristikom MRV, Degree ili LCV (10 zadataka).
 - **Lab 6:** genetski algoritmi, kao izmena koda sa slajdova GA za ranac (10 zadataka). Svaki
   fajl se pokreće 10 puta, sa `seed` od 1 do 10.
+- **Lab 7:** neuronske mreže u PyTorch-u, kao izmena koda sa vežbi NM (2 zadatka, po 4 modela).
 - `labs/vestackaFlesh/` su kopije četiri rešenja: lab 3 zadaci 1 i 7, lab 4 zadaci 1 i 7.
 - **Računske vežbe:** kod sa slajdova PY1, PY2, AT1–AT3 i GA u `examples/`, pokrenut i
   proveren. Slajdovi CSP nemaju kod, pa je u `examples/csp/` naš kod koji ponavlja njihove
@@ -131,6 +132,20 @@ zadatku 1: [pitanja_lab6.md](pitanja_lab6.md), a ukratko u [skriptica_lab6.md](s
 Optimumi su izračunati posebno (dinamičko programiranje za puteve i kašnjenje, pretraga svih
 podela za presek i mašine) i nisu deo rešenja. Stabilno stanje menja 20 jedinki po generaciji
 (odluka, [genetski.md](pravila/genetski.md#operatori)).
+
+## Lab 7 – neuronske mreže (`Dataset`, `Model1`–`Model4`, `train`)
+
+Oba zadatka obučavaju ista četiri modela 200 epoha, čuvaju model iz epohe sa najmanjom greškom na
+validacionom skupu i proveravaju ga na test skupu. Pravila i odluke:
+[pravila/neuronske_mreze.md](pravila/neuronske_mreze.md).
+
+| Zad. | Fajl | Problem | Rezultat na test skupu (Model1, 2, 3, 4) |
+|---|---|---|---|
+| 1 | [zadatak01_klasifikacija.py](../labs/lab7/zadatak01_klasifikacija.py) | kardiovaskularne bolesti, `heart.csv` | tačnost 89,13%, 89,86%, 88,41%, **90,58%** |
+| 2 | [zadatak02_regresija.py](../labs/lab7/zadatak02_regresija.py) | poeni na ispitu, `student.csv` | MSE 28,86, **22,35**, 24,03, 28,93 |
+
+Razlike između modela su male: u zadatku 1 najbolji i najlošiji model razlikuju se za 3 osobe od
+138. Sa drugom podelom podataka najbolji može da bude drugi model.
 
 ## Računske vežbe – kod sa slajdova (`examples/`)
 

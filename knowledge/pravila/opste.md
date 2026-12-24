@@ -17,7 +17,8 @@ Važe za svaki fajl u `labs/` i `examples/`. Pravila o čistim funkcijama su u
   4 i 5 piše i šta je stanje, šta radi operator (`nova_stanja`), a šta `cilj`. U lab 5 piše i
   CSP (promenljive, domeni, ograničenja), heuristika i forward checking
   ([csp.md](pretraga/csp.md)). U lab 6 piše kodiranje, dobrota, operatori i parametri
-  ([genetski.md](genetski.md#zaglavlje-i-main-blok)).
+  ([genetski.md](genetski.md#zaglavlje-i-main-blok)). U lab 7 piše predobrada, modeli i obučavanje
+  ([neuronske_mreze.md](neuronske_mreze.md)).
 - Kad primer iz PDF-a greši ili zove funkciju drugim imenom, to se navodi u zaglavlju kao
   `Napomena:` (lab 1, zadaci 7 i 12).
 - **Blok `main`** poziva primer iz PDF-a.
@@ -93,6 +94,7 @@ Kako se uvozi svaki modul iz materijala:
 | `tail_recursive` | `from tail_recursive import tail_recursive` | `@tail_recursive`, `f.tail_call(...)` | PY2 str. 40–41 |
 | `random` | `import random` | `random.seed(seed)`, `random.random()`, `random.randint(a, b)`, `random.choice(lista)`, `random.uniform(a, b)`; `random.sample(geni, k)` za permutacije (odluka) | GA str. 14–20 |
 | `math` | `import math` | `math.cos(x)`, `math.pi`, samo u lab 6, zadatak 6 (odluka) | [genetski.md](genetski.md#biblioteke) |
+| `copy`, `pandas`, `torch` | `import pandas as pd`, `import torch.nn as nn`, `from torch.utils.data import Dataset, DataLoader` | samo u lab 7 | NM str. 41 |
 
 - `queue` se uvozi celim modulom i klase se pišu sa prefiksom (`queue.Queue`), kao u AT1.
   Ne piše se `from queue import Queue`.
@@ -114,17 +116,20 @@ Kako se uvozi svaki modul iz materijala:
 
 ## Klase i dunder imena
 
-- **Ne pišu se klase.** Jedina klasa na vežbama je `Symbol` (AT3 str. 5). Ona služi samo da se
+- **Ne pišu se klase**, osim u lab 7, gde ih traži tekst vežbe
+  ([neuronske_mreze.md](neuronske_mreze.md#odstupanja-od-ostalih-pravila)). Jedina klasa na vežbama je `Symbol` (AT3 str. 5). Ona služi samo da se
   čvorovi pišu bez navodnika, a rešenja za čvorove koriste stringove i tuple.
 - U projektu je prihvaćena klasa `IgraGUI` za GUI
   ([odstupanja u projektu](README.md#odstupanja-u-projektu)).
 - Od imena oblika `__ime__` koriste se samo ona sa liste u [dunder.md](../dunder.md). Specijalne
-  metode (`__init__`, `__eq__`, `__lt__`, ...) se ne definišu.
+  metode (`__init__`, `__eq__`, `__lt__`, ...) se ne definišu, osim `__init__`, `__len__` i
+  `__getitem__` u lab 7.
 
 ## Ispis i unos `[F3]`
 
 - `print` i `input` stoje **samo** u bloku `if __name__ == "__main__":`, ili u posebnoj funkciji
-  koja služi samo za prikaz ili igru, kao `print_table` i `igra` (AT3 str. 130–131).
+  koja služi samo za prikaz ili igru, kao `print_table` i `igra` (AT3 str. 130–131). U lab 7
+  ispisuje i `train`, posle svake epohe `[L7]`.
 - Funkcija koja računa rešenje nema `print`. Ono što bi ispisala, vraća sa `return`.
 - Poziv `process(node)` iz kostura sa vežbi se izostavlja, jer je to mesto za ispis (AT1 str. 10).
 

@@ -175,7 +175,7 @@ tu oblast. Ukratko:
   Jedini izuzetak je argument tkinter događaja: uvek `event`, nikad `dogadjaj`.
 - Lab 1: svaki zadatak se rešava u okviru **jedne funkcije**, sa imenom datim u tekstu zadatka. `[L1]`
   Lab 3, 4 i 5 dozvoljavaju pomoćne funkcije (vidi „Algoritmi traženja”), a lab 6 traži posebne
-  funkcije za operatore (vidi „Genetski algoritmi”).
+  funkcije za operatore (vidi „Genetski algoritmi”). Lab 7 traži klase (vidi „Neuronske mreže”).
   Detalji: [lab1.md](knowledge/pravila/lab1.md).
 - Predmet uči funkcionalni stil ([funkcionalni_stil.md](knowledge/pravila/funkcionalni_stil.md)):
   - nema globalnih promenljivih `[F1]`
@@ -185,7 +185,7 @@ tu oblast. Ukratko:
   - Python nema optimizaciju repne rekurzije, pa se obilazak grafa piše iterativno `[F5]`
 - Čvorovi i stanja se porede sa `==`, a `is` samo sa `None` (odluka, AT1 piše `is`).
 - Fajl: zaglavlje, importi, funkcije, `main` blok. U rešenjima (`labs/`) i primerima (`examples/`)
-  nema docstring-a u funkciji, a u kodu projekta (`projekat/`) je dozvoljen. Nema anotacija tipova ni klasa:
+  nema docstring-a u funkciji, a u kodu projekta (`projekat/`) je dozvoljen. Nema anotacija tipova ni klasa (klase samo u lab 7):
   [opste.md](knowledge/pravila/opste.md).
 - Dunder imena (`__ime__`): koriste se samo ona iz [knowledge/dunder.md](knowledge/dunder.md).
 - Importi: `import m`, `from m import f`, `from m import *`, `from m import f as g`.
@@ -227,6 +227,14 @@ tu oblast. Ukratko:
 - Metod stabilnog stanja menja 20 najlošijih jedinki po generaciji (odluka, tekst vežbe ne kaže
   koliko). Sve odluke i operatori: [genetski.md](knowledge/pravila/genetski.md).
 
+### Neuronske mreže (lab 7)
+- Rešenje je izmena koda sa vežbi NM i `examples/neuronske_mreze/`: klase `Dataset` i `Model1`–`Model4`,
+  funkcije `train`, `train_one_epoch`, `evaluate`, `test` `[L7]` `[N1]` `[N2]`. Samo ovde se pišu
+  klase, i samo `train` ima `print` (greška posle svake epohe).
+- Podela je 0,7 : 0,15 : 0,15, a svaki skup se normalizuje nezavisno `[N1]`. Čuva se model iz epohe
+  sa najmanjom greškom na validacionom skupu, i on se proverava na test skupu `[L7]`. Sve odluke:
+  [neuronske_mreze.md](knowledge/pravila/neuronske_mreze.md).
+
 ### Biblioteke i alati koje predmet obrađuje
 - Ugrađeno: `lambda` `[T1]`, `min`/`max` (sa `key`, `default`), `sorted`, `zip` `[T2]`,
   generatori (`yield`, `iter`, `next`) `[T3]`, `map`, `filter` `[T4]`,
@@ -239,8 +247,9 @@ tu oblast. Ukratko:
   `random`, `randint`, `uniform`, `choice`) `[G1]`, uz `sample` za permutacije (odluka). `math` samo za formulu u lab 6,
   zadatak 6 (`cos`, `pi`; odluka).
 - Spoljna biblioteka (pip): jedino `tail-recursive` (`@tail_recursive`, `.tail_call`). `[I2]`
+- Samo za lab 7: `torch`, `pandas` i `copy` `[N1]`.
 - Nijedan materijal ne zabranjuje druge biblioteke izričito, ali ne pominje ni jednu van ove liste
-  (nema numpy, pandas i sl.).
+  (npr. scikit-learn). `numpy` i `PIL` su samo u primeru 2 sa vežbi NM.
 
 ### Projekat I (2026) – Borba za teritoriju
 - Gde je šta (beleške, izvori, kod): [knowledge/projekat/README.md](knowledge/projekat/README.md).

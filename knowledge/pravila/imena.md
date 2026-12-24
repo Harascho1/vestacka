@@ -103,6 +103,11 @@ Promenljive: `stanje` (ne `state`), `tabla` (ne `board`), `igrac` (ne `player`),
 | `alpha`, `beta` | parovi `(potez, vrednost)`, a ne brojevi |
 | `s` | potez u petlji α-β funkcija |
 
+## Neuronske mreže (NM)
+
+Imena sa slajdova NM se ne menjaju, a spisak je u
+[neuronske_mreze.md](neuronske_mreze.md#šta-se-preuzima-sa-vežbi).
+
 ## Genetski algoritmi (GA)
 
 Imena sa slajdova GA str. 12–20 se ne menjaju ([genetski.md](genetski.md)).

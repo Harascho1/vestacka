@@ -37,6 +37,7 @@ svako piše razlog (npr. `==` umesto `is`, `set()` umesto `set(start)`).
 | [pretraga/min_max.md](pretraga/min_max.md) | Min-Max i α-β odsecanje (projekat, faza III) |
 | [pretraga/csp.md](pretraga/csp.md) | lab 5: backtracking kao izmena dubine, forward checking, MRV, Degree, LCV |
 | [genetski.md](genetski.md) | lab 6: genetski algoritam sa slajdova, operatori, kodiranja, ispis i 10 pokretanja |
+| [neuronske_mreze.md](neuronske_mreze.md) | lab 7: neuronske mreže u PyTorch-u, predobrada, obučavanje, dozvoljene klase |
 
 Srodno: [dunder.md](../dunder.md) (dozvoljena `__imena__`), [itertools.md](../itertools.md)
 (funkcije iz `itertools`), [reference.md](../reference.md) (oznake `[F2]`, `[L3]` i strane).
@@ -58,9 +59,10 @@ Strana je redni broj strane u PDF fajlu.
 | PZO | [Problem zadovoljenja ograničenja](../../docs/refs/predavanja/CSP.pdf): predavanje o CSP |
 | GA | [Genetski algoritmi – primeri](../../docs/refs/vezbe/VI%20-%207%20-%20Genetski%20algoritmi%20-%202026.pdf): koraci GA, ranac (sa kodom), putujući trgovac |
 | EVO | [Evolucioni pristupi: genetski algoritmi](../../docs/refs/predavanja/Genetski%20algoritmi.pdf): predavanje o GA, kodiranja i operatori |
+| NM | [Neuronske mreže – primeri](../../docs/refs/vezbe/VI%20Neuronske%20mreze%202026.pdf): PyTorch, regresija (primer 1) i klasifikacija (primer 2) |
 | PY1 | [Python](../../docs/refs/vezbe/python): osnove jezika |
 | PY2 | [Python II](../../docs/refs/vezbe/VI%20-%202%20-%20Python%20II.pdf): funkcionalno programiranje |
-| LAB1, LAB3, LAB4, LAB5, LAB6 | tekstovi lab vežbi u [docs/refs/lab/](../../docs/refs/lab/) |
+| LAB1, LAB3, LAB4, LAB5, LAB6, LAB7 | tekstovi lab vežbi u [docs/refs/lab/](../../docs/refs/lab/) |
 
 ## Odstupanja u projektu
 
