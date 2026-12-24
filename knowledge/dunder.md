@@ -3,14 +3,17 @@
 „Dunder” (od *double underscore*) je naziv za imena oblika `__ime__`. Materijal predmeta ne
 koristi taj naziv. Lab vežba za `__name__` kaže samo „atribut”.
 
-Sva dunder imena u materijalu su **atributi**. Specijalne metode (`__len__`, `__add__`, `__init__`,
-`__str__`, ...) se ne pominju nigde.
+Osim u vežbama „Neuronske mreže” (NM), sva dunder imena u materijalu su **atributi**, a
+specijalne metode (`__len__`, `__add__`, `__init__`, `__str__`, ...) se ne pominju.
 
 ## Pravilo
 
 U rešenjima lab vežbi koriste se **samo** dunder imena sa liste ispod. Sva ostala (`__dict__`,
 `__class__`, `__doc__`, `__len__`, `__eq__`, ...) se ne koriste, ni direktnim pozivom ni
 definisanjem.
+
+Izuzetak je lab 7: klase izvedene iz `Dataset` i `nn.Module` definišu `__init__`, `__len__` i
+`__getitem__`, kao na slajdovima NM ([neuronske_mreze.md](pravila/neuronske_mreze.md)).
 
 ## Lista
 
@@ -41,5 +44,7 @@ tražena imena oblika `__ime__`.
 - Lab 1: samo `__name__`.
 - Predavanje „Python” (`docs/refs/vezbe/python`): nijedno.
 - Predavanje „Python II”: `__qualname__`, `__annotations__`, `__code__`, `__main__`.
+
+- Vežbe „Neuronske mreže”: `__init__`, `__len__`, `__getitem__`, `__main__`, `__name__`.
 
 Termini „dunder”, „magic” i „specijalna metoda” se ne pojavljuju ni u jednom PDF-u.

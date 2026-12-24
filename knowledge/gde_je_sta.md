@@ -57,6 +57,14 @@ python3 labs/lab3/zadatak01_visina_stabla.py
 python3 examples/at1/primer01_breadth_first_search.py
 ```
 
+Lab 7 traži `torch` i `pandas`. Pokreće se iz korena repoa, jer su putanje do CSV fajlova
+relativne:
+
+```bash
+uv pip install -p .venv --torch-backend cpu torch pandas
+.venv/bin/python labs/lab7/zadatak01_klasifikacija.py
+```
+
 GUI projekta traži `tkinter`, koji ima Python iz `.venv/` (nije u gitu):
 
 ```bash
