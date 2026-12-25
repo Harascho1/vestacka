@@ -25,10 +25,10 @@
 | kod i izveštaji projekta | `projekat/` |
 | skripte i alati | `tools/` |
 
-- Jedini `.md` van `knowledge/` su ovaj `CLAUDE.md`, `README.md` u korenu, fajlovi komandi i
-  agenata u `.claude/` i `.opencode/`, i materijal predmeta koji je sam `.md` (u `docs/refs/`).
-  Drugi izuzetak predmet upisuje u `knowledge/sablon/izuzeci.txt`, sa razlogom, i važi tek kad ga
-  Luka prihvati.
+- Jedini `.md` van `knowledge/` su ovaj `CLAUDE.md`, `README.md` u korenu, fajlovi komandi,
+  agenata i skillova u `.claude/` i `.opencode/`, i materijal predmeta koji je sam `.md`
+  (u `docs/refs/`). Drugi izuzetak predmet upisuje u `knowledge/sablon/izuzeci.txt`, sa razlogom,
+  i važi tek kad ga Luka prihvati.
 - Podfolderi u `docs/refs/`, kad fajlova ima mnogo, zovu se `predavanja/`, `vezbe/`, `lab/`,
   `projekat/` i `ispiti/`, i nikako drugačije.
 - Gde je kod ovog predmeta i kako se pokreće: [knowledge/gde_je_sta.md](knowledge/gde_je_sta.md).
@@ -45,6 +45,14 @@
 - Fajl napravljen od beleške ide u `docs/crafted/` pod istim imenom.
 - Kad se fajl premesti ili preimenuje, isprave se svi linkovi ka njemu.
 - Detalji: [knowledge/workflow/beleske.md](knowledge/workflow/beleske.md).
+
+## Pisanje koda
+- **Za pisanje i izmenu koda uvek se koristi skill `ponytail`** (`.claude/skills/ponytail/`):
+  najmanje koda koje u potpunosti rešava zadatak. Cilj je da se kod lako razume: kad je kraće
+  rešenje teže za čitanje, piše se jasnije.
+- Kad se skill razlikuje od pravila u ovom fajlu ili u `knowledge/pravila/`, važe pravila odavde
+  (npr. rešenja u `labs/` nemaju test fajl).
+- `ponytail` skraćuje samo kod. Objašnjenje koda i beleške u `knowledge/` ostaju detaljni.
 
 ## Testovi
 - `tools/test.sh` pokreće sve testove repoa i vraća 0 samo ako su svi prošli.
@@ -130,6 +138,10 @@
   pitanje iz `knowledge/` u jednoj ili dve rečenice, sa izvorom, i ništa ne menja (vidi
   „Odgovori”). Novi agent se u Claude Code-u vidi tek u novoj sesiji, a u OpenCode-u posle
   `opencode reload`.
+- Skill `ponytail` je samo u `.claude/skills/ponytail/`, neizmenjen sa
+  github.com/DietrichGebert/ponytail (v5.4.0, MIT). OpenCode čita isti folder, osim ako je
+  `OPENCODE_DISABLE_CLAUDE_CODE` ili `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS` `1` ili `true`; tada
+  se pre pisanja koda pročita `SKILL.md` iz tog foldera.
 - OpenCode (2.4.3) čita ovaj `CLAUDE.md` samo ako u korenu repoa nema `AGENTS.md` i ako nijedan
   od flagova `OPENCODE_DISABLE_CLAUDE_CODE` i `OPENCODE_DISABLE_CLAUDE_CODE_PROMPT` nije `1` ili
   `true`. Zato se `AGENTS.md` ne pravi. Ako je neki od tih flagova uključen, plugin

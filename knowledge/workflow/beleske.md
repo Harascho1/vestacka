@@ -16,9 +16,10 @@ ime mu je malim slovima sa donjim crtama.
 | kod i izveštaji projekta | `projekat/` |
 | skripte i alati | `tools/` |
 
-- Jedini `.md` van `knowledge/` su `CLAUDE.md`, `README.md` u korenu, fajlovi komandi i agenata
-  u `.claude/` i `.opencode/`, i materijal predmeta koji je sam `.md` (on ide u `docs/refs/`).
-  `README.md` u korenu je kratak: šta je repo i link na [gde_je_sta.md](../gde_je_sta.md).
+- Jedini `.md` van `knowledge/` su `CLAUDE.md`, `README.md` u korenu, fajlovi komandi, agenata i
+  skillova u `.claude/` i `.opencode/`, i materijal predmeta koji je sam `.md` (on ide
+  u `docs/refs/`). `README.md` u korenu je kratak: šta je repo i link na
+  [gde_je_sta.md](../gde_je_sta.md).
 - `docs/refs/` može da ima podfoldere kad fajlova ima mnogo. Tada se zovu `predavanja/`,
   `vezbe/`, `lab/`, `projekat/` i `ispiti/`, i nikako drugačije.
 - Tekst ispitnog zadatka je materijal predmeta, pa ide u `docs/refs/`, a u `ispiti/<rok>/` samo
