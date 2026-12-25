@@ -15,7 +15,8 @@ Svaki fajl je ili zajednički ili predmetov.
 Zajednički su fajlovi sa spiska [zajednicko.txt](zajednicko.txt) i deo `CLAUDE.md` između
 markera `sablon:pocetak` i `sablon:kraj`. Ukratko: [workflow/](../workflow/README.md), ovaj fajl,
 hook `.githooks/pre-push`, provere u `.github/workflows/`, komande i agent u `.claude/` i
-`.opencode/`, pluginovi, i skripte u `tools/` sa svojim testovima.
+`.opencode/`, skill `ponytail` u `.claude/skills/`, pluginovi, i skripte u `tools/` sa svojim
+testovima.
 
 Predmetovo je sve ostalo. Posebno: naslov i deo „Predmet” u `CLAUDE.md`, `README.md` u korenu,
 `knowledge/README.md`, `knowledge/gde_je_sta.md`, `knowledge/reference.md`,

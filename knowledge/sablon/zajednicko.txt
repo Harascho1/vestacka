@@ -16,6 +16,8 @@ knowledge/sablon/zajednicko.txt
 .claude/commands/cleanup.md
 .claude/commands/pravila.md
 .claude/agents/odgovor-iz-repoa.md
+.claude/skills/ponytail/SKILL.md
+.claude/skills/ponytail/LICENSE
 .opencode/commands/cleanup.md
 .opencode/commands/pravila.md
 .opencode/agents/odgovor-iz-repoa.md

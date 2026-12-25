@@ -11,6 +11,7 @@
 | GitHub Actions (`.github/workflows/review.yml`) | Luka se dodaje za review kad PR otvori neko drugi | `CODEOWNERS` na privatnom repou sa Free planom ne traži review; vidi [git.md](git.md) |
 | GitHub Actions (`.github/workflows/tip-pr.yml`) | proverava da je naslov PR-a `tip(oblast): opis` i da ime grane počinje istim tipom | pogrešan tip se vidi na PR-u pre merge-a; vidi [tipovi.md](tipovi.md) |
 | `tools/test.sh` | pokreće sve testove repoa | jedna komanda u svakom predmetu, bez obzira na jezik; vidi [testovi.md](testovi.md) |
+| skill `ponytail` (`.claude/skills/ponytail/`) | agent ga koristi za svako pisanje i izmenu koda | najmanje koda koje u potpunosti rešava zadatak, pa se kod lakše čita i pregleda; pravila iz `CLAUDE.md` imaju prednost |
 | `tools/uskladi-sa-sablonom.sh` | prenosi zajedničke fajlove iz šablona u repo predmeta | pravila se menjaju na jednom mestu, a predmeti ih preuzimaju; vidi [../sablon/README.md](../sablon/README.md) |
 | `tools/cleanup-merged-branches.sh` | briše tvoje grane koje su već spojene, lokalno i na GitHubu, i povlači `master`; pokreće je komanda `/cleanup` | spojene grane se inače gomilaju, a `master` ostaje star |
 
